@@ -3,9 +3,23 @@ import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 import { Button } from '@/components/ui/button'
 
-import clinicImg     from '@/assets/Bright Modern Dental Clinic Interior.png'
-import pediatricImg  from '@/assets/Gentle Pediatric Dental Examination.png'
+import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
+import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
 import smilingPatient from '@/assets/smiling patient.png'
+
+import doc1 from '@/assets/doctors/Smiling Doctor in Teal Scrubs and Lab Coat (1).png'
+import doc2 from '@/assets/doctors/Smiling Doctor in White Coat.png'
+import doc3 from '@/assets/doctors/Generated Image November 28, 2026 - 3_51PM.png'
+import doc4 from '@/assets/doctors/Professional Doctor Portrait in Teal Scrubs.webp'
+import doc5 from '@/assets/doctors/Friendly South Asian Doctor Portrait.webp'
+
+const teamTeaser = [
+  { img: doc1, name: 'Dr. [Name]', role: 'BDS, MDS (Oral Medicine & Radiology) · Oral Diagnosis & Comprehensive Dental Care' },
+  { img: doc2, name: 'Dr. [Name]', role: 'BDS, MDS (Orthodontics) · Braces & Clear Aligners' },
+  { img: doc3, name: 'Dr. [Name]', role: 'BDS, MDS (Periodontology) · Gum Treatment & Preventive Care' },
+  { img: doc4, name: 'Dr. [Name]', role: 'BDS, MDS (Conservative Dentistry & Endodontics) · Root Canal Treatment' },
+  { img: doc5, name: 'Dr. [Name]', role: 'BDS, MDS (Oral & Maxillofacial Surgery) · Implants & Surgical Care' },
+]
 
 const missionCards = [
   { icon: '🏅', title: 'Excellence in Care', desc: 'We hold ourselves to the highest standards of dental practice — using proven techniques and staying current with advances in the field.' },
@@ -169,22 +183,25 @@ export default function About() {
             </div>
             <Button variant="ghost" asChild><Link to="/team">Meet the Full Team →</Link></Button>
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
-            {[
-              { name: 'Dr. [Name]', role: 'BDS, MDS (Oral Medicine & Radiology) · Oral Diagnosis & Comprehensive Dental Care' },
-              { name: 'Dr. [Name]', role: 'BDS, MDS (Orthodontics) · Braces & Clear Aligners' },
-              { name: 'Dr. [Name]', role: 'BDS, MDS (Oral & Maxillofacial Surgery) · Implants & Surgical Care' },
-            ].map((d, i) => (
-              <div key={i} className="bg-white rounded-[20px] overflow-hidden border border-[#dfe9e6] reveal" style={{ '--d': `${i * 0.09}s` }}>
-                <div className="bg-[#eaf4f1] grid place-items-center text-center p-4" style={{ height: 'clamp(220px, 25vw, 300px)' }}>
-                  <div>
-                    <div className="text-4xl mb-3" aria-hidden="true">👨‍⚕️</div>
-                    <span className="text-xs font-bold text-[#236b68]">Doctor photo — 800×800</span>
-                  </div>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+            {teamTeaser.map((d, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-[20px] overflow-hidden border border-[#dfe9e6] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(26,70,72,.09)] reveal"
+                style={{ '--d': `${i * 0.08}s` }}
+              >
+                <div className="overflow-hidden bg-[#eaf4f1]" style={{ height: 'clamp(200px, 20vw, 260px)' }}>
+                  <img
+                    src={d.img}
+                    alt={d.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-[18px] sm:text-[19px] font-bold mb-1.5">{d.name}</h3>
-                  <p className="text-[#758586] text-[13px] m-0">{d.role}</p>
+                <div className="p-4">
+                  <h3 className="text-[15px] font-bold mb-1">{d.name}</h3>
+                  <p className="text-[#758586] text-[12px] leading-[1.6] m-0">{d.role}</p>
                 </div>
               </div>
             ))}

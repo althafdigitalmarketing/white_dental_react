@@ -1,24 +1,47 @@
 ﻿import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
+import doc1 from '@/assets/doctors/Smiling Doctor in Teal Scrubs and Lab Coat (1).png'
+import doc2 from '@/assets/doctors/Smiling Doctor in White Coat.png'
+import doc3 from '@/assets/doctors/Generated Image November 28, 2026 - 3_51PM.png'
+import doc4 from '@/assets/doctors/Professional Doctor Portrait in Teal Scrubs.webp'
+import doc5 from '@/assets/doctors/Friendly South Asian Doctor Portrait.webp'
+
 const doctors = [
   {
     name: 'Dr. [Name]',
     qual: 'BDS, MDS (Oral Medicine & Radiology)',
     spec: 'Oral Diagnosis & Comprehensive Dental Care',
     desc: 'Specialising in oral medicine and radiology, providing expert diagnosis and comprehensive dental care at our Manacaud clinic.',
+    img: doc1,
   },
   {
     name: 'Dr. [Name]',
     qual: 'BDS, MDS (Orthodontics)',
     spec: 'Braces & Clear Aligners',
     desc: 'An experienced orthodontist focused on helping patients achieve well-aligned teeth and confident smiles through braces and aligner therapy.',
+    img: doc2,
+  },
+  {
+    name: 'Dr. [Name]',
+    qual: 'BDS, MDS (Periodontology)',
+    spec: 'Gum Treatment & Preventive Care',
+    desc: 'Dedicated to diagnosing and managing gum disease and providing comprehensive preventive dental care for long-term oral health.',
+    img: doc3,
+  },
+  {
+    name: 'Dr. [Name]',
+    qual: 'BDS, MDS (Conservative Dentistry & Endodontics)',
+    spec: 'Root Canal Treatment & Restorations',
+    desc: 'Focused on preserving natural teeth through precise root canal treatment, tooth-coloured restorations and minimally invasive techniques.',
+    img: doc4,
   },
   {
     name: 'Dr. [Name]',
     qual: 'BDS, MDS (Oral & Maxillofacial Surgery)',
     spec: 'Implants & Surgical Care',
     desc: 'Specialising in dental implants and oral surgery, providing precise, comfortable surgical care for patients requiring advanced procedures.',
+    img: doc5,
   },
 ]
 
@@ -45,6 +68,7 @@ export default function Team() {
             <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Meet our doctors.</h2>
             <p className="text-[#718082] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Our team of qualified dental professionals is here to guide you every step of the way. Each doctor brings specialist expertise and a genuine commitment to your well-being.</p>
           </div>
+
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
             {doctors.map((d, i) => (
               <article
@@ -52,15 +76,18 @@ export default function Team() {
                 className="bg-white rounded-[20px] overflow-hidden border border-[#dfe9e6] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(26,70,72,.09)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div
-                  className="bg-[#eaf4f1] overflow-hidden grid place-items-center text-center p-4"
-                  style={{ height: 'clamp(240px, 28vw, 340px)' }}
-                >
-                  <div>
-                    <div className="text-5xl mb-3" aria-hidden="true">👨‍⚕️</div>
-                    <span className="text-xs font-bold text-[#236b68]">Doctor photo — 800×800</span>
-                  </div>
+                {/* Photo */}
+                <div className="overflow-hidden bg-[#eaf4f1]" style={{ height: 'clamp(260px, 28vw, 340px)' }}>
+                  <img
+                    src={d.img}
+                    alt={d.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
+
+                {/* Info */}
                 <div className="p-5 sm:p-6">
                   <p className="text-[#236b68] text-xs font-bold tracking-[0.05em] uppercase mb-3">{d.qual}</p>
                   <h3 className="text-[19px] sm:text-[20px] font-bold mb-0">{d.name}</h3>
