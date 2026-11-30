@@ -16,16 +16,47 @@
   --shadow-card: 0 22px 70px rgba(22, 63, 67, 0.09);
 }
 
+/* ─── Design tokens ───────────────────────────────────── */
+:root {
+  --page-pad:      20px;
+  --section-py:    96px;
+  --section-py-sm: 64px;
+  --card-gap:      20px;
+  --container:     1160px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-pad:      16px;
+    --section-py:    64px;
+    --section-py-sm: 40px;
+    --card-gap:      16px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-pad:      16px;
+    --section-py:    48px;
+    --section-py-sm: 32px;
+    --card-gap:      14px;
+  }
+}
+
+/* ─── Base ────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
+    /* Prevent horizontal overflow globally */
+    overflow-x: hidden;
   }
 
   body {
     font-family: var(--font-sans);
     color: var(--color-ink);
     background: #fff;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
@@ -44,9 +75,10 @@
   }
 }
 
+/* ─── Utilities ───────────────────────────────────────── */
 @layer utilities {
   .eyebrow {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     font-weight: 700;
@@ -57,15 +89,25 @@
   }
   .eyebrow::before {
     content: '';
-    width: 24px;
+    width: 20px;
     height: 1px;
     background: var(--color-gold);
     display: block;
     flex-shrink: 0;
   }
+
+  /* Responsive section spacing helper */
+  .section-py {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+  }
+  .section-py-sm {
+    padding-top: var(--section-py-sm);
+    padding-bottom: var(--section-py-sm);
+  }
 }
 
-/* Reveal animation */
+/* ─── Reveal animation ────────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -77,7 +119,7 @@
   transform: none;
 }
 
-/* Progress bar */
+/* ─── Progress bar ────────────────────────────────────── */
 .progress-bar {
   position: fixed;
   top: 0;
@@ -90,7 +132,7 @@
   z-index: 100;
 }
 
-/* Back to top */
+/* ─── Back to top ─────────────────────────────────────── */
 .to-top {
   position: fixed;
   right: 20px;
@@ -111,6 +153,8 @@
   box-shadow: var(--shadow-card);
   display: grid;
   place-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 .to-top.show {
   opacity: 1;
@@ -120,8 +164,12 @@
 .to-top:hover {
   background: var(--color-teal);
 }
+.to-top:focus-visible {
+  outline: 2px solid #c6a66b;
+  outline-offset: 3px;
+}
 
-/* Sticky mobile bar */
+/* ─── Sticky mobile bar ───────────────────────────────── */
 .sticky-mobile {
   display: none;
 }
@@ -145,7 +193,7 @@
   }
 }
 
-/* Before/After slider */
+/* ─── Before/After slider ─────────────────────────────── */
 .ba-container {
   position: relative;
   user-select: none;
@@ -185,6 +233,81 @@
   font-style: normal;
 }
 
+/* ─── Mobile overlapping image layout ────────────────────
+   The "stacked photos" pattern in About/Home/WhyUs uses
+   absolute positioning with fixed heights. On mobile we
+   switch to a simple stacked flow to prevent overflow.
+──────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .img-stack {
+    position: static !important;
+    height: auto !important;
+  }
+  .img-stack-main {
+    position: static !important;
+    width: 100% !important;
+    height: 220px !important;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(22,63,67,.09);
+  }
+  .img-stack-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .img-stack-secondary {
+    display: none !important;
+  }
+  .img-stack-badge {
+    position: static !important;
+    display: inline-flex !important;
+    margin-top: 12px;
+  }
+}
+
+/* ─── Responsive fixes for specific patterns ──────────── */
+
+/* Stats bar: prevent 4-col from squeezing on small screens */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* WhyUs reasons grid: last-child border fix on mobile */
+@media (max-width: 767px) {
+  .reasons-grid > div {
+    border-right: none !important;
+  }
+  .reasons-grid > div:last-child,
+  .reasons-grid > div:nth-last-child(2) {
+    border-bottom: none !important;
+  }
+}
+
+/* Gallery mosaic: on mobile use simple 1-col */
+@media (max-width: 640px) {
+  .gallery-mosaic {
+    grid-template-columns: 1fr !important;
+    auto-rows: 200px !important;
+  }
+  .gallery-mosaic .row-span-2 {
+    grid-row: span 1 !important;
+  }
+}
+
+/* ─── Focus styles for keyboard nav ──────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #236b68;
+  outline-offset: 2px;
+}
+
+/* ─── Reduced motion ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
