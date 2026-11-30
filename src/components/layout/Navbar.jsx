@@ -82,7 +82,7 @@ export default function Navbar() {
             />
             <div className="flex items-center gap-1 leading-none">
               <span className="text-white text-xs font-extrabold whitespace-nowrap">White Dental</span>
-              <span className="text-white text-xs font-bold whitespace-nowrap hidden xs:inline">Clinic</span>
+              <span className="text-white text-xs font-bold whitespace-nowrap">Clinic</span>
             </div>
           </Link>
 
