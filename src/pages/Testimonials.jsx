@@ -1,5 +1,6 @@
 ﻿import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
+import TestimonialCard3D from '@/components/ui/TestimonialCard3D'
 
 const reviews = [
   { stars: 5, text: '"The team at White Dental made me feel completely comfortable. I had been putting off my root canal for months — wish I\'d come sooner."', name: 'Priya R.', loc: 'Manacaud', treat: 'Root Canal Treatment' },
@@ -30,8 +31,12 @@ export default function Testimonials() {
       <section className="py-10 sm:py-14 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto text-center reveal">
           <span className="eyebrow justify-center">GOOGLE REVIEWS</span>
-          <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>What our patients say.</h2>
-          <p className="text-[#718082] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">We're proud of the trust our patients place in us. Here's what some of them have shared about their experience.</p>
+          <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+            What our patients say.
+          </h2>
+          <p className="text-[#718082] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">
+            We're proud of the trust our patients place in us. Here's what some of them have shared about their experience.
+          </p>
           <div className="inline-flex items-center gap-2.5 mt-6 sm:mt-7 bg-[#eaf4f1] text-[#236b68] font-bold text-[13px] px-4 sm:px-5 py-3 rounded-full">
             <span className="text-[#c39a52] tracking-[2px]" aria-hidden="true">★★★★★</span>
             4.9 Google Rating · 100+ Verified Reviews
@@ -39,24 +44,28 @@ export default function Testimonials() {
         </div>
       </section>
 
-      {/* Reviews grid */}
+      {/* ── 3D Depth Cards ─────────────────────────────────── */}
       <section className="pb-14 sm:pb-24 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+          {/*
+            perspective on the grid container gives each card a shared
+            vanishing point; individual cards still get their own
+            perspective() in the JS transform for the tilt effect.
+          */}
+          <div
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+            style={{ perspective: '1200px' }}
+          >
             {reviews.map((r, i) => (
-              <article
+              <TestimonialCard3D
                 key={i}
-                className="border border-[#dfe9e6] rounded-[18px] p-5 sm:p-7 bg-white reveal"
+                stars={r.stars}
+                text={r.text}
+                name={r.name}
+                loc={r.loc}
+                treat={r.treat}
                 style={{ '--d': `${i * 0.09}s` }}
-              >
-                <div className="text-[#c39a52] tracking-[2px]" aria-label={`${r.stars} stars`}>{'★'.repeat(r.stars)}</div>
-                <p className="text-[#687a7b] leading-[1.8] text-sm mt-3 mb-4">{r.text}</p>
-                <div className="pt-4 border-t border-[#dfe9e6]">
-                  <h4 className="text-[13px] font-bold mb-0.5">{r.name}</h4>
-                  <small className="text-[#98a4a4] block">{r.loc}</small>
-                  <span className="inline-block mt-2 text-[11px] font-bold text-[#236b68] bg-[#eaf4f1] px-2.5 py-1 rounded-full">{r.treat}</span>
-                </div>
-              </article>
+              />
             ))}
           </div>
         </div>
@@ -65,7 +74,7 @@ export default function Testimonials() {
       {/* Highlights strip */}
       <section className="py-10 sm:py-14 bg-[#f4f8f7]">
         <div className="w-[min(1160px,92%)] mx-auto">
-          {/* Desktop: bordered grid */}
+          {/* Desktop */}
           <div className="hidden sm:grid sm:grid-cols-4 border border-[#dfe9e6] rounded-[22px] overflow-hidden mt-8 sm:mt-11">
             {highlights.map((h, i) => (
               <div
@@ -79,7 +88,7 @@ export default function Testimonials() {
               </div>
             ))}
           </div>
-          {/* Mobile: 2-col simple grid */}
+          {/* Mobile */}
           <div className="grid grid-cols-2 gap-3 mt-8 sm:hidden">
             {highlights.map((h, i) => (
               <div
@@ -101,7 +110,9 @@ export default function Testimonials() {
         <div className="w-[min(760px,92%)] mx-auto text-center reveal">
           <span className="eyebrow justify-center">SHARE YOUR EXPERIENCE</span>
           <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(26px, 3.5vw, 44px)' }}>Had a great visit?</h2>
-          <p className="text-[#718082] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We'd love to hear about your experience. Leave us a review on Google and help others discover trusted dental care in Thiruvananthapuram.</p>
+          <p className="text-[#718082] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">
+            We'd love to hear about your experience. Leave us a review on Google and help others discover trusted dental care in Thiruvananthapuram.
+          </p>
           <a
             href="https://g.page/r/review"
             target="_blank"
