@@ -1,47 +1,55 @@
 ﻿import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
-import doc1 from '@/assets/doctors/Smiling Doctor in Teal Scrubs and Lab Coat (1).png'
-import doc2 from '@/assets/doctors/Smiling Doctor in White Coat.png'
-import doc3 from '@/assets/doctors/Generated Image November 28, 2026 - 3_51PM.png'
-import doc4 from '@/assets/doctors/Professional Doctor Portrait in Teal Scrubs.webp'
-import doc5 from '@/assets/doctors/Friendly South Asian Doctor Portrait.webp'
+import doc1 from '@/assets/doctors/Dr. Aneesh Mohan.png'
+import doc2 from '@/assets/doctors/Dr. Vinod Nair.png'
+import doc3 from '@/assets/doctors/Dr. Priyadarshini G R.png'
+import doc4 from '@/assets/doctors/Dr. Darwin Dominic.webp'
+import doc5 from '@/assets/doctors/Dr. Anjana Ravindran.webp'
+import doc6 from '@/assets/doctors/Dr. Harshita.png'
 
 const doctors = [
   {
-    name: 'Dr. [Name]',
-    qual: 'BDS, MDS (Oral Medicine & Radiology)',
+    name: 'Dr. Aneesh Mohan',
+    qual: 'MDS (Prosthodontist)',
     spec: 'Oral Diagnosis & Comprehensive Dental Care',
     desc: 'Specialising in oral medicine and radiology, providing expert diagnosis and comprehensive dental care at our Manacaud clinic.',
     img: doc1,
   },
   {
-    name: 'Dr. [Name]',
-    qual: 'BDS, MDS (Orthodontics)',
+    name: 'Dr. Vinod Nair Sreekumar',
+    qual: 'BDS, MDS (Oral and maxillofacial surgeon)',
     spec: 'Braces & Clear Aligners',
     desc: 'An experienced orthodontist focused on helping patients achieve well-aligned teeth and confident smiles through braces and aligner therapy.',
     img: doc2,
   },
   {
-    name: 'Dr. [Name]',
-    qual: 'BDS, MDS (Periodontology)',
+    name: 'Dr. Priyadarshini G R',
+    qual: 'BDS, MDS (Pedodontist)',
     spec: 'Gum Treatment & Preventive Care',
     desc: 'Dedicated to diagnosing and managing gum disease and providing comprehensive preventive dental care for long-term oral health.',
     img: doc3,
   },
   {
-    name: 'Dr. [Name]',
-    qual: 'BDS, MDS (Conservative Dentistry & Endodontics)',
+    name: 'Dr. Darwin Dominic',
+    qual: 'BDS, MDS (Orthodontist)',
     spec: 'Root Canal Treatment & Restorations',
     desc: 'Focused on preserving natural teeth through precise root canal treatment, tooth-coloured restorations and minimally invasive techniques.',
     img: doc4,
   },
   {
-    name: 'Dr. [Name]',
-    qual: 'BDS, MDS (Oral & Maxillofacial Surgery)',
+    name: 'Dr. ANJANA RAVINDRAN',
+    qual: 'BDS, MDS (Prosthodontist)',
     spec: 'Implants & Surgical Care',
     desc: 'Specialising in dental implants and oral surgery, providing precise, comfortable surgical care for patients requiring advanced procedures.',
     img: doc5,
+  },
+  {
+    name: 'Dr. Harshita',
+    qual: 'BDS',
+    spec: 'General & Preventive Dentistry',
+    desc: 'Committed to delivering thorough and compassionate general dental care, helping patients of all ages maintain a healthy and confident smile.',
+    img: doc6,
   },
 ]
 
