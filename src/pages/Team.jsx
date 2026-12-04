@@ -1,57 +1,7 @@
 ﻿import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
-import doc1 from '@/assets/doctors/Dr. Aneesh Mohan.png'
-import doc2 from '@/assets/doctors/Dr. Vinod Nair.png'
-import doc3 from '@/assets/doctors/Dr. Priyadarshini G R.png'
-import doc4 from '@/assets/doctors/Dr. Darwin Dominic.webp'
-import doc5 from '@/assets/doctors/Dr. Anjana Ravindran.webp'
-import doc6 from '@/assets/doctors/Dr. Harshita.png'
-
-const doctors = [
-  {
-    name: 'Dr. Aneesh Mohan',
-    qual: 'MDS (Prosthodontist)',
-    spec: 'Oral Diagnosis & Comprehensive Dental Care',
-    desc: 'Specialising in oral medicine and radiology, providing expert diagnosis and comprehensive dental care at our Manacaud clinic.',
-    img: doc1,
-  },
-  {
-    name: 'Dr. Vinod Nair Sreekumar',
-    qual: 'BDS, MDS (Oral and maxillofacial surgeon)',
-    spec: 'Braces & Clear Aligners',
-    desc: 'An experienced orthodontist focused on helping patients achieve well-aligned teeth and confident smiles through braces and aligner therapy.',
-    img: doc2,
-  },
-  {
-    name: 'Dr. Priyadarshini G R',
-    qual: 'BDS, MDS (Pedodontist)',
-    spec: 'Gum Treatment & Preventive Care',
-    desc: 'Dedicated to diagnosing and managing gum disease and providing comprehensive preventive dental care for long-term oral health.',
-    img: doc3,
-  },
-  {
-    name: 'Dr. Darwin Dominic',
-    qual: 'BDS, MDS (Orthodontist)',
-    spec: 'Root Canal Treatment & Restorations',
-    desc: 'Focused on preserving natural teeth through precise root canal treatment, tooth-coloured restorations and minimally invasive techniques.',
-    img: doc4,
-  },
-  {
-    name: 'Dr. ANJANA RAVINDRAN',
-    qual: 'BDS, MDS (Prosthodontist)',
-    spec: 'Implants & Surgical Care',
-    desc: 'Specialising in dental implants and oral surgery, providing precise, comfortable surgical care for patients requiring advanced procedures.',
-    img: doc5,
-  },
-  {
-    name: 'Dr. Harshita',
-    qual: 'BDS',
-    spec: 'General & Preventive Dentistry',
-    desc: 'Committed to delivering thorough and compassionate general dental care, helping patients of all ages maintain a healthy and confident smile.',
-    img: doc6,
-  },
-]
+import { doctors } from '@/data/doctors'
 
 const values = [
   { icon: '🎓', title: 'Qualified Specialists', desc: 'Each doctor holds postgraduate qualifications in their field, bringing specialist-level expertise to your care.' },
@@ -87,7 +37,7 @@ export default function Team() {
                 {/* Photo */}
                 <div className="overflow-hidden bg-[#eaf4f1]" style={{ height: 'clamp(260px, 28vw, 340px)' }}>
                   <img
-                    src={d.img}
+                    src={d.photo}
                     alt={d.name}
                     loading="lazy"
                     decoding="async"
@@ -97,11 +47,11 @@ export default function Team() {
 
                 {/* Info */}
                 <div className="p-5 sm:p-6">
-                  <p className="text-[#236b68] text-xs font-bold tracking-[0.05em] uppercase mb-3">{d.qual}</p>
+                  <p className="text-[#236b68] text-xs font-bold tracking-[0.05em] uppercase mb-3">{d.qualification}</p>
                   <h3 className="text-[19px] sm:text-[20px] font-bold mb-0">{d.name}</h3>
                   <div className="w-10 h-[3px] bg-[#c6a66b] rounded my-3" />
-                  <p className="font-bold text-[13px] text-[#153f43] mb-2">{d.spec}</p>
-                  <p className="text-[#718082] text-[13px] leading-[1.75] m-0">{d.desc}</p>
+                  <p className="font-bold text-[13px] text-[#153f43] mb-2">{d.specialisation}</p>
+                  <p className="text-[#718082] text-[13px] leading-[1.75] m-0">{d.bio}</p>
                 </div>
               </article>
             ))}
