@@ -1,6 +1,7 @@
-﻿import { useState } from 'react'
-import { MapPin, Phone, MessageCircle, Mail, Globe, Clock } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Phone, MapPin, Mail, Globe, Clock, Siren } from 'lucide-react'
 import PageHero from '@/components/shared/PageHero'
+import { Button } from '@/components/ui/button'
 
 export default function Contact() {
   const [form, setForm] = useState({ n: '', p: '', b: '', t: '', d: '', time: '', m: '' })
@@ -44,14 +45,14 @@ export default function Contact() {
 
             <div className="grid gap-4">
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0 text-[17px]" aria-hidden="true">📞</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Phone size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Call Us</small>
                   <strong><a href="tel:+919747405236" className="hover:text-[#236b68] transition-colors">+91 97474 05236</a></strong>
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0 text-[17px]" aria-hidden="true">📍</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><MapPin size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Visit Us</small>
                   <strong className="block">Manacaud, Thiruvananthapuram, Kerala</strong>
@@ -59,7 +60,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0 text-[17px]" aria-hidden="true">✉️</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Mail size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Email Us</small>
                   <strong>
@@ -70,7 +71,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0 text-[17px]" aria-hidden="true">🌐</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Globe size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Website</small>
                   <strong>
@@ -81,7 +82,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0 text-[17px]" aria-hidden="true">🕐</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Clock size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Clinic Hours</small>
                   <strong className="block">[Mon–Sat: Hours to be confirmed]</strong>
@@ -90,12 +91,11 @@ export default function Contact() {
               </div>
             </div>
 
-            <a
-              href="https://wa.me/919747405236?text=Hello%20White%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment."
-              className="inline-flex items-center gap-2.5 mt-6 bg-[#153f43] text-white border-0 rounded-full px-5 py-3.5 font-bold text-[13px] hover:bg-[#236b68] hover:-translate-y-px transition-all min-h-[48px]"
-            >
-              Book on WhatsApp →
-            </a>
+            <Button variant="primary" asChild className="mt-6">
+              <a href="https://wa.me/919747405236?text=Hello%20White%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment.">
+                Book on WhatsApp <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </a>
+            </Button>
           </div>
 
           {/* Right: Booking form */}
@@ -167,12 +167,9 @@ export default function Contact() {
                 />
               </label>
               <div className="sm:col-span-2">
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2.5 bg-[#153f43] text-white border-0 rounded-full py-3.5 sm:py-4 font-bold text-[14px] hover:bg-[#236b68] hover:-translate-y-px transition-all cursor-pointer min-h-[52px]"
-                >
-                  Send on WhatsApp →
-                </button>
+                <Button type="submit" variant="primary" className="w-full min-h-[52px]">
+                  Send on WhatsApp <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </Button>
               </div>
               <p className="sm:col-span-2 text-[11px] text-[#98a4a4] text-center m-0">
                 Submitting this form does not confirm an appointment. Our team will get in touch to confirm availability.
@@ -225,7 +222,7 @@ export default function Contact() {
             <span className="eyebrow">URGENT CARE</span>
             <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Emergency contact.</h2>
             <div className="mt-4 bg-gradient-to-br from-[rgba(21,63,67,.06)] to-[rgba(35,107,104,.1)] border border-[#236b68] rounded-[18px] p-5 sm:p-7 flex gap-4 sm:gap-5 items-start">
-              <div className="text-[26px] sm:text-[28px] flex-shrink-0 mt-0.5" aria-hidden="true">🦷</div>
+              <div className="flex-shrink-0 mt-0.5" aria-hidden="true"><Siren size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
               <div>
                 <h3 className="text-[16px] sm:text-[17px] font-bold text-[#236b68] mb-2">Dental Emergency?</h3>
                 <p className="text-[13px] text-[#718082] leading-[1.75] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
@@ -233,7 +230,7 @@ export default function Contact() {
                   <strong>Call us:</strong>{' '}
                   <a href="tel:+919747405236" className="text-[#236b68] font-bold hover:underline">+91 97474 05236</a><br />
                   <strong>WhatsApp:</strong>{' '}
-                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="text-[#236b68] font-bold hover:underline">Message us now →</a>
+                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="inline-flex items-center gap-1 text-[#236b68] font-bold hover:underline">Message us now <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
                 </p>
               </div>
             </div>

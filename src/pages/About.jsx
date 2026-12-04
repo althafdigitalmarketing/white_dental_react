@@ -1,5 +1,6 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import PageHero from '@/components/shared/PageHero'
+import { Award, HeartHandshake, ShieldCheck, Microscope, Siren, MessageCircleHeart, Check, ArrowRight } from 'lucide-react'
 import CtaBanner from '@/components/shared/CtaBanner'
 import { Button } from '@/components/ui/button'
 import DoctorCarousel from '@/components/ui/DoctorCarousel'
@@ -9,16 +10,16 @@ import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
 import smilingPatient from '@/assets/smiling patient.png'
 
 const missionCards = [
-  { icon: '🏅', title: 'Excellence in Care', desc: 'We hold ourselves to the highest standards of dental practice — using proven techniques and staying current with advances in the field.' },
-  { icon: '❤️', title: 'Compassion First', desc: 'We listen, we understand, and we treat every patient as an individual. Dental anxiety is real, and we work to make every visit calm and reassuring.' },
-  { icon: '🤝', title: 'Transparency & Trust', desc: 'We explain your options clearly and honestly, so you can make informed decisions about your dental health with full confidence.' },
+  { icon: Award, title: 'Excellence in Care', desc: 'We hold ourselves to the highest standards of dental practice — using proven techniques and staying current with advances in the field.' },
+  { icon: HeartHandshake, title: 'Compassion First', desc: 'We listen, we understand, and we treat every patient as an individual. Dental anxiety is real, and we work to make every visit calm and reassuring.' },
+  { icon: ShieldCheck, title: 'Transparency & Trust', desc: 'We explain your options clearly and honestly, so you can make informed decisions about your dental health with full confidence.' },
 ]
 
 const whyPoints = [
-  { icon: '🏅', title: 'Quality Dental Care', desc: 'Our dedicated team provides care with attention to your individual needs.' },
-  { icon: '🔬', title: 'Modern Treatment Approaches', desc: 'We offer contemporary dental treatment options suited to different oral health concerns.' },
-  { icon: '🚨', title: 'Emergency Dental Care', desc: 'Contact our clinic for urgent dental concerns and guidance.' },
-  { icon: '💬', title: 'Patient-focused Attention', desc: 'We take time to understand your concerns and help you make informed decisions about your dental health.' },
+  { icon: Award, title: 'Quality Dental Care', desc: 'Our dedicated team provides care with attention to your individual needs.' },
+  { icon: Microscope, title: 'Modern Treatment Approaches', desc: 'We offer contemporary dental treatment options suited to different oral health concerns.' },
+  { icon: Siren, title: 'Emergency Dental Care', desc: 'Contact our clinic for urgent dental concerns and guidance.' },
+  { icon: MessageCircleHeart, title: 'Patient-focused Attention', desc: 'We take time to understand your concerns and help you make informed decisions about your dental health.' },
 ]
 
 export default function About() {
@@ -83,11 +84,15 @@ export default function About() {
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6 sm:mb-7">
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
                 <div key={p} className="flex gap-2 items-start text-[12px] sm:text-[13px] font-bold">
-                  <span className="text-[#236b68] font-black mt-0.5" aria-hidden="true">✓</span> {p}
+                  <Check size={16} strokeWidth={2.5} className="text-[#236b68] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
                 </div>
               ))}
             </div>
-            <Button asChild><Link to="/contact">Book a Visit →</Link></Button>
+            <Button asChild>
+              <Link to="/contact">
+                Book a Visit <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -107,7 +112,7 @@ export default function About() {
                 className="bg-white border border-[#dfe9e6] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#eaf4f1] grid place-items-center text-[24px] sm:text-[26px] mx-auto mb-4 sm:mb-5" aria-hidden="true">{m.icon}</div>
+                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#eaf4f1] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{m.title}</h3>
                 <p className="text-[13px] text-[#778586] leading-[1.75] m-0">{m.desc}</p>
               </div>
@@ -133,12 +138,12 @@ export default function About() {
             <h2 className="leading-[1.1] mt-4 mb-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Care That Puts You First.</h2>
             <p className="text-[#718082] max-w-[570px] leading-[1.8] mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.</p>
             <div className="grid gap-4 sm:gap-5">
-              {whyPoints.map(({ icon, title, desc }) => (
-                <div key={title} className="flex gap-3.5 sm:gap-4">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#eaf4f1] grid place-items-center text-lg sm:text-xl" aria-hidden="true">{icon}</div>
+              {whyPoints.map(item => (
+                <div key={item.title} className="flex gap-3.5 sm:gap-4">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#eaf4f1] grid place-items-center" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
                   <div>
-                    <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{title}</h3>
-                    <p className="text-[13px] text-[#788687] leading-[1.65] m-0">{desc}</p>
+                    <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{item.title}</h3>
+                    <p className="text-[13px] text-[#788687] leading-[1.65] m-0">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -168,7 +173,11 @@ export default function About() {
               <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Meet our doctors.</h2>
               <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Our team of qualified dental professionals is here to guide you every step of the way.</p>
             </div>
-            <Button variant="ghost" asChild><Link to="/team">Meet the Full Team →</Link></Button>
+            <Button variant="secondary" asChild>
+              <Link to="/team">
+                Meet the Full Team <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
           <DoctorCarousel />
         </div>

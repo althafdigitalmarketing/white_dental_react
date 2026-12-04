@@ -50,7 +50,7 @@ export const doctors = [
   },
   {
     id: 'anjana-ravindran',
-    name: 'Dr. ANJANA RAVINDRAN',
+    name: 'Dr. Anjana Ravindran',
     qualification: 'BDS, MDS (Prosthodontist)',
     specialisation: 'Implants & Surgical Care',
     bio: 'Specialising in dental implants and oral surgery, providing precise, comfortable surgical care for patients requiring advanced procedures.',

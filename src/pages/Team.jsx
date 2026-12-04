@@ -1,12 +1,13 @@
-﻿import PageHero from '@/components/shared/PageHero'
+import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
+import { GraduationCap, HeartHandshake, BookOpenCheck } from 'lucide-react'
 import { doctors } from '@/data/doctors'
 
 const values = [
-  { icon: '🎓', title: 'Qualified Specialists', desc: 'Each doctor holds postgraduate qualifications in their field, bringing specialist-level expertise to your care.' },
-  { icon: '❤️', title: 'Patient-Centred Approach', desc: 'Our team takes time to listen, understand your concerns and explain your treatment options without pressure.' },
-  { icon: '🔄', title: 'Ongoing Learning', desc: 'We stay current with advances in dental practice to ensure you receive care that reflects contemporary standards.' },
+  { icon: GraduationCap, title: 'Qualified Specialists', desc: 'Each doctor holds postgraduate qualifications in their field, bringing specialist-level expertise to your care.' },
+  { icon: HeartHandshake, title: 'Patient-Centred Approach', desc: 'Our team takes time to listen, understand your concerns and explain your treatment options without pressure.' },
+  { icon: BookOpenCheck, title: 'Ongoing Learning', desc: 'We stay current with advances in dental practice to ensure you receive care that reflects contemporary standards.' },
 ]
 
 export default function Team() {
@@ -67,15 +68,17 @@ export default function Team() {
             <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>What our team stands for.</h2>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
-            {values.map((v, i) => (
+            {values.map((item, i) => (
               <div
-                key={v.title}
+                key={item.title}
                 className="bg-white border border-[#dfe9e6] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] sm:rounded-[20px] bg-[#eaf4f1] grid place-items-center text-[26px] sm:text-[28px] mx-auto mb-4 sm:mb-5" aria-hidden="true">{v.icon}</div>
-                <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{v.title}</h3>
-                <p className="text-[13px] text-[#778586] leading-[1.75] m-0">{v.desc}</p>
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[18px] sm:rounded-[20px] bg-[#eaf4f1] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true">
+                  <item.icon size={28} strokeWidth={1.75} className="text-[#236b68]" />
+                </div>
+                <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{item.title}</h3>
+                <p className="text-[13px] text-[#778586] leading-[1.75] m-0">{item.desc}</p>
               </div>
             ))}
           </div>

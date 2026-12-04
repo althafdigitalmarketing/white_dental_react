@@ -1,11 +1,12 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import logo from '@/assets/logo.svg'
 
 const navLinks = [
   { label: 'About', to: '/about' },
+  { label: 'Our Doctors', to: '/team' },
   { label: 'Treatments', to: '/treatments' },
   { label: 'Why Us', to: '/why-us' },
   { label: 'Gallery', to: '/gallery' },
@@ -13,25 +14,25 @@ const navLinks = [
   { label: 'Contact', to: '/contact' },
 ]
 
+// Natural height of the fixed header at rest (pill 58px + py-2.5 × 2), measured
+// in the browser. Used to hold space on non-Home pages so nothing hides behind
+// the pill — Home's full-bleed hero intentionally slides under it.
+const HEADER_H = 78
+
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false)
+  const [scrolled, setScrolled]     = useState(() => window.scrollY > 20)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location  = useLocation()
   const isHome    = location.pathname === '/'
   const menuRef   = useRef(null)
 
-  // Scroll state
+  // Scroll state — state is set only inside the scroll event callback; the
+  // initial value comes from the lazy useState initializer, not the effect body.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  // Close on route change
-  useEffect(() => {
-    setMobileOpen(false)
-  }, [location.pathname])
 
   // Close on outside click
   useEffect(() => {
@@ -56,20 +57,28 @@ export default function Navbar() {
   }, [mobileOpen])
 
   return (
+    <>
     <header
       className={`
-        z-50 w-full px-0 transition-all duration-300
-        ${isHome ? 'absolute top-0 left-0 right-0' : 'sticky top-0'}
-        ${scrolled && !isHome ? 'py-1.5' : 'py-2.5'}
+          fixed top-0 left-0 right-0 z-50 w-full px-0 transition-all duration-300
+          ${scrolled && !isHome ? 'py-1.5' : 'py-2.5'}
       `}
     >
       <div ref={menuRef} className="w-[min(1160px,92%)] mx-auto relative">
         {/* Main bar */}
-        <div className="flex items-center justify-between bg-[rgba(26,122,110,0.55)] backdrop-blur-[18px] rounded-full px-2.5 py-1.5 gap-3 shadow-[0_8px_32px_rgba(0,0,0,.18)] border border-white/20">
+        <div
+          className={`
+            flex items-center justify-between bg-[rgba(26,122,110,0.55)] rounded-full px-2.5 py-1.5 gap-3 border border-white/20 transition-all duration-300
+            ${scrolled
+              ? 'backdrop-blur-[26px] shadow-[0_10px_36px_rgba(0,0,0,.25)]'
+              : 'backdrop-blur-[18px] shadow-[0_8px_32px_rgba(0,0,0,.18)]'}
+          `}
+        >
 
           {/* Logo */}
           <Link
             to="/"
+            onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2 flex-shrink-0 no-underline min-h-[44px]"
             aria-label="White Dental Clinic — home"
           >
@@ -95,7 +104,8 @@ export default function Navbar() {
               <Link
                 key={to}
                 to={to}
-                className={`px-3 py-2 rounded-full transition-all duration-200 whitespace-nowrap hover:bg-white/12 hover:text-white min-h-[36px] flex items-center ${
+                onClick={() => setMobileOpen(false)}
+                className={`px-2.5 py-2 rounded-full transition-all duration-200 whitespace-nowrap hover:bg-white/12 hover:text-white min-h-[36px] flex items-center ${
                   location.pathname === to ? 'text-white font-bold bg-white/10' : ''
                 }`}
                 aria-current={location.pathname === to ? 'page' : undefined}
@@ -108,12 +118,14 @@ export default function Navbar() {
           {/* CTA + hamburger */}
           <div className="flex items-center gap-2 flex-shrink-0">
             <Button
-              variant="teal"
+              variant="primary"
               size="nav"
               asChild
-              className="hidden md:inline-flex text-xs"
+              className="hidden md:inline-flex text-xs gap-2"
             >
-              <Link to="/contact">Book Appointment ↗</Link>
+              <Link to="/contact">
+                Book Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
             </Button>
 
             <button
@@ -151,13 +163,13 @@ export default function Navbar() {
             ))}
             <div className="pt-1">
               <Button
-                variant="teal"
+                variant="primary"
                 size="sm"
                 asChild
                 className="w-full justify-center min-h-[48px] text-sm"
               >
                 <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                  Book Appointment ↗
+                  Book Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </Button>
             </div>
@@ -165,5 +177,8 @@ export default function Navbar() {
         )}
       </div>
     </header>
+    {/* Keeps non-Home pages' first section clear of the fixed pill. */}
+    {!isHome && <div aria-hidden="true" style={{ height: HEADER_H }} />}
+    </>
   )
 }

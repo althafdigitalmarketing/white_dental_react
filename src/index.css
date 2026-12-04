@@ -13,6 +13,10 @@
   --font-sans: 'DM Sans', sans-serif;
   --font-heading: 'Manrope', sans-serif;
 
+  /* Heading typography — kept gentle so Manrope doesn't look squeezed */
+  --tracking-heading: -0.02em;
+  --word-spacing-heading: 0.08em;
+
   --shadow-card: 0 22px 70px rgba(22, 63, 67, 0.09);
 }
 
@@ -59,9 +63,12 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
+  /* Shared heading typography — applies to semantic headings and every
+     Manrope-styled heading/stat number so spacing stays consistent. */
+  h1, h2, h3, h4, .font-\[Manrope\] {
     font-family: var(--font-heading);
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-heading);
+    word-spacing: var(--word-spacing-heading);
   }
 
   a {
@@ -94,6 +101,14 @@
     background: var(--color-gold);
     display: block;
     flex-shrink: 0;
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 0.5s ease-out;
+  }
+
+  /* Shared large section heading — the h2 titles used across Home */
+  .section-heading {
+    font-size: clamp(30px, 3.6vw, 46px);
   }
 
   /* Responsive section spacing helper */
@@ -117,6 +132,63 @@
 .reveal.visible {
   opacity: 1;
   transform: none;
+}
+/* Safety net: with scripts unavailable the observer can never add .visible,
+   so never leave reveal content stuck at opacity 0. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Eyebrow gold dash grows from 0 to full width when its section reveals.
+   Unlayered so it beats the layered base transform above; eyebrows that are
+   not inside a .reveal keep the full-width dash. */
+.reveal:not(.visible) .eyebrow::before {
+  transform: scaleX(0);
+}
+
+/* ─── Animated heading (word-by-word reveal) ──────────── */
+.ah-word {
+  display: inline-block;
+  position: relative;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.ah.is-shown .ah-word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gold underline — draws left→right after the words have appeared.
+   Absolutely positioned, so it never affects line wrapping. */
+.ah-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 2px;
+  background: #c9a45c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s ease-out;
+  transition-delay: var(--ah-total, 0ms);
+}
+.ah.is-shown .ah-underline {
+  transform: scaleX(1);
+}
+
+/* Very subtle vertical gradient — dark sections (Treatments, Journey) only. */
+.ah--gradient {
+  background-image: linear-gradient(180deg, #ffffff 0%, #cfe5df 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 /* ─── Progress bar ────────────────────────────────────── */
@@ -318,5 +390,13 @@ textarea:focus-visible {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* Animated headings: show outright, no word motion, no drawing underline. */
+  .ah-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ah-underline {
+    transform: scaleX(1) !important;
   }
 }

@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { MapPin, Phone, MessageCircle, Mail, Globe } from 'lucide-react'
 import logo from '@/assets/logo.svg'
 
@@ -116,7 +116,7 @@ export default function Footer() {
           className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-bold border border-[#c9d9d5] text-[#153f43] bg-white/90 hover:bg-white transition-colors min-h-[48px]"
           aria-label="Call White Dental Clinic"
         >
-          ☎ Call
+          <Phone size={14} strokeWidth={1.75} aria-hidden="true" /> Call
         </a>
         <a
           href="https://wa.me/919747405236?text=Hello%20White%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment."

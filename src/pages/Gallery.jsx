@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
+import { MoveHorizontal, Armchair, Stethoscope } from 'lucide-react'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
@@ -65,13 +66,13 @@ export default function Gallery() {
             ))}
             <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#d6ede9] to-[#eaf4f1] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="text-4xl mb-2.5" aria-hidden="true">🦷</div>
+                <div className="mb-2.5" aria-hidden="true"><Armchair size={36} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <span className="text-xs font-bold text-[#236b68]">Waiting Area</span>
               </div>
             </figure>
             <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#d6ede9] to-[#eaf4f1] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="text-4xl mb-2.5" aria-hidden="true">🏥</div>
+                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={36} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <span className="text-xs font-bold text-[#236b68]">Treatment Room</span>
               </div>
             </figure>
@@ -129,7 +130,7 @@ export default function Gallery() {
               className="absolute top-0 bottom-0 w-[3px] bg-white pointer-events-none z-10"
               style={{ left: `${baPos}%`, transform: 'translateX(-50%)' }}
             >
-              <div className="absolute top-1/2 left-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-[#236b68] grid place-items-center shadow-[0_6px_20px_rgba(0,0,0,.2)] text-sm font-bold" aria-hidden="true">⇔</div>
+              <div className="absolute top-1/2 left-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-[#236b68] grid place-items-center shadow-[0_6px_20px_rgba(0,0,0,.2)]" aria-hidden="true"><MoveHorizontal size={20} strokeWidth={1.75} /></div>
             </div>
             <input
               type="range"
@@ -174,7 +175,7 @@ export default function Gallery() {
       <CtaBanner
         title="Your best smile is waiting."
         subtitle="Let our team create a treatment plan designed just for you."
-        btnLabel="Book a Consultation →"
+        btnLabel="Book a Consultation"
       />
     </>
   )

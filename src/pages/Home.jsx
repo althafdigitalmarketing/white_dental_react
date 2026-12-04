@@ -1,9 +1,14 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Stethoscope, ScanLine, Award, Star, Microscope, Siren, MessageCircleHeart, Phone, MessageCircle, MoveHorizontal, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import CtaBanner from '@/components/shared/CtaBanner'
+import TreatmentsShowcase from '@/components/sections/TreatmentsShowcase'
+import ReviewsCarousel from '@/components/ui/ReviewsCarousel'
+import CountUp from '@/components/ui/CountUp'
+import AnimatedHeading from '@/components/ui/AnimatedHeading'
+import { googleRating, googleReviewCount } from '@/data/site'
+import { stats } from '@/data/stats'
 
 // Hero images — eagerly imported (above the fold)
 import smilingPatient from '@/assets/smiling patient.png'
@@ -11,7 +16,6 @@ import clinicImg      from '@/assets/Gentle Pediatric Dental Examination.png'
 import clinicImg2     from '@/assets/Bright Modern Dental Clinic Interior.png'
 
 // Below-fold images — eagerly imported but rendered with loading="lazy"
-import rootcanal    from '@/assets/treatments/rootcanal.jpg'
 import pediatricImg from '@/assets/Gentle Pediatric Dental Examination.png'
 import whiteSmile   from '@/assets/Bright, Healthy White Smile.png'
 import stainedSmile from '@/assets/Close-Up of a Stained Smile.png'
@@ -41,41 +45,12 @@ const heroSlides = [
 ]
 
 const trustItems = [
-  { icon: '🏥', title: '2 Clinic Locations', sub: 'Manacaud & Kamaleshwaram' },
-  { icon: '🦷', title: '10+ Treatments', sub: 'Comprehensive dental care' },
-  { icon: '📸', title: 'OPG & IOPA Imaging', sub: 'At Manacaud clinic' },
-  { icon: '🌟', title: '20+ Years Experience', sub: 'Established 2004' },
+  { icon: MapPin,      title: '2 Clinic Locations',   sub: 'Manacaud & Kamaleshwaram' },
+  { icon: Stethoscope, title: '10+ Treatments',      sub: 'Comprehensive dental care' },
+  { icon: ScanLine,    title: 'OPG & IOPA Imaging',  sub: 'At Manacaud clinic' },
+  { icon: Award,       title: '20+ Years Experience', sub: 'Established 2004' },
 ]
 
-const treatments = [
-  { title: 'Root Canal Treatment', desc: 'Preserve your natural tooth by treating deep decay or infection with modern endodontic care.', img: rootcanal },
-  { title: 'Dental Implants', desc: 'A long-term solution for replacing missing teeth that restores natural function and appearance.', img: clinicImg2 },
-  { title: 'Clear Aligners', desc: 'Discreet, removable trays that gradually straighten your teeth with minimal impact on daily life.', img: smilingPatient },
-  { title: 'Teeth Whitening', desc: 'Professional whitening to address discolouration and brighten the appearance of your smile.', img: whiteSmile },
-  { title: 'Crowns & Bridges', desc: 'Restorative options to protect damaged teeth or fill the gap left by a missing tooth.', img: pediatricImg },
-  { title: 'Braces & Orthodontics', desc: 'Correct misaligned teeth and bite issues with braces suited to children, teens and adults.', img: clinicImg },
-]
-
-const reviews = [
-  {
-    stars: 5,
-    text: "The team at White Dental made me feel completely comfortable. I had been putting off my root canal for months — wish I'd come sooner.",
-    name: 'Priya R.',
-    location: 'Manacaud',
-  },
-  {
-    stars: 5,
-    text: "Excellent service and very professional staff. The clinic is clean and modern. Dr. Fayaz took the time to explain my treatment options clearly.",
-    name: 'Arun K.',
-    location: 'Kamaleshwaram',
-  },
-  {
-    stars: 5,
-    text: "My daughter was terrified of dentists. The team here was incredibly patient and gentle with her. She actually enjoyed the visit!",
-    name: 'Sindhu M.',
-    location: 'Thiruvananthapuram',
-  },
-]
 
 const steps = [
   { num: '01', title: 'Book a Consultation', desc: 'Call, WhatsApp or use our online form to schedule an appointment at a time that suits you.' },
@@ -96,6 +71,7 @@ export default function Home() {
   const [openFaq, setOpenFaq]   = useState(null)
   const [baPos, setBaPos]       = useState(50)
   const autoRef = useRef(null)
+  const stripRef = useRef(null)
 
   const startAuto = () => {
     clearInterval(autoRef.current)
@@ -105,6 +81,20 @@ export default function Home() {
   useEffect(() => {
     startAuto()
     return () => clearInterval(autoRef.current)
+  }, [])
+
+  // Safety net for the trust strip. Its cards rely on the shared .reveal
+  // IntersectionObserver in Layout.jsx to gain .visible; if that observer
+  // never fires (element outside its threshold, script hiccup) the section
+  // would keep its height but show as blank white space. Force them visible
+  // shortly after mount so no card can ever stay at opacity 0.
+  useEffect(() => {
+    const el = stripRef.current
+    if (!el) return
+    const t = setTimeout(() => {
+      el.querySelectorAll('.reveal').forEach(node => node.classList.add('visible'))
+    }, 1200)
+    return () => clearTimeout(t)
   }, [])
 
   const goTo = (i) => { setSlide(i); startAuto() }
@@ -141,29 +131,25 @@ export default function Home() {
         ))}
 
         {/* Copy */}
-        <div className="absolute inset-0 flex items-center z-10">
+        <div className="absolute inset-0 flex items-center z-10 pt-[96px] sm:pt-[112px]">
           <div className="w-[min(1160px,92%)] mx-auto px-0">
-            <div className="max-w-[600px]">
+            <div className="max-w-[760px]">
               <span className="block text-[11px] tracking-[0.2em] uppercase font-bold text-white/75 mb-4 sm:mb-5">
                 {heroSlides[slide].eyebrow}
               </span>
-              <h1 className="font-[Manrope] leading-[1.05] font-extrabold text-white mb-4 sm:mb-5 tracking-[-0.03em] whitespace-pre-line"
-                style={{ fontSize: 'clamp(32px, 5.8vw, 80px)' }}>
+              <h1 className="font-[Manrope] leading-[1.05] font-extrabold text-white mb-4 sm:mb-5 whitespace-pre-line max-w-[720px]"
+                style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}>
                 {heroSlides[slide].heading}
               </h1>
               <p className="text-white/82 leading-[1.75] max-w-[460px] mb-7 sm:mb-8"
                 style={{ fontSize: 'clamp(14px, 1.4vw, 17px)' }}>
                 {heroSlides[slide].sub}
               </p>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2.5 bg-white text-[#153f43] rounded-full px-6 py-3 sm:px-7 sm:py-3.5 font-extrabold text-[13px] tracking-[0.06em] uppercase hover:bg-[#e8f5f2] hover:-translate-y-0.5 transition-all min-h-[44px]"
-              >
-                Book an Appointment <ArrowRight size={15} />
-              </Link>
-              <p className="mt-4 text-xs text-white/55 italic hidden sm:block">
-                Two locations · Manacaud & Kamaleshwaram, Thiruvananthapuram
-              </p>
+              <Button variant="on-image" size="default" asChild className="min-h-[44px]">
+                <Link to="/contact">
+                  Book an Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -197,22 +183,21 @@ export default function Home() {
             />
           ))}
         </div>
-
-        {/* Counter */}
-        <span className="absolute bottom-6 sm:bottom-8 right-5 sm:right-8 z-10 text-white/55 text-xs font-bold tracking-[0.1em]" aria-hidden="true">
-          {String(slide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
-        </span>
       </section>
 
       {/* ── TRUST STRIP ───────────────────────────────────── */}
-      <section className="py-6 sm:py-7 border-b border-[#dfe9e6]" aria-label="Clinic highlights">
-        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+      <section ref={stripRef} className="relative z-20 -mt-10 pb-6 sm:pb-7" aria-label="Clinic highlights">
+        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {trustItems.map((t, i) => (
-            <div key={i} className="flex items-center gap-2.5 sm:gap-3">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 grid place-items-center bg-[#eaf4f1] rounded-[14px] text-base sm:text-lg flex-shrink-0" aria-hidden="true">{t.icon}</div>
-              <div>
-                <strong className="block text-[12px] sm:text-[13px] leading-tight">{t.title}</strong>
-                <small className="block text-[10px] sm:text-[11px] text-[#829091] mt-0.5">{t.sub}</small>
+            <div key={i} className="reveal h-full" style={{ '--d': `${i * 0.09}s` }}>
+              {/* Card styling + hover lift live on this inner wrapper so they
+                  can't fight the reveal's opacity/transform on the outer element. */}
+              <div className="h-full flex items-center gap-3 bg-white border border-[#dfe9e6] rounded-[20px] px-[22px] py-5 shadow-[0_10px_30px_rgba(26,70,72,0.08)] transition-all duration-[250ms] ease-out hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(26,70,72,0.16)] hover:border-[rgba(35,107,104,0.35)]">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 grid place-items-center bg-[#eaf4f1] rounded-[14px] flex-shrink-0" aria-hidden="true"><t.icon size={24} strokeWidth={1.75} className="text-[#153f43]" /></div>
+                <div>
+                  <strong className="block text-[12px] sm:text-[13px] leading-tight">{t.title}</strong>
+                  <small className="block text-[10px] sm:text-[11px] text-[#5f7172] mt-0.5">{t.sub}</small>
+                </div>
               </div>
             </div>
           ))}
@@ -272,11 +257,15 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6 sm:mb-7">
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
                 <div key={p} className="flex gap-2 items-start text-[12px] sm:text-[13px] font-bold">
-                  <span className="text-[#236b68] font-black mt-0.5" aria-hidden="true">✓</span> {p}
+                  <Check size={16} strokeWidth={2.5} className="text-[#236b68] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
                 </div>
               ))}
             </div>
-            <Button asChild><Link to="/about">Learn About Us ↗</Link></Button>
+            <Button asChild>
+              <Link to="/about">
+                Learn About Us <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -284,59 +273,23 @@ export default function Home() {
       {/* ── STATS ─────────────────────────────────────────── */}
       <section className="bg-[#153f43] text-white py-10 sm:py-12" aria-label="Clinic statistics">
         <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-          {[['20+', 'Years of Experience'], ['2', 'Clinic Locations'], ['OPG & IOPA', 'Imaging at Manacaud'], ['10+', 'Treatment Options']].map(([val, label]) => (
-            <div key={label} className="reveal">
-              <b className="block font-[Manrope] font-extrabold text-[#a5cbc3]" style={{ fontSize: 'clamp(28px, 4vw, 50px)' }}>{val}</b>
-              <small className="text-[#b7ccca] text-[11px] tracking-[0.07em] uppercase leading-tight block mt-1">{label}</small>
+          {stats.map(s => (
+            <div key={s.label} className="reveal">
+              <CountUp
+                value={s.value}
+                suffix={s.suffix}
+                display={s.display}
+                className="block font-[Manrope] font-extrabold text-[#a5cbc3] tabular-nums"
+                style={{ fontSize: 'clamp(28px, 4vw, 50px)' }}
+              />
+              <small className="text-[#b7ccca] text-[11px] tracking-[0.07em] uppercase leading-tight block mt-1">{s.label}</small>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── TREATMENTS ────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
-        <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap">
-            <div>
-              <span className="eyebrow">WHAT WE OFFER</span>
-              <h2 className="leading-[1.1] mt-3 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Treatments.</h2>
-              <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Every smile has different needs. Explore our comprehensive range of dental treatments.</p>
-            </div>
-            <Button variant="ghost" asChild><Link to="/treatments">View All →</Link></Button>
-          </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            {treatments.map((t, i) => (
-              <Card
-                key={t.title}
-                className="reveal group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(26,70,72,.08)]"
-                style={{ '--d': `${i * 0.08}s` }}
-              >
-                <div className="overflow-hidden bg-[#e3efec]" style={{ height: 'clamp(170px, 20vw, 215px)' }}>
-                  <img
-                    src={t.img}
-                    alt={t.title}
-                    loading="lazy"
-                    decoding="async"
-                    width="400"
-                    height="215"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <CardContent className="p-5 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-[Manrope] font-bold mb-2">{t.title}</h3>
-                  <p className="text-[13px] text-[#778586] leading-[1.7] mb-4">{t.desc}</p>
-                  <Link
-                    to="/treatments"
-                    className="text-xs font-extrabold text-[#236b68] inline-flex items-center gap-2 hover:gap-3 transition-all"
-                  >
-                    Learn more <ArrowRight size={12} aria-hidden="true" />
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── TREATMENTS SHOWCASE ────────────────────────────── */}
+      <TreatmentsShowcase />
 
       {/* ── WHY US ────────────────────────────────────────── */}
       <section className="py-14 sm:py-20 lg:py-24">
@@ -353,20 +306,27 @@ export default function Home() {
           </div>
           <div className="reveal">
             <span className="eyebrow">THE WHITE DENTAL DIFFERENCE</span>
-            <h2 className="leading-[1.1] mt-4 mb-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Care That Puts You First.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="Care That Puts You First."
+              highlight="First"
+              className="leading-[1.1] mt-4 mb-4 font-[Manrope] font-extrabold section-heading"
+            />
             <p className="text-[#718082] max-w-[570px] leading-[1.8] mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.</p>
             <div className="grid gap-4 sm:gap-5">
               {[
-                { icon: '🏅', title: 'Quality Dental Care', desc: 'Our dedicated team provides care with attention to your individual needs.' },
-                { icon: '🔬', title: 'Modern Treatment Approaches', desc: 'We offer contemporary dental treatment options suited to different oral health concerns.' },
-                { icon: '🚨', title: 'Emergency Dental Care', desc: 'Contact our clinic for urgent dental concerns and guidance.' },
-                { icon: '💬', title: 'Patient-focused Attention', desc: 'We take time to understand your concerns and help you make informed decisions.' },
-              ].map(({ icon, title, desc }) => (
-                <div key={title} className="flex gap-3.5 sm:gap-4">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#eaf4f1] grid place-items-center text-lg sm:text-xl" aria-hidden="true">{icon}</div>
+                { icon: Award, title: 'Quality Dental Care', desc: 'Our dedicated team provides care with attention to your individual needs.' },
+                { icon: Microscope, title: 'Modern Treatment Approaches', desc: 'We offer contemporary dental treatment options suited to different oral health concerns.' },
+                { icon: Siren, title: 'Emergency Dental Care', desc: 'Contact our clinic for urgent dental concerns and guidance.' },
+                { icon: MessageCircleHeart, title: 'Patient-focused Attention', desc: 'We take time to understand your concerns and help you make informed decisions.' },
+              ].map((item) => (
+                <div key={item.title} className="flex gap-3.5 sm:gap-4">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#eaf4f1] grid place-items-center" aria-hidden="true">
+                    <item.icon size={24} strokeWidth={1.75} className="text-[#153f43]" />
+                  </div>
                   <div>
-                    <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{title}</h3>
-                    <p className="text-[13px] text-[#788687] leading-[1.65] m-0">{desc}</p>
+                    <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{item.title}</h3>
+                    <p className="text-[13px] text-[#788687] leading-[1.65] m-0">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -380,15 +340,25 @@ export default function Home() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="max-w-[520px] reveal">
             <span className="eyebrow" style={{ color: '#a5cbc3' }}>YOUR EXPERIENCE WITH US</span>
-            <h2 className="leading-[1.1] mt-4 mb-3 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Your journey to a healthier smile.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="Your journey to a healthier smile."
+              highlight="smile"
+              gradient
+              className="leading-[1.1] mt-4 mb-3 font-[Manrope] font-extrabold section-heading"
+            />
             <p className="text-[#b7ccca] leading-[1.8] text-[14px] sm:text-[15px]">We make the process simple, clear and stress-free from first contact to final treatment.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 sm:mt-12">
             {steps.map((s, i) => (
-              <div key={s.num} className="border border-white/14 p-5 sm:p-6 rounded-[18px] reveal" style={{ '--d': `${i * 0.09}s` }}>
-                <span className="font-[Manrope] text-[34px] sm:text-[37px] font-extrabold text-[#79aaa0]">{s.num}</span>
-                <h3 className="text-[16px] sm:text-[17px] font-bold mt-4 mb-2">{s.title}</h3>
-                <p className="text-[13px] leading-[1.7] text-[#b7ccca] m-0">{s.desc}</p>
+              <div key={s.num} className="reveal" style={{ '--d': `${i * 0.09}s` }}>
+                {/* Hover lift lives on this inner wrapper so it can't fight
+                    the reveal's transform on the outer element. */}
+                <div className="h-full border border-[rgba(165,203,195,0.30)] hover:border-[rgba(165,203,195,0.55)] rounded-[18px] p-5 sm:p-6 transition-all duration-300 ease-out hover:-translate-y-1">
+                  <span className="font-[Manrope] text-[34px] sm:text-[37px] font-extrabold text-[#a5cbc3]">{s.num}</span>
+                  <h3 className="text-[16px] sm:text-[17px] font-bold mt-4 mb-2">{s.title}</h3>
+                  <p className="text-[13px] leading-[1.7] text-[#b7ccca] m-0">{s.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -400,7 +370,12 @@ export default function Home() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center reveal">
             <span className="eyebrow justify-center">SMILE TRANSFORMATIONS</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>See the difference.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="See the difference."
+              highlight="difference"
+              className="leading-[1.1] mt-4 font-[Manrope] font-extrabold section-heading"
+            />
             <p className="text-[#718082] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Slide to compare before and after treatment results.</p>
           </div>
           <div
@@ -427,7 +402,7 @@ export default function Home() {
             <span className="absolute left-3.5 top-3.5 bg-[rgba(21,63,67,.85)] text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">Before</span>
             <span className="absolute right-3.5 top-3.5 bg-[rgba(21,63,67,.85)] text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">After</span>
             <div className="ba-line" style={{ left: `${baPos}%` }}>
-              <i className="ba-handle" aria-hidden="true">⇔</i>
+              <i className="ba-handle" aria-hidden="true"><MoveHorizontal size={20} strokeWidth={1.75} /></i>
             </div>
             <input
               type="range"
@@ -446,23 +421,24 @@ export default function Home() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center reveal">
             <span className="eyebrow justify-center">PATIENT REVIEWS</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>What our patients say.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="What our patients say."
+              highlight="patients"
+              className="leading-[1.1] mt-4 font-[Manrope] font-extrabold section-heading"
+            />
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 mt-8 sm:mt-10">
-            {reviews.map((r, i) => (
-              <article key={i} className="border border-[#dfe9e6] rounded-[18px] p-5 sm:p-7 bg-white reveal" style={{ '--d': `${i * 0.09}s` }}>
-                <div className="text-[#c39a52] tracking-[2px]" aria-label={`${r.stars} stars`}>{'★'.repeat(r.stars)}</div>
-                <p className="text-[#687a7b] leading-[1.8] text-sm mt-3">{r.text}</p>
-                <h4 className="text-[13px] font-bold mt-4 mb-0">{r.name}</h4>
-                <small className="text-[#98a4a4]">{r.location}</small>
-              </article>
-            ))}
+          <div className="mt-8 sm:mt-10">
+            <ReviewsCarousel />
           </div>
-          <div className="text-center mt-5">
-            <span className="inline-block bg-[#eaf4f1] text-[#236b68] font-bold text-[13px] px-4 py-2.5 rounded-full">
-              ⭐ 4.9 Google Rating · 100+ Reviews
-            </span>
-          </div>
+          {googleRating != null && googleReviewCount != null && (
+            <div className="text-center mt-5">
+              <span className="inline-flex items-center gap-2 bg-[#eaf4f1] text-[#236b68] font-bold text-[13px] px-4 py-2.5 rounded-full">
+                <Star size={14} fill="#c39a52" strokeWidth={0} aria-hidden="true" />
+                {googleRating} Google Rating · {googleReviewCount} Reviews
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
@@ -473,17 +449,24 @@ export default function Home() {
           {/* Quick contact */}
           <div>
             <span className="eyebrow">QUICK CONTACT</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Get in touch.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="Get in touch."
+              highlight="touch"
+              className="leading-[1.1] mt-4 font-[Manrope] font-extrabold section-heading"
+            />
             <p className="text-[#718082] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Have a question or ready to book? Our team is happy to help you take the first step.</p>
             <div className="mt-7 sm:mt-9 p-5 sm:p-6 bg-[#153f43] text-white rounded-[18px]">
               <h3 className="text-lg font-bold mb-3">Contact us directly</h3>
               <p className="text-[#c0d3d1] text-sm leading-[1.7]">
-                📞 <a href="tel:+919747405236" className="text-white hover:text-[#a5cbc3]">+91 97474 05236</a><br />
-                💬 <a href="https://wa.me/919747405236" className="text-white hover:text-[#a5cbc3]">WhatsApp us</a><br />
-                📍 Manacaud & Kamaleshwaram, Thiruvananthapuram
+                <Phone size={18} strokeWidth={1.75} className="inline-block align-[-0.15em] text-[#a5cbc3] mr-1.5" aria-hidden="true" /><a href="tel:+919747405236" className="text-white hover:text-[#a5cbc3]">+91 97474 05236</a><br />
+                <MessageCircle size={18} strokeWidth={1.75} className="inline-block align-[-0.15em] text-[#a5cbc3] mr-1.5" aria-hidden="true" /><a href="https://wa.me/919747405236" className="text-white hover:text-[#a5cbc3]">WhatsApp us</a><br />
+                <MapPin size={18} strokeWidth={1.75} className="inline-block align-[-0.15em] text-[#a5cbc3] mr-1.5" aria-hidden="true" />Manacaud & Kamaleshwaram, Thiruvananthapuram
               </p>
-              <Button variant="white" size="sm" asChild className="mt-4 min-h-[44px]">
-                <Link to="/contact">Book Appointment →</Link>
+              <Button variant="on-image" size="sm" asChild className="mt-4 min-h-[44px]">
+                <Link to="/contact">
+                  Book Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </Link>
               </Button>
             </div>
           </div>
@@ -491,7 +474,11 @@ export default function Home() {
           {/* FAQs */}
           <div>
             <span className="eyebrow">COMMON QUESTIONS</span>
-            <h2 className="leading-[1.1] mt-4 mb-6 sm:mb-7 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>FAQs.</h2>
+            <AnimatedHeading
+              tag="h2"
+              text="FAQs."
+              className="leading-[1.1] mt-4 mb-6 sm:mb-7 font-[Manrope] font-extrabold section-heading"
+            />
             <div>
               {faqs.map((f, i) => (
                 <div key={i} className="border border-[#dfe9e6] bg-white rounded-[14px] overflow-hidden mb-2.5">
@@ -516,6 +503,7 @@ export default function Home() {
       <CtaBanner
         title="Ready to book your appointment?"
         subtitle="Take the first step towards a healthier, more confident smile today."
+        headingClassName="section-heading"
       />
     </>
   )
