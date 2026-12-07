@@ -27,6 +27,7 @@ const heroSlides = [
     heading: 'Modern Dentistry.\nThoughtful Care.',
     sub: 'Two locations in Manacaud and Kamaleshwaram — bringing professional dental care closer to you.',
     eager: true,
+    objectPositionMobile: '65% 12%',
   },
   {
     img: clinicImg,
@@ -34,6 +35,7 @@ const heroSlides = [
     heading: 'A Healthier Smile\nStarts Here.',
     sub: 'From routine check-ups to specialist treatments — experienced care with a gentle, patient-focused approach.',
     eager: false,
+    objectPositionMobile: '50% 15%',
   },
   {
     img: clinicImg2,
@@ -41,6 +43,7 @@ const heroSlides = [
     heading: 'Comfortable Care\nIn a Modern Space.',
     sub: 'Our clinics are designed to put you at ease — welcoming, clean and equipped with contemporary dental technology.',
     eager: false,
+    objectPositionMobile: '45% 20%',
   },
 ]
 
@@ -101,13 +104,31 @@ export default function Home() {
   const prev = () => goTo((slide - 1 + heroSlides.length) % heroSlides.length)
   const next = () => goTo((slide + 1) % heroSlides.length)
 
+  // Touch swipe drives the hero on mobile, where the arrows are hidden.
+  const touchStart = useRef(null)
+  const handleTouchStart = (e) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+  }
+  const handleTouchEnd = (e) => {
+    const t = touchStart.current
+    touchStart.current = null
+    if (!t) return
+    const dx = e.changedTouches[0].clientX - t.x
+    const dy = e.changedTouches[0].clientY - t.y
+    // Horizontal intent only, with a threshold so taps and vertical scrolls don't flip slides.
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return
+    if (dx < 0) next()
+    else prev()
+  }
+
   return (
     <>
       {/* ── HERO ──────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden"
-        style={{ height: 'clamp(520px, 92vh, 860px)' }}
+        className="relative overflow-hidden h-[clamp(640px,92svh,700px)] lg:h-[clamp(520px,92vh,860px)]"
         aria-label="Hero slideshow"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
         {heroSlides.map((s, i) => (
           <div
@@ -123,29 +144,33 @@ export default function Home() {
               alt=""
               loading={s.eager ? 'eager' : 'lazy'}
               decoding={s.eager ? 'sync' : 'async'}
-              fetchpriority={s.eager ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[7000ms] ease-in-out ${i === slide ? 'scale-100' : 'scale-105'}`}
+              fetchPriority={s.eager ? 'high' : 'low'}
+              style={{ '--op': s.objectPositionMobile }}
+              className={`absolute inset-0 w-full h-full object-cover object-top max-lg:[object-position:var(--op)] transition-transform duration-[7000ms] ease-in-out ${i === slide ? 'scale-100' : 'scale-105'}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[rgba(10,30,28,.75)] via-[rgba(10,30,28,.45)] to-transparent" />
+            {/* Readability scrim — desktop keeps the left-to-right wash; below
+                lg the copy sits at the bottom, so stack a teal gradient that is
+                strongest where the text lives, keeping it readable on all slides. */}
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[rgba(10,30,28,.75)] via-[rgba(10,30,28,.45)] to-transparent" />
+            <div className="lg:hidden absolute inset-0 bg-[linear-gradient(to_bottom,rgba(21,63,67,0)_0%,rgba(21,63,67,0)_40%,rgba(21,63,67,0.88)_100%)]" />
           </div>
         ))}
 
-        {/* Copy */}
-        <div className="absolute inset-0 flex items-center z-10 pt-[96px] sm:pt-[112px]">
+        {/* Copy — below lg it stacks up from the bottom of the hero, clear of
+            the fixed navbar above and the dots + trust cards below. */}
+        <div className="absolute inset-0 z-10 flex flex-col justify-end pt-[104px] pb-[80px] lg:flex-row lg:items-center lg:justify-start lg:pt-[112px] lg:pb-0">
           <div className="w-[min(1160px,92%)] mx-auto px-0">
             <div className="max-w-[760px]">
-              <span className="block text-[11px] tracking-[0.2em] uppercase font-bold text-white/75 mb-4 sm:mb-5">
+              <span className="block text-[10px] tracking-[0.12em] uppercase font-bold text-white/75 mb-4 lg:text-[11px] lg:tracking-[0.2em] lg:mb-5">
                 {heroSlides[slide].eyebrow}
               </span>
-              <h1 className="font-[Manrope] leading-[1.05] font-extrabold text-white mb-4 sm:mb-5 whitespace-pre-line max-w-[720px]"
-                style={{ fontSize: 'clamp(38px, 5vw, 68px)' }}>
+              <h1 className="font-[Manrope] leading-[1.1] lg:leading-[1.05] font-extrabold text-white mb-4 lg:mb-5 whitespace-pre-line max-w-full lg:max-w-[720px] text-[length:clamp(30px,8.5vw,40px)] lg:text-[length:clamp(38px,5vw,68px)]">
                 {heroSlides[slide].heading}
               </h1>
-              <p className="text-white/82 leading-[1.75] max-w-[460px] mb-7 sm:mb-8"
-                style={{ fontSize: 'clamp(14px, 1.4vw, 17px)' }}>
+              <p className="text-white/82 text-[15px] leading-[1.55] max-w-full mb-5 lg:text-[length:clamp(14px,1.4vw,17px)] lg:leading-[1.75] lg:max-w-[460px] lg:mb-8">
                 {heroSlides[slide].sub}
               </p>
-              <Button variant="on-image" size="default" asChild className="min-h-[44px]">
+              <Button variant="on-image" size="default" asChild className="w-full max-w-[320px] h-12 lg:w-auto lg:max-w-none lg:h-auto lg:min-h-[44px]">
                 <Link to="/contact">
                   Book an Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                 </Link>
@@ -158,20 +183,24 @@ export default function Home() {
         <button
           onClick={prev}
           aria-label="Previous slide"
-          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white grid place-items-center hover:bg-white/32 transition-colors"
+          className="absolute left-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white hidden lg:grid place-items-center hover:bg-white/32 transition-colors"
         >
           <ChevronLeft size={18} />
         </button>
         <button
           onClick={next}
           aria-label="Next slide"
-          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white grid place-items-center hover:bg-white/32 transition-colors"
+          className="absolute right-5 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white hidden lg:grid place-items-center hover:bg-white/32 transition-colors"
         >
           <ChevronRight size={18} />
         </button>
 
         {/* Dots */}
-        <div className="absolute bottom-6 sm:bottom-7 left-1/2 -translate-x-1/2 flex gap-2.5 z-10" role="tablist" aria-label="Slides">
+        <div
+          className="absolute left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 bottom-[44px] rounded-full bg-[rgba(10,30,28,0.45)] border border-white/15 backdrop-blur-[4px] px-3 py-[7px] lg:bottom-7 lg:gap-2.5 lg:rounded-none lg:bg-transparent lg:border-0 lg:backdrop-blur-none lg:px-0 lg:py-0"
+          role="tablist"
+          aria-label="Slides"
+        >
           {heroSlides.map((_, i) => (
             <button
               key={i}
@@ -186,17 +215,19 @@ export default function Home() {
       </section>
 
       {/* ── TRUST STRIP ───────────────────────────────────── */}
-      <section ref={stripRef} className="relative z-20 -mt-10 pb-6 sm:pb-7" aria-label="Clinic highlights">
-        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section ref={stripRef} className="relative z-20 -mt-6 pb-8 lg:-mt-10 lg:pb-7" aria-label="Clinic highlights">
+        {/* Below lg: compact 2×2 grid with ~24px overlap onto the hero, keeping
+            clearance for the dots pill; lg and up is exactly as before. */}
+        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-4">
           {trustItems.map((t, i) => (
             <div key={i} className="reveal h-full" style={{ '--d': `${i * 0.09}s` }}>
               {/* Card styling + hover lift live on this inner wrapper so they
                   can't fight the reveal's opacity/transform on the outer element. */}
-              <div className="h-full flex items-center gap-3 bg-white border border-[#dfe9e6] rounded-[20px] px-[22px] py-5 shadow-[0_10px_30px_rgba(26,70,72,0.08)] transition-all duration-[250ms] ease-out hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(26,70,72,0.16)] hover:border-[rgba(35,107,104,0.35)]">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 grid place-items-center bg-[#eaf4f1] rounded-[14px] flex-shrink-0" aria-hidden="true"><t.icon size={24} strokeWidth={1.75} className="text-[#153f43]" /></div>
+              <div className="h-full flex flex-col items-start gap-2 p-3.5 bg-white border border-[#dfe9e6] rounded-[20px] shadow-[0_10px_30px_rgba(26,70,72,0.08)] transition-all duration-[250ms] ease-out hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(26,70,72,0.16)] hover:border-[rgba(35,107,104,0.35)] lg:flex-row lg:items-center lg:gap-3 lg:px-[22px] lg:py-5">
+                <div className="w-9 h-9 lg:w-11 lg:h-11 grid place-items-center bg-[#eaf4f1] rounded-[14px] flex-shrink-0" aria-hidden="true"><t.icon strokeWidth={1.75} className="text-[#153f43] w-5 h-5 lg:w-6 lg:h-6" /></div>
                 <div>
-                  <strong className="block text-[12px] sm:text-[13px] leading-tight">{t.title}</strong>
-                  <small className="block text-[10px] sm:text-[11px] text-[#5f7172] mt-0.5">{t.sub}</small>
+                  <strong className="block text-[14px] lg:text-[13px] leading-tight">{t.title}</strong>
+                  <small className="block text-[12px] lg:text-[11px] text-[#5f7172] mt-0.5">{t.sub}</small>
                 </div>
               </div>
             </div>
