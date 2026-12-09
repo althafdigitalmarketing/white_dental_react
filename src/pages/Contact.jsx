@@ -1,15 +1,25 @@
 import { useState } from 'react'
-import { ArrowRight, Phone, MapPin, Mail, Globe, Clock, Siren } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Phone, MapPin, Mail, Globe, Clock, Siren, Check, Loader2, AlertCircle } from 'lucide-react'
 import PageHero from '@/components/shared/PageHero'
 import { Button } from '@/components/ui/button'
+import { submitAppointment } from '@/lib/submitAppointment'
+
+const INITIAL_FORM = { n: '', p: '', b: '', t: '', d: '', time: '', m: '', consent: false }
 
 export default function Contact() {
-  const [form, setForm] = useState({ n: '', p: '', b: '', t: '', d: '', time: '', m: '' })
+  const [form, setForm] = useState(INITIAL_FORM)
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState(null) // 'success' | 'error'
+  const [error, setError] = useState('')
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const handleChange = e => {
+    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
+    setForm(f => ({ ...f, [e.target.name]: value }))
+    setStatus(null)
+  }
 
-  const handleSubmit = e => {
-    e.preventDefault()
+  const whatsappUrl = () => {
     let msg = 'Hello%20White%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment.'
     msg += '%0AName%3A%20' + encodeURIComponent(form.n)
     msg += '%0APhone%3A%20' + encodeURIComponent(form.p)
@@ -18,7 +28,40 @@ export default function Contact() {
     if (form.d)    msg += '%0APreferred%20Date%3A%20' + form.d
     if (form.time) msg += '%0APreferred%20Time%3A%20' + encodeURIComponent(form.time)
     if (form.m)    msg += '%0AMessage%3A%20'          + encodeURIComponent(form.m)
-    window.open('https://wa.me/919747405236?text=' + msg, '_blank')
+    return 'https://wa.me/919747405236?text=' + msg
+  }
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    setSending(true)
+    setStatus(null)
+    setError('')
+    // Honeypot is uncontrolled — read straight from the DOM so bots that
+    // set it without React events are caught too.
+    const honeypot = e.target.querySelector('input[name="botcheck"]')
+    let result
+    try {
+      result = await submitAppointment({
+        name: form.n.trim(),
+        phone: form.p.trim(),
+        branch: form.b,
+        treatment: form.t,
+        date: form.d,
+        time: form.time,
+        message: form.m.trim(),
+        botcheck: honeypot ? honeypot.checked : false,
+      })
+    } catch {
+      result = { ok: false, error: 'Sorry, something went wrong. Please try again.' }
+    }
+    setSending(false)
+    if (result.ok) {
+      setStatus('success')
+      setForm(INITIAL_FORM)
+    } else {
+      setStatus('error')
+      setError(result.error || 'Sorry, something went wrong. Please try again.')
+    }
   }
 
   const inputCls = 'font-[inherit] text-[14px] font-normal px-3.5 py-3 border border-[#cfe0db] rounded-[12px] bg-white text-[#153f43] transition-all focus:outline-none focus:border-[#236b68] focus:shadow-[0_0_0_4px_rgba(35,107,104,.12)] w-full min-h-[46px]'
@@ -101,11 +144,10 @@ export default function Contact() {
           {/* Right: Booking form */}
           <div className="bg-white border border-[#dfe9e6] rounded-[22px] p-6 sm:p-8 shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal">
             <h3 className="text-[20px] sm:text-[22px] font-[Manrope] font-bold mb-1.5">Request an Appointment</h3>
-            <p className="text-[#718082] text-[13px] leading-[1.65] mb-5 sm:mb-6">Fill in your details below and we'll confirm your booking over WhatsApp.</p>
+            <p className="text-[#718082] text-[13px] leading-[1.65] mb-5 sm:mb-6">Fill in your details below and our team will contact you to confirm your appointment.</p>
             <form
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               onSubmit={handleSubmit}
-              noValidate
             >
               <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#153f43]">
                 Your name
@@ -133,11 +175,7 @@ export default function Contact() {
                   <option>Teeth Whitening</option>
                   <option>Crowns & Bridges</option>
                   <option>Braces & Orthodontics</option>
-                  <option>Gum Treatment</option>
-                  <option>Paediatric Dentistry</option>
-                  <option>Tooth Extraction</option>
                   <option>General Check-up</option>
-                  <option>Emergency Dental Care</option>
                   <option>Other</option>
                 </select>
               </label>
@@ -149,9 +187,9 @@ export default function Contact() {
                 Preferred time
                 <select name="time" value={form.time} onChange={handleChange} className={inputCls}>
                   <option value="">Any time</option>
-                  <option>Morning (before 12 PM)</option>
-                  <option>Afternoon (12–5 PM)</option>
-                  <option>Evening (after 5 PM)</option>
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening</option>
                 </select>
               </label>
               <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#153f43]">
@@ -166,9 +204,58 @@ export default function Contact() {
                   style={{ minHeight: '90px', resize: 'vertical' }}
                 />
               </label>
+              {/* Honeypot — hidden from real users; uncontrolled so bots can't dodge it via React state */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+              <label className="sm:col-span-2 flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#153f43] cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  checked={form.consent}
+                  onChange={handleChange}
+                  className="mt-0.5 w-4 h-4 accent-[#236b68] flex-shrink-0"
+                />
+                <span>
+                  I agree to be contacted about my appointment, as described in our{' '}
+                  <Link to="/privacy" className="text-[#236b68] font-bold hover:underline">privacy policy</Link>.
+                </span>
+              </label>
+              {status === 'success' && (
+                <p role="status" className="sm:col-span-2 m-0 flex items-center gap-2 rounded-[12px] border border-[#236b68]/40 bg-[#e8f5f2] px-4 py-3 text-[13px] font-semibold text-[#1c5a57]">
+                  <Check size={16} strokeWidth={2.5} className="flex-shrink-0" aria-hidden="true" />
+                  Thank you, we'll contact you shortly.
+                </p>
+              )}
+              {status === 'error' && (
+                <div role="alert" className="sm:col-span-2 rounded-[12px] border border-[#e5b1a5] bg-[#fdf1ee] px-4 py-3.5">
+                  <p className="m-0 flex items-center gap-2 text-[13px] font-semibold text-[#a4432f]">
+                    <AlertCircle size={16} strokeWidth={2} className="flex-shrink-0" aria-hidden="true" />
+                    {error}
+                  </p>
+                  <p className="m-0 mt-1.5 text-[12px] text-[#b06a58]">Or reach us instantly:</p>
+                  <Button asChild variant="secondary" size="sm" className="mt-2.5">
+                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+                      Book on WhatsApp <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              )}
               <div className="sm:col-span-2">
-                <Button type="submit" variant="primary" className="w-full min-h-[52px]">
-                  Send on WhatsApp <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                <Button type="submit" variant="primary" className="w-full min-h-[52px]" disabled={sending}>
+                  {sending ? (
+                    <>
+                      <Loader2 size={16} strokeWidth={2} className="animate-spin" aria-hidden="true" /> Sending…
+                    </>
+                  ) : (
+                    <>Request Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></>
+                  )}
                 </Button>
               </div>
               <p className="sm:col-span-2 text-[11px] text-[#98a4a4] text-center m-0">
