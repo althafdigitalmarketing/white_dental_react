@@ -11,3 +11,9 @@
 export const googleRating = null // TODO: set real Google rating (e.g. 4.9)
 export const googleReviewCount = null // TODO: set real Google review count (e.g. 117)
 export const googleReviewUrl = null // TODO: set real Google "write a review" URL
+
+// Clinic contact details — keep in sync with the Contact page and footer.
+// Privacy.jsx reads these; do not hardcode them elsewhere.
+export const clinicEmail = 'whitedentalfayaz@gmail.com'
+export const clinicPhone = '+91 97474 05236'
+export const clinicPhoneHref = 'tel:+919747405236'

@@ -151,7 +151,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row justify-between items-center py-4 text-[#506568] text-[11px] gap-2 text-center sm:text-left">
-          <span>© 2026 White Dental Clinic. All rights reserved.</span>
+          <span>
+            © 2026 White Dental Clinic. All rights reserved.{' '}
+            <Link to="/privacy" className="underline underline-offset-2 hover:text-white transition-colors">Privacy Policy</Link>
+          </span>
           <span>Manacaud &amp; Kamaleshwaram, Thiruvananthapuram</span>
         </div>
       </div>
