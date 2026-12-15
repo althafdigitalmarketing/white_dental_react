@@ -1,44 +1,20 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import CtaBanner from '@/components/shared/CtaBanner'
+import HeroCanvas from '@/components/shared/HeroCanvas'
+import ArcList from '@/components/shared/ArcList'
 
-// Hero images — eagerly imported (above the fold)
-import smilingPatient from '@/assets/smiling patient.png'
+// Below-fold images — rendered with loading="lazy"
 import clinicImg      from '@/assets/Gentle Pediatric Dental Examination.png'
 import clinicImg2     from '@/assets/Bright Modern Dental Clinic Interior.png'
-
-// Below-fold images — eagerly imported but rendered with loading="lazy"
-import rootcanal    from '@/assets/treatments/rootcanal.jpg'
-import pediatricImg from '@/assets/Gentle Pediatric Dental Examination.png'
-import whiteSmile   from '@/assets/Bright, Healthy White Smile.png'
-import stainedSmile from '@/assets/Close-Up of a Stained Smile.png'
-
-const heroSlides = [
-  {
-    img: smilingPatient,
-    eyebrow: 'White Dental Clinic · Thiruvananthapuram',
-    heading: 'Modern Dentistry.\nThoughtful Care.',
-    sub: 'Two locations in Manacaud and Kamaleshwaram — bringing professional dental care closer to you.',
-    eager: true,
-  },
-  {
-    img: clinicImg,
-    eyebrow: 'Your Smile, Our Priority',
-    heading: 'A Healthier Smile\nStarts Here.',
-    sub: 'From routine check-ups to specialist treatments — experienced care with a gentle, patient-focused approach.',
-    eager: false,
-  },
-  {
-    img: clinicImg2,
-    eyebrow: 'State-of-the-Art Facility',
-    heading: 'Comfortable Care\nIn a Modern Space.',
-    sub: 'Our clinics are designed to put you at ease — welcoming, clean and equipped with contemporary dental technology.',
-    eager: false,
-  },
-]
+import smilingPatient from '@/assets/smiling patient.png'
+import rootcanal      from '@/assets/treatments/rootcanal.jpg'
+import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
+import whiteSmile     from '@/assets/Bright, Healthy White Smile.png'
+import stainedSmile   from '@/assets/Close-Up of a Stained Smile.png'
 
 const trustItems = [
   { icon: '🏥', title: '2 Clinic Locations', sub: 'Manacaud & Kamaleshwaram' },
@@ -92,117 +68,13 @@ const faqs = [
 ]
 
 export default function Home() {
-  const [slide, setSlide]       = useState(0)
-  const [openFaq, setOpenFaq]   = useState(null)
-  const [baPos, setBaPos]       = useState(50)
-  const autoRef = useRef(null)
-
-  const startAuto = () => {
-    clearInterval(autoRef.current)
-    autoRef.current = setInterval(() => setSlide(s => (s + 1) % heroSlides.length), 5000)
-  }
-
-  useEffect(() => {
-    startAuto()
-    return () => clearInterval(autoRef.current)
-  }, [])
-
-  const goTo = (i) => { setSlide(i); startAuto() }
-  const prev = () => goTo((slide - 1 + heroSlides.length) % heroSlides.length)
-  const next = () => goTo((slide + 1) % heroSlides.length)
+  const [openFaq, setOpenFaq] = useState(null)
+  const [baPos, setBaPos]     = useState(50)
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ height: 'clamp(520px, 92vh, 860px)' }}
-        aria-label="Hero slideshow"
-      >
-        {heroSlides.map((s, i) => (
-          <div
-            key={i}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`Slide ${i + 1}: ${s.eyebrow}`}
-            aria-hidden={i !== slide}
-            className={`absolute inset-0 transition-opacity duration-[1100ms] ease-in-out ${i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-          >
-            <img
-              src={s.img}
-              alt=""
-              loading={s.eager ? 'eager' : 'lazy'}
-              decoding={s.eager ? 'sync' : 'async'}
-              fetchpriority={s.eager ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[7000ms] ease-in-out ${i === slide ? 'scale-100' : 'scale-105'}`}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[rgba(10,30,28,.75)] via-[rgba(10,30,28,.45)] to-transparent" />
-          </div>
-        ))}
-
-        {/* Copy */}
-        <div className="absolute inset-0 flex items-center z-10">
-          <div className="w-[min(1160px,92%)] mx-auto px-0">
-            <div className="max-w-[600px]">
-              <span className="block text-[11px] tracking-[0.2em] uppercase font-bold text-white/75 mb-4 sm:mb-5">
-                {heroSlides[slide].eyebrow}
-              </span>
-              <h1 className="font-[Manrope] leading-[1.05] font-extrabold text-white mb-4 sm:mb-5 tracking-[-0.03em] whitespace-pre-line"
-                style={{ fontSize: 'clamp(32px, 5.8vw, 80px)' }}>
-                {heroSlides[slide].heading}
-              </h1>
-              <p className="text-white/82 leading-[1.75] max-w-[460px] mb-7 sm:mb-8"
-                style={{ fontSize: 'clamp(14px, 1.4vw, 17px)' }}>
-                {heroSlides[slide].sub}
-              </p>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2.5 bg-white text-[#153f43] rounded-full px-6 py-3 sm:px-7 sm:py-3.5 font-extrabold text-[13px] tracking-[0.06em] uppercase hover:bg-[#e8f5f2] hover:-translate-y-0.5 transition-all min-h-[44px]"
-              >
-                Book an Appointment <ArrowRight size={15} />
-              </Link>
-              <p className="mt-4 text-xs text-white/55 italic hidden sm:block">
-                Two locations · Manacaud & Kamaleshwaram, Thiruvananthapuram
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Arrows */}
-        <button
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white grid place-items-center hover:bg-white/32 transition-colors"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/18 backdrop-blur-[8px] border border-white/25 text-white grid place-items-center hover:bg-white/32 transition-colors"
-        >
-          <ChevronRight size={18} />
-        </button>
-
-        {/* Dots */}
-        <div className="absolute bottom-6 sm:bottom-7 left-1/2 -translate-x-1/2 flex gap-2.5 z-10" role="tablist" aria-label="Slides">
-          {heroSlides.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              aria-selected={i === slide}
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => goTo(i)}
-              className={`w-2 h-2 rounded-full border-0 cursor-pointer transition-all duration-300 min-w-[8px] min-h-[8px] ${i === slide ? 'bg-white scale-125' : 'bg-white/40'}`}
-            />
-          ))}
-        </div>
-
-        {/* Counter */}
-        <span className="absolute bottom-6 sm:bottom-8 right-5 sm:right-8 z-10 text-white/55 text-xs font-bold tracking-[0.1em]" aria-hidden="true">
-          {String(slide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
-        </span>
-      </section>
+      {/* ── HERO — scroll-driven frame sequence ───────────── */}
+      <HeroCanvas />
 
       {/* ── TRUST STRIP ───────────────────────────────────── */}
       <section className="py-6 sm:py-7 border-b border-[#dfe9e6]" aria-label="Clinic highlights">
@@ -293,48 +165,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TREATMENTS ────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
-        <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap">
+      {/* ── TREATMENTS (auto-advancing) ───────────────────── */}
+      <section
+        className="relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-gradient-to-br from-[#236b68] to-[#153f43] text-white"
+        aria-label="Our treatments"
+      >
+        {/* ambient glows */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#2f8a84]/25 blur-[130px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-28 -right-24 w-[420px] h-[420px] rounded-full bg-[#c6a66b]/12 blur-[130px]" aria-hidden="true" />
+
+        <div className="relative w-[min(1160px,92%)] mx-auto">
+          <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap reveal">
             <div>
-              <span className="eyebrow">WHAT WE OFFER</span>
+              <span className="eyebrow" style={{ color: '#a5cbc3' }}>WHAT WE OFFER</span>
               <h2 className="leading-[1.1] mt-3 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Treatments.</h2>
-              <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Every smile has different needs. Explore our comprehensive range of dental treatments.</p>
+              <p className="text-[#b7ccca] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Every smile has different needs. Explore our comprehensive range of dental treatments.</p>
             </div>
-            <Button variant="ghost" asChild><Link to="/treatments">View All →</Link></Button>
+            <Button variant="outline-white" asChild className="min-h-[46px]"><Link to="/treatments">View All →</Link></Button>
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            {treatments.map((t, i) => (
-              <Card
-                key={t.title}
-                className="reveal group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(26,70,72,.08)]"
-                style={{ '--d': `${i * 0.08}s` }}
-              >
-                <div className="overflow-hidden bg-[#e3efec]" style={{ height: 'clamp(170px, 20vw, 215px)' }}>
-                  <img
-                    src={t.img}
-                    alt={t.title}
-                    loading="lazy"
-                    decoding="async"
-                    width="400"
-                    height="215"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <CardContent className="p-5 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-[Manrope] font-bold mb-2">{t.title}</h3>
-                  <p className="text-[13px] text-[#778586] leading-[1.7] mb-4">{t.desc}</p>
-                  <Link
-                    to="/treatments"
-                    className="text-xs font-extrabold text-[#236b68] inline-flex items-center gap-2 hover:gap-3 transition-all"
-                  >
-                    Learn more <ArrowRight size={12} aria-hidden="true" />
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+
+          <ArcList items={treatments} to="/treatments" interval={3} />
+
+          <p className="hidden md:block text-center text-[#a5cbc3] text-[12px] mt-8 tracking-[0.08em] uppercase">
+            
+          </p>
         </div>
       </section>
 
@@ -445,7 +299,7 @@ export default function Home() {
       <section className="py-14 sm:py-20 lg:py-24 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center reveal">
-            <span className="eyebrow justify-center">PATIENT REVIEWS</span>
+            <span className="justify-center">PATIENT REVIEWS</span>
             <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>What our patients say.</h2>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 mt-8 sm:mt-10">

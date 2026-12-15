@@ -48,15 +48,16 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
-    /* Prevent horizontal overflow globally */
-    overflow-x: hidden;
+    /* Prevent horizontal overflow globally (clip does not create a
+       scroll container, so position: sticky keeps working) */
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
     color: var(--color-ink);
     background: #fff;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -233,6 +234,66 @@
   font-style: normal;
 }
 
+/* ─── Arc list (home treatments) ──────────────────────── */
+.arc-titles {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 22%,
+    #000 78%,
+    transparent 100%
+  );
+          mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 22%,
+    #000 78%,
+    transparent 100%
+  );
+}
+.arc-arrow {
+  display: inline-block;
+  color: var(--color-gold);
+  font-size: 1.15em;
+  line-height: 1;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 6px rgba(198, 166, 107, 0.55));
+  flex-shrink: 0;
+}
+.arc-title:hover {
+  color: #fff !important;
+}
+.arc-title-text {
+  position: relative;
+  display: inline-block;
+}
+.arc-fill-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+  display: block;
+}
+.arc-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation-name: arcFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes arcFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
 /* ─── Mobile overlapping image layout ────────────────────
    The "stacked photos" pattern in About/Home/WhyUs uses
    absolute positioning with fixed heights. On mobile we
@@ -307,6 +368,15 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* ─── Hero canvas keyframes ───────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.15); }
+}
+
 /* ─── Reduced motion ──────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -318,5 +388,8 @@ textarea:focus-visible {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .arc-fill {
+    transform: scaleX(1) !important;
   }
 }
