@@ -1,4 +1,4 @@
-﻿import { Slot } from '@radix-ui/react-slot'
+import { Slot } from '@radix-ui/react-slot'
 import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
@@ -8,10 +8,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-[#153f43] text-white hover:bg-[#236b68] hover:-translate-y-0.5',
-        ghost: 'border border-[#c9d9d5] text-[#153f43] bg-white/65 hover:bg-white',
-        teal: 'bg-[#236b68] text-white hover:bg-[#1d5a57] hover:-translate-y-px',
-        white: 'bg-white text-[#153f43] hover:bg-[#e8f5f2] hover:-translate-y-0.5',
-        'outline-white': 'border border-white/45 text-white bg-transparent hover:bg-white/10',
+        secondary: 'bg-white border border-[#236b68] text-[#236b68] hover:bg-[#e8f5f2] hover:-translate-y-0.5',
+        'on-image': 'bg-white text-[#153f43] hover:bg-[#e8f5f2] hover:-translate-y-0.5',
       },
       size: {
         default: 'px-6 py-[15px]',

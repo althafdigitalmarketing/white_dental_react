@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from '@/components/layout/Layout'
 import Home from '@/pages/Home'
@@ -11,6 +11,7 @@ const Gallery      = lazy(() => import('@/pages/Gallery'))
 const Testimonials = lazy(() => import('@/pages/Testimonials'))
 const Team         = lazy(() => import('@/pages/Team'))
 const Contact      = lazy(() => import('@/pages/Contact'))
+const Privacy      = lazy(() => import('@/pages/Privacy'))
 
 function PageLoader() {
   return (
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/team"         element={<Team />} />
             <Route path="/contact"      element={<Contact />} />
+            <Route path="/privacy"      element={<Privacy />} />
           </Routes>
         </Suspense>
       </Layout>

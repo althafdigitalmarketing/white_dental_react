@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { Card, CardContent } from '@/components/ui/card'
 import PageHero from '@/components/shared/PageHero'
@@ -156,7 +156,7 @@ export default function Treatments() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Enquire on WhatsApp →
+                    Enquire on WhatsApp <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                   </a>
                 </CardContent>
               </Card>
@@ -187,7 +187,7 @@ export default function Treatments() {
       <CtaBanner
         title="Ready to book a consultation?"
         subtitle="Speak to our team about the right treatment for your needs. We'll guide you clearly and without pressure."
-        btnLabel="Book a Consultation →"
+        btnLabel="Book a Consultation"
       />
     </>
   )

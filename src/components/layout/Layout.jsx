@@ -1,5 +1,6 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { ArrowUp } from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
@@ -66,7 +67,7 @@ export default function Layout({ children }) {
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        ↑
+        <ArrowUp size={18} strokeWidth={1.75} aria-hidden="true" />
       </button>
     </>
   )

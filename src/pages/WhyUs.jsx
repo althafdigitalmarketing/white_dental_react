@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { ArrowRight, HeartPulse, Award, ScanLine, MessagesSquare, Users, MapPin, Check, Building2 } from 'lucide-react'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 import { Button } from '@/components/ui/button'
@@ -8,12 +9,12 @@ import clinicImg2     from '@/assets/Modern Teal Dental Clinic Interior.png'
 import smilingPatient from '@/assets/smiling patient.png'
 
 const values = [
-  { icon: '❤️', title: 'Patient-First Philosophy', desc: 'Every decision we make centres on your comfort, your concerns and your long-term oral health.' },
-  { icon: '🏅', title: 'Clinical Excellence', desc: 'Our dentists are qualified and experienced professionals committed to high standards in every procedure.' },
-  { icon: '🔬', title: 'Modern Technology', desc: 'From digital X-rays to OPG imaging, we use contemporary tools to support accurate diagnosis and treatment.' },
-  { icon: '🤝', title: 'Honest Communication', desc: 'We explain your diagnosis and treatment options clearly so you can make decisions with confidence.' },
-  { icon: '👨‍👩‍👧', title: 'Care for All Ages', desc: 'From young children to seniors, our team is experienced in providing appropriate care at every life stage.' },
-  { icon: '🏥', title: 'Two Convenient Locations', desc: "With clinics in Manacaud and Kamaleshwaram, we're accessible to more people across Thiruvananthapuram." },
+  { icon: HeartPulse, title: 'Patient-First Philosophy', desc: 'Every decision we make centres on your comfort, your concerns and your long-term oral health.' },
+  { icon: Award, title: 'Clinical Excellence', desc: 'Our dentists are qualified and experienced professionals committed to high standards in every procedure.' },
+  { icon: ScanLine, title: 'Modern Technology', desc: 'From digital X-rays to OPG imaging, we use contemporary tools to support accurate diagnosis and treatment.' },
+  { icon: MessagesSquare, title: 'Honest Communication', desc: 'We explain your diagnosis and treatment options clearly so you can make decisions with confidence.' },
+  { icon: Users, title: 'Care for All Ages', desc: 'From young children to seniors, our team is experienced in providing appropriate care at every life stage.' },
+  { icon: MapPin, title: 'Two Convenient Locations', desc: "With clinics in Manacaud and Kamaleshwaram, we're accessible to more people across Thiruvananthapuram." },
 ]
 
 const reasons = [
@@ -62,7 +63,7 @@ export default function WhyUs() {
                 />
               </div>
               <div className="absolute bottom-7 -left-4 bg-white rounded-[16px] p-4 shadow-[0_12px_36px_rgba(21,63,67,.12)] flex items-center gap-3 z-10">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-[#eaf4f1] grid place-items-center text-xl flex-shrink-0" aria-hidden="true">🏅</div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-[#eaf4f1] grid place-items-center flex-shrink-0" aria-hidden="true"><Award size={20} strokeWidth={1.75} className="text-[#236b68]" /></div>
                 <div>
                   <strong className="block text-[14px] font-[Manrope] font-extrabold">20+ Years</strong>
                   <span className="text-[11px] text-[#829091]">Of trusted dental care</span>
@@ -79,11 +80,15 @@ export default function WhyUs() {
             <div className="grid grid-cols-2 gap-3 mb-6 sm:mb-7">
               {['Qualified Dental Team', 'Two Clinic Locations', 'Gentle & Caring Approach', 'Emergency Support Available'].map(item => (
                 <div key={item} className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold">
-                  <span className="text-[#236b68] font-black" aria-hidden="true">✓</span> {item}
+                  <Check size={16} strokeWidth={2.5} className="text-[#236b68] flex-shrink-0" aria-hidden="true" /> {item}
                 </div>
               ))}
             </div>
-            <Button asChild><Link to="/contact">Book a Consultation →</Link></Button>
+            <Button asChild>
+              <Link to="/contact">
+                Book a Consultation <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -97,15 +102,15 @@ export default function WhyUs() {
             <p className="text-[#718082] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">These aren't just words on a wall — they're the principles our team applies every single day.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
-            {values.map((v, i) => (
+            {values.map((item, i) => (
               <div
-                key={v.title}
+                key={item.title}
                 className="bg-white border border-[#dfe9e6] rounded-[20px] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(21,63,67,.08)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-[14px] sm:rounded-[16px] bg-[#eaf4f1] grid place-items-center text-xl sm:text-2xl mb-4 sm:mb-5" aria-hidden="true">{v.icon}</div>
-                <h3 className="text-[17px] sm:text-[18px] font-bold mb-2">{v.title}</h3>
-                <p className="text-[13px] text-[#778586] leading-[1.72] m-0">{v.desc}</p>
+                <div className="w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-[14px] sm:rounded-[16px] bg-[#eaf4f1] grid place-items-center mb-4 sm:mb-5" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <h3 className="text-[17px] sm:text-[18px] font-bold mb-2">{item.title}</h3>
+                <p className="text-[13px] text-[#778586] leading-[1.72] m-0">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -177,11 +182,15 @@ export default function WhyUs() {
       <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
           <div className="reveal">
-            <span className="inline-flex items-center gap-1.5 bg-[#eaf4f1] text-[#236b68] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4">🏥 OUR FACILITIES</span>
+            <span className="inline-flex items-center gap-1.5 bg-[#eaf4f1] text-[#236b68] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4"><Building2 size={13} strokeWidth={1.75} aria-hidden="true" /> OUR FACILITIES</span>
             <h2 className="leading-[1.1] mb-4 font-[Manrope] font-bold" style={{ fontSize: 'clamp(24px, 3.2vw, 38px)' }}>Modern clinics designed around your comfort.</h2>
             <p className="text-[#718082] leading-[1.82] text-[14px] sm:text-[15px] mb-3">Our clinics are designed to feel welcoming and calm — a deliberate departure from the clinical anxiety that can come with dental appointments. Clean, modern and well-equipped spaces that reflect the quality of care we provide.</p>
             <p className="text-[#718082] leading-[1.82] text-[14px] sm:text-[15px] mb-6">The Manacaud clinic features OPG and IOPA imaging facilities for comprehensive on-site diagnostics.</p>
-            <Button asChild><Link to="/contact">Book a Visit →</Link></Button>
+            <Button asChild>
+              <Link to="/contact">
+                Book a Visit <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
           <div className="rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal" style={{ height: 'clamp(220px, 30vw, 420px)' }}>
             <img
@@ -208,11 +217,15 @@ export default function WhyUs() {
             />
           </div>
           <div className="order-1 md:order-2 reveal">
-            <span className="inline-flex items-center gap-1.5 bg-[#eaf4f1] text-[#236b68] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4">👨‍👩‍👧 FAMILY CARE</span>
+            <span className="inline-flex items-center gap-1.5 bg-[#eaf4f1] text-[#236b68] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4"><Users size={13} strokeWidth={1.75} aria-hidden="true" /> FAMILY CARE</span>
             <h2 className="leading-[1.1] mb-4 font-[Manrope] font-bold" style={{ fontSize: 'clamp(24px, 3.2vw, 38px)' }}>Care the whole family can rely on.</h2>
             <p className="text-[#718082] leading-[1.82] text-[14px] sm:text-[15px] mb-3">From your child's first dental check-up to restorative care for older family members, our team has the experience and patience to care for patients of all ages.</p>
             <p className="text-[#718082] leading-[1.82] text-[14px] sm:text-[15px] mb-6">We understand that building trust with young patients takes time, and we approach every child's visit with patience, gentleness and a friendly chair-side manner.</p>
-            <Button asChild><Link to="/contact">Book for Your Family →</Link></Button>
+            <Button asChild>
+              <Link to="/contact">
+                Book for Your Family <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
