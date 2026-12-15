@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Stethoscope, ScanLine, Award } from 'lucide-react'
+import { ArrowRight, MapPin, Stethoscope, ScanLine, Award, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CtaBanner from '@/components/shared/CtaBanner'
 import HeroCanvas from '@/components/shared/HeroCanvas'
@@ -40,23 +40,7 @@ const faqs = [
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(null)
   const [baPos, setBaPos]     = useState(50)
-
-  // Touch swipe drives the hero on mobile, where the arrows are hidden.
-  const touchStart = useRef(null)
-  const handleTouchStart = (e) => {
-    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
-  }
-  const handleTouchEnd = (e) => {
-    const t = touchStart.current
-    touchStart.current = null
-    if (!t) return
-    const dx = e.changedTouches[0].clientX - t.x
-    const dy = e.changedTouches[0].clientY - t.y
-    // Horizontal intent only, with a threshold so taps and vertical scrolls don't flip slides.
-    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return
-    if (dx < 0) next()
-    else prev()
-  }
+  const stripRef = useRef(null)
 
   return (
     <>
