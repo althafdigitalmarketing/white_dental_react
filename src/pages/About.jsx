@@ -7,18 +7,18 @@ import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
 import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
 import smilingPatient from '@/assets/smiling patient.png'
 
-import doc1 from '@/assets/doctors/Smiling Doctor in Teal Scrubs and Lab Coat (1).png'
-import doc2 from '@/assets/doctors/Smiling Doctor in White Coat.png'
-import doc3 from '@/assets/doctors/Generated Image November 28, 2026 - 3_51PM.png'
-import doc4 from '@/assets/doctors/Professional Doctor Portrait in Teal Scrubs.webp'
-import doc5 from '@/assets/doctors/Friendly South Asian Doctor Portrait.webp'
+import doc1 from '@/assets/doctors/Dr. Aneesh Mohan.png'
+import doc2 from '@/assets/doctors/Dr. Vinod Nair.png'
+import doc3 from '@/assets/doctors/Dr. Priyadarshini G R.png'
+import doc4 from '@/assets/doctors/Dr. Darwin Dominic.webp'
+import doc5 from '@/assets/doctors/Dr. Anjana Ravindran.webp'
 
 const teamTeaser = [
-  { img: doc1, name: 'Dr. [Name]', role: 'BDS, MDS (Oral Medicine & Radiology) · Oral Diagnosis & Comprehensive Dental Care' },
-  { img: doc2, name: 'Dr. [Name]', role: 'BDS, MDS (Orthodontics) · Braces & Clear Aligners' },
-  { img: doc3, name: 'Dr. [Name]', role: 'BDS, MDS (Periodontology) · Gum Treatment & Preventive Care' },
-  { img: doc4, name: 'Dr. [Name]', role: 'BDS, MDS (Conservative Dentistry & Endodontics) · Root Canal Treatment' },
-  { img: doc5, name: 'Dr. [Name]', role: 'BDS, MDS (Oral & Maxillofacial Surgery) · Implants & Surgical Care' },
+  { img: doc1, name: 'Dr. Aneesh Mohan', role: 'MDS (Prosthodontist) ' },
+  { img: doc2, name: 'Dr. Vinod Nair Sreekumar', role: 'Oral & Maxillofacial Surgeon' },
+  { img: doc3, name: 'Dr. Priyadarshini G.R', role: 'Pedodontist' },
+  { img: doc4, name: 'Dr. Darwin Dominic', role: 'Orthodontist' },
+  { img: doc5, name: 'Dr. Anjana Raveendran', role: 'Prosthodontist' },
 ]
 
 const missionCards = [

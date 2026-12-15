@@ -46,7 +46,7 @@ const doctors = [
   },
   {
     name: 'Dr. Harshita',
-    qual: 'BDS',
+    qual: 'BDS, (Endodontist)',
     spec: 'General & Preventive Dentistry',
     desc: 'Committed to delivering thorough and compassionate general dental care, helping patients of all ages maintain a healthy and confident smile.',
     img: doc6,
