@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+﻿import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, MapPin, Stethoscope, ScanLine, Award } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CtaBanner from '@/components/shared/CtaBanner'
 import HeroCanvas from '@/components/shared/HeroCanvas'
