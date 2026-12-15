@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Stethoscope, ScanLine, Award, Check } from 'lucide-
 import { Button } from '@/components/ui/button'
 import CtaBanner from '@/components/shared/CtaBanner'
 import HeroCanvas from '@/components/shared/HeroCanvas'
-import ArcList from '@/components/shared/ArcList'
+import CountUp from '@/components/ui/CountUp'
 
 // Below-fold images — rendered with loading="lazy"
 import clinicImg      from '@/assets/Gentle Pediatric Dental Examination.png'
@@ -22,6 +22,13 @@ const trustItems = [
   { icon: Award,       title: '20+ Years Experience', sub: 'Established 2004' },
 ]
 
+
+const stats = [
+  { value: 20,  suffix: '+', display: '20+',       label: 'Years of Experience' },
+  { value: 2,   suffix: '',  display: '2',          label: 'Clinic Locations' },
+  { value: 0,   suffix: '',  display: 'OPG & IOPA', label: 'Imaging at Manacaud' },
+  { value: 10,  suffix: '+', display: '10+',        label: 'Treatment Options' },
+]
 
 const steps = [
   { num: '01', title: 'Book a Consultation', desc: 'Call, WhatsApp or use our online form to schedule an appointment at a time that suits you.' },
