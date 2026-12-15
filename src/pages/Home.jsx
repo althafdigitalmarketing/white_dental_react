@@ -1,10 +1,17 @@
 ﻿import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Stethoscope, ScanLine, Award, Check } from 'lucide-react'
+import {
+  ArrowRight, MapPin, Stethoscope, ScanLine, Award, Check,
+  Microscope, Siren, MessageCircleHeart, MoveHorizontal,
+  Star, Phone, MessageCircle,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CtaBanner from '@/components/shared/CtaBanner'
 import HeroCanvas from '@/components/shared/HeroCanvas'
+import ArcList from '@/components/shared/ArcList'
 import CountUp from '@/components/ui/CountUp'
+import AnimatedHeading from '@/components/ui/AnimatedHeading'
+import ReviewsCarousel from '@/components/ui/ReviewsCarousel'
 
 // Below-fold images — rendered with loading="lazy"
 import clinicImg      from '@/assets/Gentle Pediatric Dental Examination.png'
@@ -17,10 +24,23 @@ import stainedSmile   from '@/assets/Close-Up of a Stained Smile.png'
 
 const trustItems = [
   { icon: MapPin,      title: '2 Clinic Locations',   sub: 'Manacaud & Kamaleshwaram' },
-  { icon: Stethoscope, title: '10+ Treatments',      sub: 'Comprehensive dental care' },
-  { icon: ScanLine,    title: 'OPG & IOPA Imaging',  sub: 'At Manacaud clinic' },
+  { icon: Stethoscope, title: '10+ Treatments',       sub: 'Comprehensive dental care' },
+  { icon: ScanLine,    title: 'OPG & IOPA Imaging',   sub: 'At Manacaud clinic' },
   { icon: Award,       title: '20+ Years Experience', sub: 'Established 2004' },
 ]
+
+const treatments = [
+  { title: 'Root Canal Treatment', desc: 'Preserve your natural tooth by treating deep decay or infection with modern endodontic care.',          img: rootcanal },
+  { title: 'Dental Implants',       desc: 'A long-term solution for replacing missing teeth that restores natural function and appearance.',       img: clinicImg2 },
+  { title: 'Clear Aligners',        desc: 'Discreet, removable trays that gradually straighten your teeth with minimal impact on daily life.',     img: smilingPatient },
+  { title: 'Teeth Whitening',       desc: 'Professional whitening to address discolouration and brighten the appearance of your smile.',           img: whiteSmile },
+  { title: 'Crowns & Bridges',      desc: 'Restorative options to protect damaged teeth or fill the gap left by a missing tooth.',                 img: pediatricImg },
+  { title: 'Braces & Orthodontics', desc: 'Correct misaligned teeth and bite issues with braces suited to children, teens and adults.',            img: clinicImg },
+]
+
+// Google review stats — update these when new data is available
+const googleRating      = 4.9
+const googleReviewCount = '100+'
 
 
 const stats = [
