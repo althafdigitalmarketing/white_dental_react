@@ -39,8 +39,8 @@ export default function Gallery() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="reveal">
             <span className="eyebrow">INSIDE OUR CLINIC</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>A Space Designed for Comfort.</h2>
-            <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Take a closer look at our clinic, treatment spaces and the facilities designed to support your dental care.</p>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>A Space Designed for Comfort.</h2>
+            <p className="text-[#63666c] max-w-[570px] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Take a closer look at our clinic, treatment spaces and the facilities designed to support your dental care.</p>
           </div>
 
           {/* Desktop mosaic */}
@@ -52,7 +52,7 @@ export default function Gallery() {
             {clinicPhotos.map((p, i) => (
               <figure
                 key={i}
-                className={`m-0 rounded-[18px] overflow-hidden bg-[#e3efec] reveal ${p.span || ''}`}
+                className={`m-0 rounded-[18px] overflow-hidden bg-[#f1f0ec] reveal ${p.span || ''}`}
                 style={{ '--d': `${i * 0.09}s` }}
               >
                 <img
@@ -64,16 +64,16 @@ export default function Gallery() {
                 />
               </figure>
             ))}
-            <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#d6ede9] to-[#eaf4f1] grid place-items-center text-center p-4 reveal">
+            <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#e6e4de] to-[#f1f0ec] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="mb-2.5" aria-hidden="true"><Armchair size={36} strokeWidth={1.75} className="text-[#236b68]" /></div>
-                <span className="text-xs font-bold text-[#236b68]">Waiting Area</span>
+                <div className="mb-2.5" aria-hidden="true"><Armchair size={36} strokeWidth={1.75} className="text-[#33353a]" /></div>
+                <span className="text-xs font-bold text-[#33353a]">Waiting Area</span>
               </div>
             </figure>
-            <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#d6ede9] to-[#eaf4f1] grid place-items-center text-center p-4 reveal">
+            <figure className="m-0 rounded-[18px] overflow-hidden bg-gradient-to-br from-[#e6e4de] to-[#f1f0ec] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={36} strokeWidth={1.75} className="text-[#236b68]" /></div>
-                <span className="text-xs font-bold text-[#236b68]">Treatment Room</span>
+                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={36} strokeWidth={1.75} className="text-[#33353a]" /></div>
+                <span className="text-xs font-bold text-[#33353a]">Treatment Room</span>
               </div>
             </figure>
           </div>
@@ -81,7 +81,7 @@ export default function Gallery() {
           {/* Mobile: simple grid */}
           <div className="grid grid-cols-1 gap-4 mt-9 sm:hidden" aria-label="Clinic photo gallery">
             {clinicPhotos.map((p, i) => (
-              <figure key={i} className="m-0 rounded-[16px] overflow-hidden bg-[#e3efec] reveal" style={{ height: '220px', '--d': `${i * 0.07}s` }}>
+              <figure key={i} className="m-0 rounded-[16px] overflow-hidden bg-[#f1f0ec] reveal" style={{ height: '220px', '--d': `${i * 0.07}s` }}>
                 <img
                   src={p.src}
                   alt={p.alt}
@@ -96,12 +96,12 @@ export default function Gallery() {
       </section>
 
       {/* Before / After */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center reveal">
             <span className="eyebrow justify-center">SMILE TRANSFORMATIONS</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Before &amp; After.</h2>
-            <p className="text-[#718082] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Slide to compare before and after treatment results from our patients.</p>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Before &amp; After.</h2>
+            <p className="text-[#63666c] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Slide to compare before and after treatment results from our patients.</p>
           </div>
           <div
             className="relative max-w-[820px] mx-auto mt-8 sm:mt-12 rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] select-none reveal"
@@ -130,7 +130,7 @@ export default function Gallery() {
               className="absolute top-0 bottom-0 w-[3px] bg-white pointer-events-none z-10"
               style={{ left: `${baPos}%`, transform: 'translateX(-50%)' }}
             >
-              <div className="absolute top-1/2 left-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-[#236b68] grid place-items-center shadow-[0_6px_20px_rgba(0,0,0,.2)]" aria-hidden="true"><MoveHorizontal size={20} strokeWidth={1.75} /></div>
+              <div className="absolute top-1/2 left-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-[#33353a] grid place-items-center shadow-[0_6px_20px_rgba(0,0,0,.2)]" aria-hidden="true"><MoveHorizontal size={20} strokeWidth={1.75} /></div>
             </div>
             <input
               type="range"
@@ -149,14 +149,14 @@ export default function Gallery() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="reveal">
             <span className="eyebrow">HAPPY PATIENTS</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Patient smiles.</h2>
-            <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Confident, healthy smiles — the result of treatment plans tailored to each individual.</p>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Patient smiles.</h2>
+            <p className="text-[#63666c] max-w-[570px] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Confident, healthy smiles — the result of treatment plans tailored to each individual.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 mt-7 sm:mt-9">
             {smilePhotos.map((p, i) => (
               <div
                 key={i}
-                className="rounded-[18px] overflow-hidden bg-[#e3efec] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
+                className="rounded-[18px] overflow-hidden bg-[#f1f0ec] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
                 style={{ height: 'clamp(200px, 22vw, 260px)', '--d': `${i * 0.09}s` }}
               >
                 <img

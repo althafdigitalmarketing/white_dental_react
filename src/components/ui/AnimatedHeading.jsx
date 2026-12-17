@@ -4,21 +4,24 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 const STRIP = s => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 /**
- * AnimatedHeading — reveals a heading word by word once it is 30% visible.
+ * AnimatedHeading — masked word-by-word reveal once the heading enters view.
+ * Highlighted words are set in the editorial serif italic face.
  *
  * Props
  *   text      full heading text (kept intact for screen readers via aria-label)
  *   tag       semantic tag: 'h1' | 'h2' | 'h3' (default 'h2')
  *   className extra classes — font size / colour / spacing stay untouched
- *   highlight optional word or phrase that gets the gold underline
- *   gradient  optional very subtle white → #cfe5df vertical gradient (dark sections)
+ *   highlight optional word or phrase rendered in serif italic
+ *   immediate reveal right after mount (hero headings), no observer needed
+ *   delay     reveal start delay in milliseconds (mainly with immediate)
  */
 export default function AnimatedHeading({
   text,
   tag: Tag = 'h2',
   className = '',
   highlight,
-  gradient = false,
+  immediate = false,
+  delay = 0,
 }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
@@ -46,9 +49,13 @@ export default function AnimatedHeading({
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Reduced motion — show immediately, no word motion. State set from a timer only.
     if (reduce) {
       const t = setTimeout(() => setShown(true), 0)
+      return () => clearTimeout(t)
+    }
+
+    if (immediate) {
+      const t = setTimeout(() => setShown(true), 60)
       return () => clearTimeout(t)
     }
 
@@ -63,7 +70,7 @@ export default function AnimatedHeading({
           io.disconnect()
         }
       }),
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     )
     io.observe(el)
 
@@ -71,24 +78,22 @@ export default function AnimatedHeading({
       clearTimeout(fallback)
       io.disconnect()
     }
-  }, [])
-
-  // When the words have finished appearing, the underline starts drawing.
-  const underlineDelay = (words.length - 1) * 60 + 500
+  }, [immediate])
 
   return (
     <Tag
       ref={ref}
-      className={`ah${shown ? ' is-shown' : ''}${gradient ? ' ah--gradient' : ''} ${className}`}
+      className={`ah${shown ? ' is-shown' : ''} ${className}`}
       aria-label={String(text)}
-      style={{ '--ah-total': `${underlineDelay}ms` }}
+      style={{ '--ah-delay': `${delay}ms` }}
     >
       {words.map((w, i) => (
         <Fragment key={i}>
           {i > 0 ? ' ' : null}
-          <span className="ah-word" style={{ '--i': i }} aria-hidden="true">
-            {w}
-            {isHighlighted(i) ? <span className="ah-underline" aria-hidden="true" /> : null}
+          <span className="ah-mask" aria-hidden="true">
+            <span className="ah-word" style={{ '--i': i }}>
+              {isHighlighted(i) ? <span className="ah-em">{w}</span> : w}
+            </span>
           </span>
         </Fragment>
       ))}

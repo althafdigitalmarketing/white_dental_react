@@ -23,7 +23,7 @@ export default function Layout({ children }) {
     const frame = () => {
       const y = window.scrollY
       const h = document.documentElement.scrollHeight - window.innerHeight
-      if (bar) bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`
+      if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`
       if (btn) btn.classList.toggle('show', y > 700)
       tick = false
     }
@@ -37,11 +37,9 @@ export default function Layout({ children }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Intersection observer for .reveal elements (re-runs on route change)
+  // Intersection observer for .reveal elements — also picks up elements added
+  // later (lazy routes, Suspense) via MutationObserver.
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    if (!els.length) return
-
     const io = new IntersectionObserver(
       entries => entries.forEach(e => {
         if (e.isIntersecting) {
@@ -49,10 +47,31 @@ export default function Layout({ children }) {
           io.unobserve(e.target)
         }
       }),
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     )
-    els.forEach(el => io.observe(el))
-    return () => io.disconnect()
+
+    const observeAll = (root = document) => {
+      root.querySelectorAll?.('.reveal:not(.visible)').forEach(el => io.observe(el))
+      if (root.classList?.contains('reveal') && !root.classList.contains('visible')) io.observe(root)
+    }
+
+    const mo = new MutationObserver(mutations => {
+      mutations.forEach(m => {
+        m.addedNodes.forEach(node => {
+          if (node.nodeType === 1) observeAll(node)
+        })
+      })
+    })
+
+    // Run after the new route has committed to the DOM
+    const raf = requestAnimationFrame(() => observeAll())
+    mo.observe(document.body, { childList: true, subtree: true })
+
+    return () => {
+      cancelAnimationFrame(raf)
+      mo.disconnect()
+      io.disconnect()
+    }
   }, [pathname])
 
   return (
@@ -67,7 +86,7 @@ export default function Layout({ children }) {
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
-        <ArrowUp size={18} strokeWidth={1.75} aria-hidden="true" />
+        <ArrowUp size={18} strokeWidth={1.5} aria-hidden="true" />
       </button>
     </>
   )

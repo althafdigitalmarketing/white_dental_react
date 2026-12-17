@@ -1,24 +1,49 @@
 import { Link } from 'react-router-dom'
+import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
-export default function PageHero({ title, subtitle, breadcrumb }) {
+/**
+ * Dark editorial page header used across inner pages.
+ * Automatically sets the last word of the title in serif italic unless
+ * `highlight` is provided.
+ */
+export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
+  const words = String(title).trim().split(/\s+/)
+  const hl = highlight ?? (words.length > 1 ? words[words.length - 1] : undefined)
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#153f43] to-[#236b68] py-14 sm:py-20 lg:py-24 pb-12 sm:pb-14 lg:pb-16 text-center text-white">
+    <section className="relative overflow-hidden bg-[#161719] pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-24 text-white">
+      {/* Subtle radial light + hairline grid */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 70% 50%, rgba(255,255,255,.06) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse at 75% 0%, rgba(255,255,255,.08) 0%, transparent 60%)' }}
         aria-hidden="true"
       />
-      <div className="relative w-[min(1160px,92%)] mx-auto">
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.05]"
+        style={{
+          backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px)',
+          backgroundSize: 'calc(100% / 6) 100%',
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative container-x text-center">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="flex justify-center gap-2 text-xs text-white/55 mb-4 tracking-[0.05em]">
+          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/45 mb-6">
             <Link to="/" className="text-white/65 hover:text-white transition-colors">Home</Link>
-            <span className="text-white/35" aria-hidden="true">/</span>
+            <span className="text-white/25" aria-hidden="true">—</span>
             <span aria-current="page">{breadcrumb}</span>
           </nav>
         )}
-        <h1 className="font-extrabold leading-[1.08] mb-3" style={{ fontSize: 'clamp(28px, 5vw, 62px)' }}>{title}</h1>
+        <AnimatedHeading
+          tag="h1"
+          text={title}
+          highlight={hl}
+          immediate
+          delay={120}
+          className="leading-[1.02] tracking-[-0.035em] font-medium text-[length:clamp(40px,7vw,88px)]"
+        />
         {subtitle && (
-          <p className="text-white/75 m-0 max-w-[600px] mx-auto leading-[1.7]" style={{ fontSize: 'clamp(13px, 1.2vw, 16px)' }}>
+          <p className="hero-in text-white/60 mt-5 mx-auto max-w-[560px] leading-[1.75] text-[14px] sm:text-[15px]" style={{ '--hd': '0.35s' }}>
             {subtitle}
           </p>
         )}

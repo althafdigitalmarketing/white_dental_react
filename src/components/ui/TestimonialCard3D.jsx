@@ -104,7 +104,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
       <div
         className="absolute top-0 left-0 right-0 h-[3px] rounded-t-[20px]"
         style={{
-          background: 'linear-gradient(90deg, #236b68, #c6a66b)',
+          background: 'linear-gradient(90deg, #33353a, #b49a72)',
           transformStyle: 'preserve-3d',
           transform: 'translateZ(2px)',
         }}
@@ -118,7 +118,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
       >
         {/* Quote mark */}
         <div
-          className="text-[42px] leading-none font-[Manrope] font-extrabold text-[#ddecea] mb-3 select-none"
+          className="text-[42px] leading-none  font-semibold text-[#ddecea] mb-3 select-none"
           aria-hidden="true"
           style={{ transform: 'translateZ(4px)' }}
         >
@@ -136,7 +136,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
               key={i}
               width="14" height="14"
               viewBox="0 0 24 24"
-              fill="#c39a52"
+              fill="#b49a72"
               aria-hidden="true"
             >
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -165,10 +165,10 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
           style={{ transform: 'translateZ(6px)' }}
         >
           <div>
-            <h4 className="text-[13px] font-bold text-[#153f43] mb-0.5">{name}</h4>
-            <small className="text-[#98a4a4] text-[12px]">{loc}</small>
+            <h4 className="text-[13px] font-bold text-[#1a1b1e] mb-0.5">{name}</h4>
+            <small className="text-[#a3a6ab] text-[12px]">{loc}</small>
           </div>
-          <span className="text-[11px] font-bold text-[#236b68] bg-[#eaf4f1] px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+          <span className="text-[11px] font-bold text-[#33353a] bg-[#f1f0ec] px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
             {treat}
           </span>
         </div>

@@ -7,24 +7,17 @@ import { doctors } from '@/data/doctors'
 const CAROUSEL_OPTIONS = { loop: true, align: 'start' }
 const AUTOPLAY_DELAY_MS = 5000
 
-// 1 card on mobile, 2 on tablet, 3 on desktop. The calc() subtracts each
-// slide's share of the container gap (gap-4 = 16px → 8px; sm:gap-5 = 20px →
-// 10px / 13.333px) so exactly 1 / 2 / 3 cards fill the viewport with no overhang.
 const slideCls =
   'min-w-0 shrink-0 grow-0 basis-full sm:basis-[calc(50%_-_10px)] lg:basis-[calc(33.333%_-_13.333px)]'
 
 const arrowCls =
-  'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#dfe9e6] text-[#153f43] grid place-items-center cursor-pointer hover:bg-[#eaf4f1] hover:border-[#b9d3cc] transition-colors flex-shrink-0'
+  'w-11 h-11 rounded-full bg-transparent border border-[#d6d3cc] text-[#1a1b1e] grid place-items-center cursor-pointer hover:bg-[#1a1b1e] hover:border-[#1a1b1e] hover:text-white transition-all duration-300 flex-shrink-0'
 
 export default function DoctorCarousel() {
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // Plugin array is created once and keeps the same identity for the
-  // component's lifetime (StrictMode double-render included), so embla never
-  // tears the carousel down to re-initialise it. Under reduced motion there is
-  // no plugin at all — autoplay stays fully off.
   const [plugins] = useState(() =>
     reducedMotion
       ? []
@@ -34,8 +27,6 @@ export default function DoctorCarousel() {
 
   const [emblaRef, emblaApi] = useEmblaCarousel(CAROUSEL_OPTIONS, plugins)
 
-  // Re-render when embla selects a slide or re-initialises (breakpoint change)
-  // so the dot indicators stay in sync. setState only fires inside callbacks.
   const [, setSlideVersion] = useState(0)
   useEffect(() => {
     if (!emblaApi) return
@@ -51,7 +42,6 @@ export default function DoctorCarousel() {
   const snapCount = emblaApi ? emblaApi.scrollSnapList().length : 0
   const selected = emblaApi ? emblaApi.selectedScrollSnap() : 0
 
-  // Gentle autoplay — pause while the visitor is hovering or touching.
   const pause = useCallback(() => autoplay?.stop(), [autoplay])
   const resume = useCallback(() => {
     if (!reducedMotion) autoplay?.play()
@@ -78,21 +68,22 @@ export default function DoctorCarousel() {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${doctors.length}`}
             >
-              <div className="h-full bg-white rounded-[20px] overflow-hidden border border-[#dfe9e6] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(26,70,72,.09)]">
-                <div className="overflow-hidden bg-[#eaf4f1]" style={{ height: 'clamp(200px, 20vw, 260px)' }}>
+              <div className="h-full bg-[#f5f4f1] rounded-[20px] overflow-hidden border border-transparent transition-all duration-500 hover:border-[#d6d3cc]">
+                <div className="overflow-hidden" style={{ height: 'clamp(240px, 24vw, 320px)' }}>
                   <img
                     src={d.photo}
                     alt={d.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-4">
-                  <h3 className="text-[15px] font-bold mb-1">{d.name}</h3>
-                  <p className="text-[#758586] text-[12px] leading-[1.6] m-0">
-                    {d.qualification} · {d.specialisation}
+                <div className="p-5 pb-6">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#8b8e94] mb-2">
+                    {d.specialisation}
                   </p>
+                  <h3 className="text-[17px] font-medium tracking-[-0.02em] mb-1">{d.name}</h3>
+                  <p className="text-[#63666c] text-[12.5px] leading-[1.6] m-0">{d.qualification}</p>
                 </div>
               </div>
             </div>
@@ -100,15 +91,15 @@ export default function DoctorCarousel() {
         </div>
       </div>
 
-      {/* Controls — prev/next arrows + dot indicators */}
-      <div className="flex items-center justify-center gap-4 mt-8">
+      {/* Controls */}
+      <div className="flex items-center justify-center gap-4 mt-9">
         <button
           type="button"
           onClick={() => emblaApi?.scrollPrev()}
           aria-label="Previous doctors"
           className={arrowCls}
         >
-          <ChevronLeft size={18} aria-hidden="true" />
+          <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
 
         <div className="flex items-center gap-2.5" role="tablist" aria-label="Doctor slides">
@@ -120,8 +111,8 @@ export default function DoctorCarousel() {
               aria-selected={i === selected}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => emblaApi?.scrollTo(i)}
-              className={`w-2 h-2 rounded-full border-0 cursor-pointer transition-all duration-300 min-w-[8px] min-h-[8px] ${
-                i === selected ? 'bg-[#236b68] scale-125' : 'bg-[#c9d9d5]'
+              className={`w-1.5 h-1.5 rounded-full border-0 cursor-pointer transition-all duration-300 min-w-[6px] min-h-[6px] ${
+                i === selected ? 'bg-[#1a1b1e] scale-150' : 'bg-[#d6d3cc]'
               }`}
             />
           ))}
@@ -133,7 +124,7 @@ export default function DoctorCarousel() {
           aria-label="Next doctors"
           className={arrowCls}
         >
-          <ChevronRight size={18} aria-hidden="true" />
+          <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
     </div>

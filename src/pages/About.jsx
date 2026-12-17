@@ -67,24 +67,24 @@ export default function About() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute top-6 right-[3%] bg-[#153f43] text-white px-5 py-4 rounded-[15px] shadow-[0_22px_70px_rgba(22,63,67,.09)]">
-                <b className="block text-[27px] font-[Manrope]">Since 2004</b>
-                <small className="text-[10px] text-[#c8dad7] tracking-[0.1em]">CARING FOR SMILES</small>
+              <div className="absolute top-6 right-[3%] bg-[#1a1b1e] text-white px-5 py-4 rounded-[15px] shadow-[0_22px_70px_rgba(22,63,67,.09)]">
+                <b className="block text-[27px] ">Since 2004</b>
+                <small className="text-[10px] text-[#b9bcc2] tracking-[0.1em]">CARING FOR SMILES</small>
               </div>
             </div>
           </div>
 
           <div className="reveal">
             <span className="eyebrow">GET TO KNOW US</span>
-            <h2 className="leading-[1.1] mt-4 mb-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+            <h2 className="leading-[1.1] mt-4 mb-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
               More Than Dental Care.<br />A Commitment to Your Smile.
             </h2>
-            <p className="text-[#718082] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
-            <p className="text-[#718082] leading-[1.85] mb-6 text-[14px] sm:text-[15px]">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
+            <p className="text-[#63666c] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
+            <p className="text-[#63666c] leading-[1.85] mb-6 text-[14px] sm:text-[15px]">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6 sm:mb-7">
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
                 <div key={p} className="flex gap-2 items-start text-[12px] sm:text-[13px] font-bold">
-                  <Check size={16} strokeWidth={2.5} className="text-[#236b68] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
+                  <Check size={16} strokeWidth={2.5} className="text-[#33353a] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
                 </div>
               ))}
             </div>
@@ -98,23 +98,23 @@ export default function About() {
       </section>
 
       {/* MISSION & VALUES */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[620px] mx-auto reveal">
             <span className="eyebrow justify-center">WHAT WE STAND FOR</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
-            <p className="text-[#718082] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
+            <p className="text-[#63666c] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mt-9 sm:mt-11">
             {missionCards.map((m, i) => (
               <div
                 key={m.title}
-                className="bg-white border border-[#dfe9e6] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
+                className="bg-white border border-[#e4e2dc] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#eaf4f1] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#f1f0ec] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{m.title}</h3>
-                <p className="text-[13px] text-[#778586] leading-[1.75] m-0">{m.desc}</p>
+                <p className="text-[13px] text-[#63666c] leading-[1.75] m-0">{m.desc}</p>
               </div>
             ))}
           </div>
@@ -135,15 +135,15 @@ export default function About() {
           </div>
           <div className="reveal">
             <span className="eyebrow">THE WHITE DENTAL DIFFERENCE</span>
-            <h2 className="leading-[1.1] mt-4 mb-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Care That Puts You First.</h2>
-            <p className="text-[#718082] max-w-[570px] leading-[1.8] mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.</p>
+            <h2 className="leading-[1.1] mt-4 mb-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Care That Puts You First.</h2>
+            <p className="text-[#63666c] max-w-[570px] leading-[1.8] mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.</p>
             <div className="grid gap-4 sm:gap-5">
               {whyPoints.map(item => (
                 <div key={item.title} className="flex gap-3.5 sm:gap-4">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#eaf4f1] grid place-items-center" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#f1f0ec] grid place-items-center" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#33353a]" /></div>
                   <div>
                     <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{item.title}</h3>
-                    <p className="text-[13px] text-[#788687] leading-[1.65] m-0">{item.desc}</p>
+                    <p className="text-[13px] text-[#63666c] leading-[1.65] m-0">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -153,25 +153,25 @@ export default function About() {
       </section>
 
       {/* STATS */}
-      <section className="bg-[#153f43] text-white py-10 sm:py-12" aria-label="Clinic statistics">
+      <section className="bg-[#1a1b1e] text-white py-10 sm:py-12" aria-label="Clinic statistics">
         <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 text-center">
           {[['20+', 'Years of Experience'], ['2', 'Clinic Locations'], ['OPG & IOPA', 'Imaging at Manacaud'], ['10+', 'Treatment Options']].map(([val, label]) => (
             <div key={label} className="reveal">
-              <b className="block font-[Manrope] font-extrabold text-[#a5cbc3]" style={{ fontSize: 'clamp(28px, 4vw, 50px)' }}>{val}</b>
-              <small className="text-[#b7ccca] text-xs tracking-[0.07em] uppercase block mt-1 leading-tight">{label}</small>
+              <b className="block  font-semibold text-[#c9cbd0]" style={{ fontSize: 'clamp(28px, 4vw, 50px)' }}>{val}</b>
+              <small className="text-[#a9acb3] text-xs tracking-[0.07em] uppercase block mt-1 leading-tight">{label}</small>
             </div>
           ))}
         </div>
       </section>
 
       {/* TEAM TEASER */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f7f9f8]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap">
             <div>
               <span className="eyebrow">THE PEOPLE BEHIND YOUR SMILE</span>
-              <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Meet our doctors.</h2>
-              <p className="text-[#718082] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Our team of qualified dental professionals is here to guide you every step of the way.</p>
+              <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Meet our doctors.</h2>
+              <p className="text-[#63666c] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Our team of qualified dental professionals is here to guide you every step of the way.</p>
             </div>
             <Button variant="secondary" asChild>
               <Link to="/team">

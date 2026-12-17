@@ -64,7 +64,7 @@ export default function Contact() {
     }
   }
 
-  const inputCls = 'font-[inherit] text-[14px] font-normal px-3.5 py-3 border border-[#cfe0db] rounded-[12px] bg-white text-[#153f43] transition-all focus:outline-none focus:border-[#236b68] focus:shadow-[0_0_0_4px_rgba(35,107,104,.12)] w-full min-h-[46px]'
+  const inputCls = 'font-[inherit] text-[14px] font-normal px-3.5 py-3 border border-[#d6d3cc] rounded-[12px] bg-white text-[#1a1b1e] transition-all focus:outline-none focus:border-[#33353a] focus:shadow-[0_0_0_4px_rgba(35,107,104,.12)] w-full min-h-[46px]'
 
   return (
     <>
@@ -79,57 +79,57 @@ export default function Contact() {
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-[1fr_1.3fr] gap-6 sm:gap-10 items-start">
 
           {/* Left: Contact info */}
-          <div className="bg-[#eaf4f1] rounded-[22px] p-6 sm:p-9 reveal">
+          <div className="bg-[#f1f0ec] rounded-[22px] p-6 sm:p-9 reveal">
             <span className="eyebrow">COME SAY HELLO</span>
-            <h2 className="leading-[1.15] font-[Manrope] font-bold mt-3 mb-2" style={{ fontSize: 'clamp(22px, 3vw, 36px)' }}>
+            <h2 className="leading-[1.15]  font-bold mt-3 mb-2" style={{ fontSize: 'clamp(22px, 3vw, 36px)' }}>
               Let's Take Care of Your Smile.
             </h2>
-            <p className="text-[#657b7a] leading-[1.75] text-sm mb-6">Have questions or ready to book? Our team is here to help you take the next step towards better dental care.</p>
+            <p className="text-[#63666c] leading-[1.75] text-sm mb-6">Have questions or ready to book? Our team is here to help you take the next step towards better dental care.</p>
 
             <div className="grid gap-4">
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Phone size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Phone size={18} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <div>
-                  <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Call Us</small>
-                  <strong><a href="tel:+919747405236" className="hover:text-[#236b68] transition-colors">+91 97474 05236</a></strong>
+                  <small className="block text-[#8b8e94] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Call Us</small>
+                  <strong><a href="tel:+919747405236" className="hover:text-[#33353a] transition-colors">+91 97474 05236</a></strong>
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><MapPin size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><MapPin size={18} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <div>
-                  <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Visit Us</small>
+                  <small className="block text-[#8b8e94] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Visit Us</small>
                   <strong className="block">Manacaud, Thiruvananthapuram, Kerala</strong>
                   <strong className="block">Kamaleshwaram, Thiruvananthapuram, Kerala</strong>
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Mail size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Mail size={18} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <div>
-                  <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Email Us</small>
+                  <small className="block text-[#8b8e94] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Email Us</small>
                   <strong>
-                    <a href="mailto:whitedentalfayaz@gmail.com" className="hover:text-[#236b68] transition-colors break-all">
+                    <a href="mailto:whitedentalfayaz@gmail.com" className="hover:text-[#33353a] transition-colors break-all">
                       whitedentalfayaz@gmail.com
                     </a>
                   </strong>
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Globe size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Globe size={18} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <div>
-                  <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Website</small>
+                  <small className="block text-[#8b8e94] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Website</small>
                   <strong>
-                    <a href="https://www.whitedentaltvm.in" className="hover:text-[#236b68] transition-colors break-all">
+                    <a href="https://www.whitedentaltvm.in" className="hover:text-[#33353a] transition-colors break-all">
                       www.whitedentaltvm.in
                     </a>
                   </strong>
                 </div>
               </div>
               <div className="flex gap-3 items-start text-[14px]">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Clock size={18} strokeWidth={1.75} className="text-[#236b68]" /></div>
+                <div className="w-[42px] h-[42px] rounded-[12px] bg-white grid place-items-center flex-shrink-0" aria-hidden="true"><Clock size={18} strokeWidth={1.75} className="text-[#33353a]" /></div>
                 <div>
-                  <small className="block text-[#708382] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Clinic Hours</small>
+                  <small className="block text-[#8b8e94] text-[11px] mb-1 tracking-[0.05em] uppercase font-semibold">Clinic Hours</small>
                   <strong className="block">[Mon–Sat: Hours to be confirmed]</strong>
-                  <span className="text-xs text-[#829091]">Please call to confirm current availability</span>
+                  <span className="text-xs text-[#8b8e94]">Please call to confirm current availability</span>
                 </div>
               </div>
             </div>
@@ -142,22 +142,22 @@ export default function Contact() {
           </div>
 
           {/* Right: Booking form */}
-          <div className="bg-white border border-[#dfe9e6] rounded-[22px] p-6 sm:p-8 shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal">
-            <h3 className="text-[20px] sm:text-[22px] font-[Manrope] font-bold mb-1.5">Request an Appointment</h3>
-            <p className="text-[#718082] text-[13px] leading-[1.65] mb-5 sm:mb-6">Fill in your details below and our team will contact you to confirm your appointment.</p>
+          <div className="bg-white border border-[#e4e2dc] rounded-[22px] p-6 sm:p-8 shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal">
+            <h3 className="text-[20px] sm:text-[22px]  font-bold mb-1.5">Request an Appointment</h3>
+            <p className="text-[#63666c] text-[13px] leading-[1.65] mb-5 sm:mb-6">Fill in your details below and our team will contact you to confirm your appointment.</p>
             <form
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               onSubmit={handleSubmit}
             >
-              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Your name
                 <input name="n" required placeholder="Full name" value={form.n} onChange={handleChange} className={inputCls} autoComplete="name" />
               </label>
-              <label className="grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Phone number
                 <input name="p" type="tel" required placeholder="Mobile number" value={form.p} onChange={handleChange} className={inputCls} autoComplete="tel" />
               </label>
-              <label className="grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Preferred Branch
                 <select name="b" value={form.b} onChange={handleChange} className={inputCls}>
                   <option value="">Select branch</option>
@@ -165,7 +165,7 @@ export default function Contact() {
                   <option>Kamaleshwaram</option>
                 </select>
               </label>
-              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Treatment needed
                 <select name="t" value={form.t} onChange={handleChange} className={inputCls}>
                   <option value="">Select treatment…</option>
@@ -179,11 +179,11 @@ export default function Contact() {
                   <option>Other</option>
                 </select>
               </label>
-              <label className="grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Preferred date
                 <input name="d" type="date" value={form.d} onChange={handleChange} className={inputCls} />
               </label>
-              <label className="grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Preferred time
                 <select name="time" value={form.time} onChange={handleChange} className={inputCls}>
                   <option value="">Any time</option>
@@ -192,7 +192,7 @@ export default function Contact() {
                   <option>Evening</option>
                 </select>
               </label>
-              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#153f43]">
+              <label className="sm:col-span-2 grid gap-1.5 text-xs font-bold text-[#1a1b1e]">
                 Message (optional)
                 <textarea
                   name="m"
@@ -213,33 +213,33 @@ export default function Contact() {
                 autoComplete="off"
                 aria-hidden="true"
               />
-              <label className="sm:col-span-2 flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#153f43] cursor-pointer">
+              <label className="sm:col-span-2 flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#1a1b1e] cursor-pointer">
                 <input
                   type="checkbox"
                   name="consent"
                   required
                   checked={form.consent}
                   onChange={handleChange}
-                  className="mt-0.5 w-4 h-4 accent-[#236b68] flex-shrink-0"
+                  className="mt-0.5 w-4 h-4 accent-[#33353a] flex-shrink-0"
                 />
                 <span>
                   I agree to be contacted about my appointment, as described in our{' '}
-                  <Link to="/privacy" className="text-[#236b68] font-bold hover:underline">privacy policy</Link>.
+                  <Link to="/privacy" className="text-[#33353a] font-bold hover:underline">privacy policy</Link>.
                 </span>
               </label>
               {status === 'success' && (
-                <p role="status" className="sm:col-span-2 m-0 flex items-center gap-2 rounded-[12px] border border-[#236b68]/40 bg-[#e8f5f2] px-4 py-3 text-[13px] font-semibold text-[#1c5a57]">
+                <p role="status" className="sm:col-span-2 m-0 flex items-center gap-2 rounded-[12px] border border-[#33353a]/40 bg-[#f1f0ec] px-4 py-3 text-[13px] font-semibold text-[#1c5a57]">
                   <Check size={16} strokeWidth={2.5} className="flex-shrink-0" aria-hidden="true" />
                   Thank you, we'll contact you shortly.
                 </p>
               )}
               {status === 'error' && (
-                <div role="alert" className="sm:col-span-2 rounded-[12px] border border-[#e5b1a5] bg-[#fdf1ee] px-4 py-3.5">
-                  <p className="m-0 flex items-center gap-2 text-[13px] font-semibold text-[#a4432f]">
+                <div role="alert" className="sm:col-span-2 rounded-[12px] border border-[#dcc5bf] bg-[#f9f0ed] px-4 py-3.5">
+                  <p className="m-0 flex items-center gap-2 text-[13px] font-semibold text-[#8a4a3d]">
                     <AlertCircle size={16} strokeWidth={2} className="flex-shrink-0" aria-hidden="true" />
                     {error}
                   </p>
-                  <p className="m-0 mt-1.5 text-[12px] text-[#b06a58]">Or reach us instantly:</p>
+                  <p className="m-0 mt-1.5 text-[12px] text-[#9a6356]">Or reach us instantly:</p>
                   <Button asChild variant="secondary" size="sm" className="mt-2.5">
                     <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                       Book on WhatsApp <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
@@ -258,7 +258,7 @@ export default function Contact() {
                   )}
                 </Button>
               </div>
-              <p className="sm:col-span-2 text-[11px] text-[#98a4a4] text-center m-0">
+              <p className="sm:col-span-2 text-[11px] text-[#a3a6ab] text-center m-0">
                 Submitting this form does not confirm an appointment. Our team will get in touch to confirm availability.
               </p>
             </form>
@@ -267,11 +267,11 @@ export default function Contact() {
       </section>
 
       {/* Map */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="mb-6 sm:mb-8 reveal">
             <span className="eyebrow">FIND US</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>We're easy to find.</h2>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>We're easy to find.</h2>
           </div>
           <div className="rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal">
             <iframe
@@ -292,32 +292,32 @@ export default function Contact() {
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-8 sm:gap-10 items-start">
           <div className="reveal">
             <span className="eyebrow">WHEN WE'RE OPEN</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Opening hours.</h2>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Opening hours.</h2>
             <table className="border-collapse w-full max-w-[380px] mt-4">
               <tbody>
                 {[['Monday – Saturday', '[Opening Hours]'], ['Sunday', '[Please call to confirm]'], ['Emergency', '+91 97474 05236']].map(([day, time]) => (
                   <tr key={day}>
-                    <td className="py-3 border-b border-[#dfe9e6] text-sm">{day}</td>
-                    <td className="py-3 border-b border-[#dfe9e6] text-sm text-right font-bold">{time}</td>
+                    <td className="py-3 border-b border-[#e4e2dc] text-sm">{day}</td>
+                    <td className="py-3 border-b border-[#e4e2dc] text-sm text-right font-bold">{time}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-[13px] text-[#829091] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
+            <p className="mt-4 text-[13px] text-[#8b8e94] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
           </div>
           <div className="reveal">
             <span className="eyebrow">URGENT CARE</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Emergency contact.</h2>
-            <div className="mt-4 bg-gradient-to-br from-[rgba(21,63,67,.06)] to-[rgba(35,107,104,.1)] border border-[#236b68] rounded-[18px] p-5 sm:p-7 flex gap-4 sm:gap-5 items-start">
-              <div className="flex-shrink-0 mt-0.5" aria-hidden="true"><Siren size={28} strokeWidth={1.75} className="text-[#236b68]" /></div>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Emergency contact.</h2>
+            <div className="mt-4 bg-gradient-to-br from-[rgba(21,63,67,.06)] to-[rgba(35,107,104,.1)] border border-[#33353a] rounded-[18px] p-5 sm:p-7 flex gap-4 sm:gap-5 items-start">
+              <div className="flex-shrink-0 mt-0.5" aria-hidden="true"><Siren size={28} strokeWidth={1.75} className="text-[#33353a]" /></div>
               <div>
-                <h3 className="text-[16px] sm:text-[17px] font-bold text-[#236b68] mb-2">Dental Emergency?</h3>
-                <p className="text-[13px] text-[#718082] leading-[1.75] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
-                <p className="text-[13px] text-[#718082] leading-[1.75]">
+                <h3 className="text-[16px] sm:text-[17px] font-bold text-[#33353a] mb-2">Dental Emergency?</h3>
+                <p className="text-[13px] text-[#63666c] leading-[1.75] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
+                <p className="text-[13px] text-[#63666c] leading-[1.75]">
                   <strong>Call us:</strong>{' '}
-                  <a href="tel:+919747405236" className="text-[#236b68] font-bold hover:underline">+91 97474 05236</a><br />
+                  <a href="tel:+919747405236" className="text-[#33353a] font-bold hover:underline">+91 97474 05236</a><br />
                   <strong>WhatsApp:</strong>{' '}
-                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="inline-flex items-center gap-1 text-[#236b68] font-bold hover:underline">Message us now <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
+                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="inline-flex items-center gap-1 text-[#33353a] font-bold hover:underline">Message us now <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
                 </p>
               </div>
             </div>

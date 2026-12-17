@@ -21,7 +21,7 @@ function PageLoader() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#718082',
+        color: '#63666c',
         fontSize: '14px',
       }}
       aria-label="Loading page"

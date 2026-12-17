@@ -4,8 +4,8 @@ import { clinicEmail, clinicPhone, clinicPhoneHref } from '@/data/site'
 
 const LAST_UPDATED = '9 December 2026'
 
-const h2Cls = 'text-[20px] sm:text-[22px] font-[Manrope] font-bold text-[#153f43] mb-2.5'
-const pCls = 'text-[#718082] leading-[1.85] text-[14px] sm:text-[15px] m-0'
+const h2Cls = 'text-[20px] sm:text-[22px]  font-bold text-[#1a1b1e] mb-2.5'
+const pCls = 'text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] m-0'
 
 export default function Privacy() {
   return (
@@ -21,7 +21,7 @@ export default function Privacy() {
           <div className="max-w-[720px]">
 
             {/* Draft notice — remove once the clinic has reviewed this page */}
-            <div role="note" className="flex items-center gap-2.5 rounded-[12px] border border-[#e3d492] bg-[#fdf6e3] px-4 py-3 text-[13px] font-semibold text-[#8a6d1a]">
+            <div role="note" className="flex items-center gap-2.5 rounded-[12px] border border-[#e0d6c2] bg-[#f7f3ea] px-4 py-3 text-[13px] font-semibold text-[#6b5a35]">
               <PencilLine size={16} strokeWidth={2} className="flex-shrink-0" aria-hidden="true" />
               Draft - to be reviewed by the clinic before launch.
             </div>
@@ -76,7 +76,7 @@ export default function Privacy() {
                 <h2 className={h2Cls}>How long we keep it</h2>
                 <p className={pCls}>
                   We keep enquiry details only for as long as we need them to handle your request.{' '}
-                  <span className="inline-block border border-dashed border-[#c8a24a] bg-[#fdf6e3] text-[#8a6d1a] rounded-md px-2 py-0.5 font-semibold">[TODO: retention period - clinic to confirm]</span>
+                  <span className="inline-block border border-dashed border-[#b49a72] bg-[#f7f3ea] text-[#6b5a35] rounded-md px-2 py-0.5 font-semibold">[TODO: retention period - clinic to confirm]</span>
                 </p>
               </div>
 
@@ -106,17 +106,17 @@ export default function Privacy() {
                 </p>
                 <ul className="list-none m-0 p-0 grid gap-2.5">
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Mail size={15} strokeWidth={1.75} className="text-[#236b68] flex-shrink-0" aria-hidden="true" />
-                    <a href={`mailto:${clinicEmail}`} className="text-[#236b68] font-bold hover:underline break-all">{clinicEmail}</a>
+                    <Mail size={15} strokeWidth={1.75} className="text-[#33353a] flex-shrink-0" aria-hidden="true" />
+                    <a href={`mailto:${clinicEmail}`} className="text-[#33353a] font-bold hover:underline break-all">{clinicEmail}</a>
                   </li>
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Phone size={15} strokeWidth={1.75} className="text-[#236b68] flex-shrink-0" aria-hidden="true" />
-                    <a href={clinicPhoneHref} className="text-[#236b68] font-bold hover:underline">{clinicPhone}</a>
+                    <Phone size={15} strokeWidth={1.75} className="text-[#33353a] flex-shrink-0" aria-hidden="true" />
+                    <a href={clinicPhoneHref} className="text-[#33353a] font-bold hover:underline">{clinicPhone}</a>
                   </li>
                 </ul>
               </div>
 
-              <div className="border-t border-[#dfe9e6] pt-6 text-[13px] text-[#829091]">
+              <div className="border-t border-[#e4e2dc] pt-6 text-[13px] text-[#8b8e94]">
                 Last updated: {LAST_UPDATED}
               </div>
 

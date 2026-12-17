@@ -26,12 +26,12 @@ const accordionItems = [
     trigger: 'Root Canal Treatment',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Root canal treatment involves removing infected or inflamed pulp from inside a tooth, cleaning the root canals, and sealing them to prevent future infection.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Patients who experience severe toothache, prolonged sensitivity to hot or cold, swelling or darkening of a tooth may need root canal treatment.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">Performed over one or two appointments under local anaesthetic. Modern techniques make the experience comfortable for most patients.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Root canal treatment involves removing infected or inflamed pulp from inside a tooth, cleaning the root canals, and sealing them to prevent future infection.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Patients who experience severe toothache, prolonged sensitivity to hot or cold, swelling or darkening of a tooth may need root canal treatment.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">Performed over one or two appointments under local anaesthetic. Modern techniques make the experience comfortable for most patients.</p>
       </>
     ),
   },
@@ -40,12 +40,12 @@ const accordionItems = [
     trigger: 'Implants Surgery',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Dental implants are titanium posts surgically placed into the jawbone to act as artificial tooth roots. A crown, bridge or denture is attached on top.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Adults with one or more missing teeth, sufficient jaw bone density and good general health are usually suitable candidates.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">The implant process takes place in stages over several months. Our team will walk you through each step in your consultation.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Dental implants are titanium posts surgically placed into the jawbone to act as artificial tooth roots. A crown, bridge or denture is attached on top.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Adults with one or more missing teeth, sufficient jaw bone density and good general health are usually suitable candidates.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">The implant process takes place in stages over several months. Our team will walk you through each step in your consultation.</p>
       </>
     ),
   },
@@ -54,12 +54,12 @@ const accordionItems = [
     trigger: 'Aligners',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Clear aligners are a series of custom-made, removable plastic trays that gradually shift teeth into better alignment. They are virtually invisible.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Aligners are suited to patients with mild to moderate crowding, spacing or bite issues who prefer a discreet alternative to traditional braces.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">Each aligner tray is worn for a prescribed period before moving to the next. Regular check-ins allow your dentist to monitor progress.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Clear aligners are a series of custom-made, removable plastic trays that gradually shift teeth into better alignment. They are virtually invisible.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Aligners are suited to patients with mild to moderate crowding, spacing or bite issues who prefer a discreet alternative to traditional braces.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">Each aligner tray is worn for a prescribed period before moving to the next. Regular check-ins allow your dentist to monitor progress.</p>
       </>
     ),
   },
@@ -68,12 +68,12 @@ const accordionItems = [
     trigger: 'Bleaching (Teeth Whitening)',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Professional teeth bleaching uses a dental-grade whitening agent to lighten the natural colour of your teeth under professional supervision.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Patients with tooth discolouration caused by food, drinks, smoking or ageing are good candidates.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">Results vary depending on the initial shade. Some patients experience temporary sensitivity following treatment.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Professional teeth bleaching uses a dental-grade whitening agent to lighten the natural colour of your teeth under professional supervision.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Patients with tooth discolouration caused by food, drinks, smoking or ageing are good candidates.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">Results vary depending on the initial shade. Some patients experience temporary sensitivity following treatment.</p>
       </>
     ),
   },
@@ -82,12 +82,12 @@ const accordionItems = [
     trigger: 'Crown & Bridge Work',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">A dental crown is a cap placed over a damaged or weakened tooth. A bridge uses crowns on adjacent teeth to fill the gap left by a missing tooth.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Crowns are recommended for cracked, heavily filled or discoloured teeth, or following a root canal.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">The affected tooth is prepared and impressions taken. A temporary restoration is placed while your permanent restoration is made.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">A dental crown is a cap placed over a damaged or weakened tooth. A bridge uses crowns on adjacent teeth to fill the gap left by a missing tooth.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Crowns are recommended for cracked, heavily filled or discoloured teeth, or following a root canal.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">The affected tooth is prepared and impressions taken. A temporary restoration is placed while your permanent restoration is made.</p>
       </>
     ),
   },
@@ -96,12 +96,12 @@ const accordionItems = [
     trigger: 'Orthodontic Treatment',
     content: (
       <>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What is it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Orthodontics involves the use of braces, retainers or other appliances to correct misaligned teeth and jaw positions.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">Who needs it?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75] mb-2">Suitable for children, teenagers and adults. Common indications include crowded teeth, overbite, underbite, crossbite and gaps.</p>
-        <h4 className="text-[14px] font-bold text-[#236b68] mt-4 mb-1.5">What to expect?</h4>
-        <p className="text-[13px] text-[#778586] leading-[1.75]">Treatment duration ranges from several months to a couple of years. Regular appointments allow adjustments and progress checks.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What is it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Orthodontics involves the use of braces, retainers or other appliances to correct misaligned teeth and jaw positions.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">Who needs it?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75] mb-2">Suitable for children, teenagers and adults. Common indications include crowded teeth, overbite, underbite, crossbite and gaps.</p>
+        <h4 className="text-[14px] font-bold text-[#33353a] mt-4 mb-1.5">What to expect?</h4>
+        <p className="text-[13px] text-[#63666c] leading-[1.75]">Treatment duration ranges from several months to a couple of years. Regular appointments allow adjustments and progress checks.</p>
       </>
     ),
   },
@@ -117,16 +117,16 @@ export default function Treatments() {
       />
 
       {/* Intro */}
-      <section className="pt-10 sm:pt-12 pb-0 bg-[#f4f8f7]">
+      <section className="pt-10 sm:pt-12 pb-0 bg-[#f5f4f1]">
         <div className="w-[min(720px,92%)] mx-auto text-center reveal">
           <span className="eyebrow justify-center">CARE DESIGNED AROUND YOU</span>
-          <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>The Right Care for Every Smile.</h2>
-          <p className="text-[#718082] leading-[1.85] text-[14px] sm:text-[15px] mt-3">Every smile has different needs. Explore our dental treatments designed to help you maintain oral health, address dental concerns and feel more confident about your smile.</p>
+          <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>The Right Care for Every Smile.</h2>
+          <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-3">Every smile has different needs. Explore our dental treatments designed to help you maintain oral health, address dental concerns and feel more confident about your smile.</p>
         </div>
       </section>
 
       {/* Treatment Cards */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f4f8f7]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
             {treatmentCards.map((t, i) => (
@@ -135,7 +135,7 @@ export default function Treatments() {
                 className="reveal group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(26,70,72,.08)]"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="overflow-hidden bg-[#e3efec] relative" style={{ height: 'clamp(170px, 20vw, 215px)' }}>
+                <div className="overflow-hidden bg-[#f1f0ec] relative" style={{ height: 'clamp(170px, 20vw, 215px)' }}>
                   <img
                     src={t.img}
                     alt={t.title}
@@ -148,11 +148,11 @@ export default function Treatments() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[rgba(21,63,67,.12)] to-transparent pointer-events-none" />
                 </div>
                 <CardContent className="p-5 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-[Manrope] font-bold mb-2">{t.title}</h3>
-                  <p className="text-[13px] text-[#778586] leading-[1.7] mb-4">{t.desc}</p>
+                  <h3 className="text-lg sm:text-xl  font-bold mb-2">{t.title}</h3>
+                  <p className="text-[13px] text-[#63666c] leading-[1.7] mb-4">{t.desc}</p>
                   <a
                     href={`https://wa.me/919747405236?text=I%20would%20like%20to%20enquire%20about%20${t.wa}.`}
-                    className="text-xs font-extrabold text-[#236b68] inline-flex items-center gap-2 hover:gap-3 transition-all min-h-[36px]"
+                    className="text-xs font-semibold text-[#33353a] inline-flex items-center gap-2 hover:gap-3 transition-all min-h-[36px]"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -170,8 +170,8 @@ export default function Treatments() {
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[600px] mx-auto mb-10 sm:mb-12 reveal">
             <span className="eyebrow justify-center">LEARN MORE</span>
-            <h2 className="leading-[1.1] mt-4 font-[Manrope] font-extrabold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>About each treatment</h2>
-            <p className="text-[#718082] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Expand any treatment below to understand what it involves, who it suits and what to expect.</p>
+            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>About each treatment</h2>
+            <p className="text-[#63666c] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Expand any treatment below to understand what it involves, who it suits and what to expect.</p>
           </div>
           <Accordion type="single" collapsible defaultValue="root-canal">
             {accordionItems.map(item => (

@@ -18,7 +18,7 @@ const slideCls =
   'min-w-0 shrink-0 grow-0 basis-full sm:basis-[calc(50%_-_10px)] lg:basis-[calc(33.333%_-_13.333px)]'
 
 const arrowCls =
-  'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#dfe9e6] text-[#153f43] grid place-items-center cursor-pointer hover:bg-[#eaf4f1] hover:border-[#b9d3cc] transition-colors flex-shrink-0'
+  'w-11 h-11 rounded-full bg-transparent border border-[#d6d3cc] text-[#1a1b1e] grid place-items-center cursor-pointer hover:bg-[#1a1b1e] hover:border-[#1a1b1e] hover:text-white transition-all duration-300 flex-shrink-0'
 
 export default function ReviewsCarousel() {
   const reducedMotion =
@@ -108,7 +108,7 @@ export default function ReviewsCarousel() {
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => emblaApi?.scrollTo(i)}
               className={`w-2 h-2 rounded-full border-0 cursor-pointer transition-all duration-300 min-w-[8px] min-h-[8px] ${
-                i === selected ? 'bg-[#236b68] scale-125' : 'bg-[#c9d9d5]'
+                i === selected ? 'bg-[#1a1b1e] scale-125' : 'bg-[#d6d3cc]'
               }`}
             />
           ))}

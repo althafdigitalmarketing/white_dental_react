@@ -3,18 +3,18 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-3 rounded-full font-bold text-sm transition-all duration-200 cursor-pointer border-0 disabled:opacity-50 disabled:pointer-events-none',
+  'inline-flex items-center justify-center gap-2.5 rounded-full font-semibold text-[13px] tracking-[0.01em] transition-all duration-300 cursor-pointer border disabled:opacity-50 disabled:pointer-events-none active:scale-[0.97]',
   {
     variants: {
       variant: {
-        primary: 'bg-[#153f43] text-white hover:bg-[#236b68] hover:-translate-y-0.5',
-        secondary: 'bg-white border border-[#236b68] text-[#236b68] hover:bg-[#e8f5f2] hover:-translate-y-0.5',
-        'on-image': 'bg-white text-[#153f43] hover:bg-[#e8f5f2] hover:-translate-y-0.5',
+        primary: 'bg-[#1a1b1e] text-white border-[#1a1b1e] hover:bg-[#33353a] hover:border-[#33353a] hover:scale-[0.965]',
+        secondary: 'bg-transparent border-[#cfccc4] text-[#1a1b1e] hover:border-[#1a1b1e] hover:bg-[#1a1b1e] hover:text-white hover:scale-[0.965]',
+        'on-image': 'bg-white text-[#1a1b1e] border-white hover:bg-white/85 hover:scale-[0.965]',
       },
       size: {
-        default: 'px-6 py-[15px]',
-        sm: 'px-4 py-2 text-xs',
-        nav: 'px-4 py-2 text-xs font-bold',
+        default: 'px-7 py-[15px]',
+        sm: 'px-5 py-2.5 text-xs',
+        nav: 'px-5 py-2.5 text-xs',
       },
     },
     defaultVariants: {

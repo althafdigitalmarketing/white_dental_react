@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #153f43;
-  --color-teal: #236b68;
-  --color-mint: #eaf4f1;
-  --color-mint2: #f4f8f7;
-  --color-cream: #f7f5ef;
-  --color-gold: #c6a66b;
-  --color-text: #44585a;
-  --color-line: #dfe9e6;
+  /* Monochrome editorial palette */
+  --color-ink: #1a1b1e;
+  --color-charcoal: #42454b;
+  --color-paper: #f5f4f1;
+  --color-paper2: #edeae4;
+  --color-muted: #63666c;
+  --color-line: #e4e2dc;
+  --color-gold: #b49a72;
 
-  --font-sans: 'DM Sans', sans-serif;
-  --font-heading: 'Manrope', sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
-  /* Heading typography — kept gentle so Manrope doesn't look squeezed */
-  --tracking-heading: -0.02em;
-  --word-spacing-heading: 0.08em;
+  --tracking-heading: -0.03em;
 
-  --shadow-card: 0 22px 70px rgba(22, 63, 67, 0.09);
+  --shadow-card: 0 24px 70px rgba(20, 21, 24, 0.08);
 }
 
 /* ─── Design tokens ───────────────────────────────────── */
 :root {
   --page-pad:      20px;
-  --section-py:    96px;
-  --section-py-sm: 64px;
+  --section-py:    112px;
+  --section-py-sm: 72px;
   --card-gap:      20px;
-  --container:     1160px;
+  --container:     1240px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (max-width: 768px) {
   :root {
     --page-pad:      16px;
-    --section-py:    64px;
-    --section-py-sm: 40px;
+    --section-py:    76px;
+    --section-py-sm: 48px;
     --card-gap:      16px;
   }
 }
@@ -41,8 +41,8 @@
 @media (max-width: 480px) {
   :root {
     --page-pad:      16px;
-    --section-py:    48px;
-    --section-py-sm: 32px;
+    --section-py:    60px;
+    --section-py-sm: 40px;
     --card-gap:      14px;
   }
 }
@@ -51,24 +51,42 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 72px;
-    /* Prevent horizontal overflow globally */
+    scroll-padding-top: 88px;
+    /* `clip` prevents horizontal overflow WITHOUT creating a scroll container.
+       `hidden` here would break position: sticky (Why Us deck) in Chromium. */
     overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background: #fff;
+    background: #ffffff;
     overflow-x: hidden;
+    overflow-x: clip;
+    font-feature-settings: 'ss01' on, 'cv05' on;
   }
 
-  /* Shared heading typography — applies to semantic headings and every
-     Manrope-styled heading/stat number so spacing stays consistent. */
-  h1, h2, h3, h4, .font-\[Manrope\] {
+  h1, h2, h3, h4 {
     font-family: var(--font-heading);
     letter-spacing: var(--tracking-heading);
-    word-spacing: var(--word-spacing-heading);
+    font-weight: 500;
+  }
+
+  .font-serif,
+  em,
+  .ah-em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: #ffffff;
   }
 
   a {
@@ -82,36 +100,50 @@
   }
 }
 
+/* Legacy class used across older pages — resolve to the new heading face */
+.font-\[Manrope\] {
+  font-family: var(--font-heading);
+}
+
 /* ─── Utilities ───────────────────────────────────────── */
 @layer utilities {
+  .container-x {
+    width: min(1240px, 92%);
+    margin-inline: auto;
+  }
+
   .eyebrow {
     font-size: 11px;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    font-weight: 700;
-    color: var(--color-teal);
-    display: flex;
+    font-weight: 600;
+    color: #6b6f76;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    line-height: 1;
   }
   .eyebrow::before {
     content: '';
-    width: 20px;
+    width: 24px;
     height: 1px;
-    background: var(--color-gold);
+    background: currentColor;
+    opacity: 0.55;
     display: block;
     flex-shrink: 0;
     transform: scaleX(1);
     transform-origin: left center;
-    transition: transform 0.5s ease-out;
+    transition: transform 0.7s var(--ease-out-expo);
   }
 
-  /* Shared large section heading — the h2 titles used across Home */
+  /* Shared large section heading */
   .section-heading {
-    font-size: clamp(30px, 3.6vw, 46px);
+    font-size: clamp(34px, 4.7vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 500;
   }
 
-  /* Responsive section spacing helper */
   .section-py {
     padding-top: var(--section-py);
     padding-bottom: var(--section-py);
@@ -120,13 +152,36 @@
     padding-top: var(--section-py-sm);
     padding-bottom: var(--section-py-sm);
   }
+
+  .link-roll {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .link-roll::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .link-roll:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 }
 
 /* ─── Reveal animation ────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(30px);
+  transition: opacity 0.95s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
   transition-delay: var(--d, 0s);
 }
 .reveal.visible {
@@ -142,53 +197,71 @@
   }
 }
 
-/* Eyebrow gold dash grows from 0 to full width when its section reveals.
-   Unlayered so it beats the layered base transform above; eyebrows that are
-   not inside a .reveal keep the full-width dash. */
 .reveal:not(.visible) .eyebrow::before {
   transform: scaleX(0);
 }
 
-/* ─── Animated heading (word-by-word reveal) ──────────── */
+/* ─── Animated heading — masked line/word reveal ──────── */
+.ah-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
 .ah-word {
   display: inline-block;
-  position: relative;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-  transition-delay: calc(var(--i, 0) * 60ms);
+  transform: translateY(115%);
+  transition: transform 1.05s var(--ease-out-expo);
+  transition-delay: calc(var(--ah-delay, 0ms) + var(--i, 0) * 55ms);
+  will-change: transform;
 }
 .ah.is-shown .ah-word {
-  opacity: 1;
-  transform: none;
+  transform: translateY(0);
+}
+.ah-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.06em;
+  line-height: 0.9;
 }
 
-/* Gold underline — draws left→right after the words have appeared.
-   Absolutely positioned, so it never affects line wrapping. */
-.ah-underline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 3px;
-  border-radius: 2px;
-  background: #c9a45c;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.6s ease-out;
-  transition-delay: var(--ah-total, 0ms);
+/* ─── Hero / image motion ─────────────────────────────── */
+@keyframes heroZoom {
+  from { transform: scale(1.14); }
+  to   { transform: scale(1); }
 }
-.ah.is-shown .ah-underline {
-  transform: scaleX(1);
+.hero-zoom {
+  animation: heroZoom 2.4s var(--ease-out-expo) both;
 }
 
-/* Very subtle vertical gradient — dark sections (Treatments, Journey) only. */
-.ah--gradient {
-  background-image: linear-gradient(180deg, #ffffff 0%, #cfe5df 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.media-zoom {
+  transform: scale(1.08);
+  transition: transform 1.6s var(--ease-out-expo);
+}
+.reveal.visible .media-zoom {
+  transform: scale(1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-in {
+  opacity: 0;
+  animation: fadeUp 0.95s var(--ease-out-expo) forwards;
+  animation-delay: var(--hd, 0s);
+}
+
+@keyframes lineGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.scroll-line {
+  transform-origin: top center;
+  animation: lineGrow 1.6s var(--ease-out-expo) 1.4s both;
 }
 
 /* ─── Progress bar ────────────────────────────────────── */
@@ -196,23 +269,25 @@
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
+  height: 2px;
   width: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #236b68, #c6a66b);
+  background: #ffffff;
+  mix-blend-mode: difference;
   z-index: 100;
+  opacity: 0.85;
 }
 
 /* ─── Back to top ─────────────────────────────────────── */
 .to-top {
   position: fixed;
-  right: 20px;
+  right: 22px;
   bottom: 24px;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   background: var(--color-ink);
   color: #fff;
   font-size: 18px;
@@ -220,9 +295,8 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(14px);
-  transition: 0.35s;
+  transition: 0.45s var(--ease-out-expo);
   z-index: 70;
-  box-shadow: var(--shadow-card);
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -234,18 +308,15 @@
   transform: none;
 }
 .to-top:hover {
-  background: var(--color-teal);
+  background: #42454b;
+  transform: scale(0.95);
 }
 .to-top:focus-visible {
-  outline: 2px solid #c6a66b;
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
 
-/* ─── Sticky mobile Call/WhatsApp bar ──────────────────────
-   Below lg only. Footer.jsx toggles .show: the bar stays down until the
-   visitor has scrolled about one viewport (and Home's trust cards have
-   left the screen), and drops again once the footer's own contact column
-   is in view. */
+/* ─── Sticky mobile Call/WhatsApp bar ────────────────────── */
 .sticky-mobile {
   display: none;
 }
@@ -257,12 +328,11 @@
     left: 0;
     right: 0;
     bottom: 0;
-    /* Above page content, below the open mobile menu (header z-50). */
     z-index: 40;
     gap: 10px;
-    background: #fff;
-    border-top: 1px solid #dfe9e6;
-    box-shadow: 0 -6px 20px rgba(26,70,72,.10);
+    background: #ffffff;
+    border-top: 1px solid #e4e2dc;
+    box-shadow: 0 -8px 24px rgba(20, 21, 24, 0.08);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     transform: translateY(100%);
     transition: transform 250ms ease-out;
@@ -270,12 +340,9 @@
   .sticky-mobile.show {
     transform: translateY(0);
   }
-  /* While the bar is up, reserve its height at the page bottom:
-     1px border + 10px pad + 48px buttons + 10px pad (+ safe area). */
   footer.bar-clear {
     padding-bottom: calc(69px + env(safe-area-inset-bottom));
   }
-  /* Back-to-top rides clear above the bar's top edge (~16px). */
   .to-top {
     bottom: calc(85px + env(safe-area-inset-bottom));
     right: 14px;
@@ -284,9 +351,6 @@
   }
 }
 
-/* Reduced motion: no slide — a plain fade. The blanket reduce rule near
-   the end of this file clamps every transition to a hair, so this
-   degrades to an instant swap, which is the point: no movement. */
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   .sticky-mobile {
     transform: none;
@@ -306,7 +370,7 @@
   position: relative;
   user-select: none;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 20px;
 }
 .ba-layer {
   position: absolute;
@@ -320,7 +384,7 @@
   top: 0;
   bottom: 0;
   left: var(--p, 50%);
-  width: 3px;
+  width: 2px;
   background: #fff;
   transform: translateX(-50%);
   pointer-events: none;
@@ -329,61 +393,25 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #fff;
-  color: var(--color-teal);
+  color: var(--color-ink);
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   font-style: normal;
 }
 
-/* ─── Mobile overlapping image layout ────────────────────
-   The "stacked photos" pattern in About/Home/WhyUs uses
-   absolute positioning with fixed heights. On mobile we
-   switch to a simple stacked flow to prevent overflow.
-──────────────────────────────────────────────────────── */
-@media (max-width: 767px) {
-  .img-stack {
-    position: static !important;
-    height: auto !important;
-  }
-  .img-stack-main {
-    position: static !important;
-    width: 100% !important;
-    height: 220px !important;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 12px 40px rgba(22,63,67,.09);
-  }
-  .img-stack-main img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .img-stack-secondary {
-    display: none !important;
-  }
-  .img-stack-badge {
-    position: static !important;
-    display: inline-flex !important;
-    margin-top: 12px;
-  }
-}
-
 /* ─── Responsive fixes for specific patterns ──────────── */
-
-/* Stats bar: prevent 4-col from squeezing on small screens */
 @media (max-width: 480px) {
   .stats-grid {
     grid-template-columns: 1fr 1fr !important;
   }
 }
 
-/* WhyUs reasons grid: last-child border fix on mobile */
 @media (max-width: 767px) {
   .reasons-grid > div {
     border-right: none !important;
@@ -394,7 +422,6 @@
   }
 }
 
-/* Gallery mosaic: on mobile use simple 1-col */
 @media (max-width: 640px) {
   .gallery-mosaic {
     grid-template-columns: 1fr !important;
@@ -411,7 +438,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #236b68;
+  outline: 2px solid #1a1b1e;
   outline-offset: 2px;
 }
 
@@ -427,12 +454,14 @@ textarea:focus-visible {
     opacity: 1 !important;
     transform: none !important;
   }
-  /* Animated headings: show outright, no word motion, no drawing underline. */
   .ah-word {
+    transform: none !important;
+  }
+  .hero-in {
     opacity: 1 !important;
     transform: none !important;
   }
-  .ah-underline {
-    transform: scaleX(1) !important;
+  .hero-zoom {
+    transform: none !important;
   }
 }

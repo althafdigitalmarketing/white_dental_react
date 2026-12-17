@@ -24,7 +24,7 @@ const mod = n => ((n % N) + N) % N
 /* ── Crossfading image stack ─────────────────────────────── */
 function CrossfadeImage({ activeIdx, className }) {
   return (
-    <div className={`relative overflow-hidden bg-[#0e3438] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#22242a] ${className}`}>
       {treatments.map((t, i) => (
         <img
           key={t.id}
@@ -46,10 +46,10 @@ function CrossfadeImage({ activeIdx, className }) {
 function ShowcaseCaption({ active, className }) {
   return (
     <div className={className}>
-      <p className="text-[#b7ccca] text-[14px] leading-[1.8] m-0">{active.shortDesc}</p>
+      <p className="text-[#a9acb3] text-[14px] leading-[1.8] m-0">{active.shortDesc}</p>
       <Link
         to="/treatments"
-        className="mt-3 inline-flex items-center gap-2 text-[13px] font-extrabold text-[#a5cbc3] hover:text-white transition-colors min-h-[36px]"
+        className="mt-3 inline-flex items-center gap-2 text-[13px] font-semibold text-[#d7d8db] hover:text-white transition-colors min-h-[36px]"
       >
         Learn more <ArrowRight size={14} aria-hidden="true" />
       </Link>
@@ -249,8 +249,8 @@ export default function TreatmentsShowcase() {
           aria-current={isActive ? 'true' : undefined}
           style={{
             opacity: near ? OPACITY[Math.min(dist, OPACITY.length - 1)] : 0,
-            fontSize: isActive ? 36 : 30,
-            fontWeight: isActive ? 800 : 700,
+            fontSize: isActive ? 42 : 32, letterSpacing: '-0.03em',
+            fontWeight: 500,
           }}
           onFocus={() => moveTo(r - MIDDLE)}
           onClick={() => {
@@ -261,13 +261,13 @@ export default function TreatmentsShowcase() {
               setTimerKey(k => k + 1) // restart the 4s countdown from this click
             }
           }}
-          className="relative bg-transparent border-0 p-0 rounded-md cursor-pointer text-right whitespace-nowrap leading-none text-white font-[Manrope] transition-[opacity,background-color] duration-300 hover:bg-white/[0.06]"
+          className="relative bg-transparent border-0 p-0 rounded-md cursor-pointer text-right whitespace-nowrap leading-none text-white  transition-[opacity,background-color] duration-300 hover:bg-white/[0.04]"
         >
           {isActive && (
             <ChevronRight
               size={16}
               aria-hidden="true"
-              className="absolute top-1/2 -translate-y-1/2 -left-7 text-[#c6a66b]"
+              className="absolute top-1/2 -translate-y-1/2 -left-7 text-[#ffffff]"
             />
           )}
           <span style={{ display: 'inline-block', position: 'relative' }}>
@@ -279,7 +279,7 @@ export default function TreatmentsShowcase() {
                 because inline declarations win over class-based transitions. */}
             <span
               aria-hidden="true"
-              className="absolute left-0 right-0 bottom-[-6px] h-[2px] bg-[#c6a66b]"
+              className="absolute left-0 right-0 bottom-[-6px] h-[2px] bg-[#ffffff]"
               style={{
                 transformOrigin: 'left',
                 transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
@@ -298,7 +298,7 @@ export default function TreatmentsShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="py-14 sm:py-20 lg:py-24 bg-[#153f43]"
+      className="py-14 sm:py-20 lg:py-24 bg-[#141517]"
       onTouchStart={() => setTouching(true)}
       onTouchEnd={() => setTouching(false)}
     >
@@ -306,15 +306,15 @@ export default function TreatmentsShowcase() {
         {/* Heading */}
         <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap">
           <div>
-            <span className="eyebrow" style={{ color: '#a5cbc3' }}>WHAT WE OFFER</span>
+            <span className="eyebrow" style={{ color: '#b9bcc2' }}>WHAT WE OFFER</span>
             <AnimatedHeading
               tag="h2"
               text="Our Treatments."
               highlight="Treatments"
               gradient
-              className="leading-[1.1] mt-3 font-[Manrope] font-extrabold text-white section-heading"
+              className="leading-[1.1] mt-3  font-semibold text-white section-heading"
             />
-            <p className="text-[#b7ccca] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">
+            <p className="text-[#a9acb3] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">
               Every smile has different needs. Explore our comprehensive range of dental treatments.
             </p>
           </div>
@@ -367,7 +367,7 @@ export default function TreatmentsShowcase() {
                 aria-current={i === activeIdx ? 'true' : undefined}
                 className={`snap-center shrink-0 rounded-full border px-4 py-2.5 text-[13px] font-bold whitespace-nowrap cursor-pointer transition-colors min-h-[44px] ${
                   i === activeIdx
-                    ? 'bg-white text-[#153f43] border-white'
+                    ? 'bg-white text-[#1a1b1e] border-white'
                     : 'bg-transparent text-white/85 border-white/30 hover:border-white/60'
                 }`}
               >
