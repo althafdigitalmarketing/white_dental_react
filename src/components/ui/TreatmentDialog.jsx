@@ -23,31 +23,31 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
         <Dialog.Portal>
           <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[80] bg-[rgba(12,13,15,0.72)] backdrop-blur-sm" />
           <Dialog.Content
-            className="dialog-content z-[90] w-[min(940px,92vw)] max-h-[88vh] overflow-y-auto rounded-[26px] bg-white shadow-[0_40px_120px_rgba(0,0,0,0.45)] focus:outline-none"
+            className="dialog-content z-[90] w-[min(960px,92vw)] h-[min(660px,88vh)] overflow-hidden rounded-[26px] bg-white shadow-[0_40px_120px_rgba(0,0,0,0.45)] focus:outline-none"
             aria-describedby="treatment-dialog-desc"
           >
             <Dialog.Close asChild>
               <button
                 type="button"
                 aria-label="Close treatment details"
-                className="absolute right-4 top-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-[#e4e2dc] text-[#1a1b1e] grid place-items-center cursor-pointer transition-all duration-300 hover:bg-[#1a1b1e] hover:text-white hover:border-[#1a1b1e] active:scale-95"
+                className="absolute right-4 top-4 z-30 w-10 h-10 rounded-full bg-white/95 backdrop-blur border border-[#e4e2dc] text-[#1a1b1e] grid place-items-center cursor-pointer transition-all duration-300 hover:bg-[#1a1b1e] hover:text-white hover:border-[#1a1b1e] active:scale-95 shadow-[0_6px_20px_rgba(20,21,24,0.12)]"
               >
                 <X size={18} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </Dialog.Close>
 
-            <div className="grid md:grid-cols-[0.86fr_1.14fr]">
-              {/* Image panel */}
-              <div className="relative overflow-hidden bg-[#f1f0ec] aspect-[16/10] md:aspect-auto md:min-h-[560px]">
+            <div className="flex flex-col md:grid md:grid-cols-[0.88fr_1.12fr] h-full min-h-0">
+              {/* Image panel — fixed in place, never scrolls */}
+              <div className="relative shrink-0 overflow-hidden bg-[#f1f0ec] h-[190px] sm:h-[220px] md:h-full md:min-h-0">
                 <img
                   src={treatment.img}
                   alt={treatment.title}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
                 <div
-                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.5)_0%,transparent_45%)]"
+                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.55)_0%,transparent_45%)]"
                   aria-hidden="true"
                 />
                 <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-[rgba(22,23,25,0.65)] backdrop-blur-sm px-3.5 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-white">
@@ -56,10 +56,14 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                 <span className="absolute left-5 bottom-5 text-[10px] font-semibold tracking-[0.22em] uppercase text-white/70">
                   White Dental Clinic
                 </span>
+                <div
+                  className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-px bg-white/15"
+                  aria-hidden="true"
+                />
               </div>
 
-              {/* Content */}
-              <div className="p-7 sm:p-9 lg:p-11">
+              {/* Content — the ONLY scrollable area inside the popup */}
+              <div className="treatment-scroll flex-1 min-h-0 md:h-full overflow-y-auto overscroll-contain p-7 sm:p-9 lg:p-11">
                 <span className="eyebrow mb-5">Treatment Details</span>
 
                 <Dialog.Title className="text-[length:clamp(26px,3vw,40px)] leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#1a1b1e]">

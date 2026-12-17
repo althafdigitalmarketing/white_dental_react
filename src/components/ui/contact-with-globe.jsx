@@ -638,11 +638,10 @@ const FormDots = React.forwardRef(
 FormDots.displayName = "FormDots";
 
 const inputCls =
-  "w-full bg-white/[0.06] border border-white/12 rounded-xl px-4 py-2.5 text-[13.5px] text-white placeholder:text-white/35 outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-sm focus:bg-white/[0.10] focus:border-white/40 focus:ring-2 focus:ring-white/10 transition-all duration-200 min-h-[44px] [color-scheme:dark]";
+  "w-full bg-white/[0.07] border border-white/15 rounded-xl px-4 py-2.5 text-[13.5px] text-white placeholder:text-white/40 outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md focus:bg-white/[0.12] focus:border-white/50 focus:ring-2 focus:ring-white/15 transition-all duration-200 min-h-[44px] [color-scheme:dark]";
 const labelCls =
-  "text-[10px] font-semibold tracking-[0.2em] uppercase text-white/45";
-const glassDark =
-  "relative overflow-hidden rounded-[28px] border border-white/12 bg-[#161719]/80 backdrop-blur-2xl ring-1 ring-white/10 shadow-[0_30px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.08)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/35 before:to-transparent";
+  "text-[10px] font-semibold tracking-[0.2em] uppercase text-white/50";
+const glassDark = "glass-card-dark";
 
 export default function ContactWithGlobe({
   title = "Let's take care of your smile.",
@@ -753,6 +752,23 @@ export default function ContactWithGlobe({
             "radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 62%)",
         }}
       />
+      {/* Extra colour depth behind the translucent cards */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[8%] top-[42%] w-[440px] h-[440px] rounded-full blur-3xl opacity-70"
+        style={{
+          background:
+            "radial-gradient(circle at 45% 45%, rgba(66,69,75,0.45) 0%, rgba(66,69,75,0.08) 48%, transparent 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[10%] top-[28%] w-[380px] h-[380px] rounded-full blur-3xl opacity-75"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(190,165,126,0.42) 0%, rgba(190,165,126,0.08) 50%, transparent 74%)",
+        }}
+      />
       {/* Faint editorial grid */}
       <div
         aria-hidden="true"
@@ -821,9 +837,9 @@ export default function ContactWithGlobe({
                         viewport: { once: true },
                         transition: { duration: 0.5, delay: 0.15 + i * 0.08, ease: smoothEase },
                       })}
-                  className="group flex items-center gap-3 w-full rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 hover:bg-white/[0.11] hover:border-white/25 hover:text-white hover:-translate-y-0.5"
+                  className="group flex items-center gap-3 w-full rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-all duration-300 hover:bg-white/[0.14] hover:border-white/30 hover:text-white hover:-translate-y-0.5"
                 >
-                  <span className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] group-hover:bg-white group-hover:border-white flex items-center justify-center shrink-0 transition-all duration-300">
+                  <span className="w-9 h-9 rounded-xl bg-white/[0.12] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] group-hover:bg-white group-hover:border-white flex items-center justify-center shrink-0 transition-all duration-300">
                     <Icon className="w-4 h-4 text-white/80 group-hover:text-[#1a1b1e] transition-colors duration-300" />
                   </span>
                   <span className="min-w-0 break-all">{label}</span>
@@ -835,16 +851,16 @@ export default function ContactWithGlobe({
                   />
                 </motion.a>
               ))}
-              <div className="flex items-center gap-3 w-full rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <span className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 w-full rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <span className="w-9 h-9 rounded-xl bg-white/[0.10] border border-white/12 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 text-white/75" />
                 </span>
                 Manacaud &amp; Kamaleshwaram, Thiruvananthapuram
               </div>
             </div>
 
-            {/* Glassy black globe panel */}
-            <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-black/45 backdrop-blur-2xl h-60 sm:h-72 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_rgba(10,11,13,0.35)]">
+            {/* Glassy translucent globe panel */}
+            <div className="relative overflow-hidden rounded-[22px] border border-white/15 bg-black/25 backdrop-blur-2xl h-60 sm:h-72 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_60px_rgba(10,11,13,0.22)]">
               <div
                 className="absolute inset-0 pointer-events-none opacity-70"
                 style={{
@@ -869,7 +885,7 @@ export default function ContactWithGlobe({
                 sphereOutlineColor="#ffffff"
                 enableInteraction={false}
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,#161719_20%,transparent)]" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(14,15,18,0.7)_10%,transparent)]" />
               <div className="absolute left-4 bottom-4 flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] uppercase text-white/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" aria-hidden="true" />
                 Thiruvananthapuram · Kerala

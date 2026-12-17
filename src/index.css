@@ -318,6 +318,52 @@
   animation: dialogContentIn 0.5s var(--ease-out-expo) both;
 }
 
+/* Thin, contained scrollbar for the treatment popup's right column */
+.treatment-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 27, 30, 0.22) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.treatment-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.treatment-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.treatment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(26, 27, 30, 0.18);
+  border-radius: 999px;
+}
+.treatment-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 27, 30, 0.32);
+}
+
+/* Translucent black glassmorphic card */
+.glass-card-dark {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    radial-gradient(130% 90% at 100% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 42%, transparent 68%),
+    linear-gradient(135deg, rgba(18, 19, 22, 0.62) 0%, rgba(18, 19, 22, 0.44) 52%, rgba(18, 19, 22, 0.58) 100%);
+  -webkit-backdrop-filter: blur(36px) saturate(135%);
+  backdrop-filter: blur(36px) saturate(135%);
+  box-shadow:
+    0 28px 80px rgba(10, 11, 13, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.glass-card-dark::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
 /* Dark glass select dropdown options */
 .dark-select option {
   background-color: #1a1b1e;
