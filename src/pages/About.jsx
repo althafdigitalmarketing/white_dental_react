@@ -3,7 +3,6 @@ import PageHero from '@/components/shared/PageHero'
 import { Award, HeartHandshake, ShieldCheck, Microscope, Siren, MessageCircleHeart, Check, ArrowRight } from 'lucide-react'
 import CtaBanner from '@/components/shared/CtaBanner'
 import { Button } from '@/components/ui/button'
-import DoctorCarousel from '@/components/ui/DoctorCarousel'
 
 import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
 import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
@@ -161,25 +160,6 @@ export default function About() {
               <small className="text-[#a9acb3] text-xs tracking-[0.07em] uppercase block mt-1 leading-tight">{label}</small>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* TEAM TEASER */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
-        <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10 flex-wrap">
-            <div>
-              <span className="eyebrow">THE PEOPLE BEHIND YOUR SMILE</span>
-              <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Meet our doctors.</h2>
-              <p className="text-[#63666c] max-w-[570px] leading-[1.8] mt-2 text-[14px] sm:text-[15px]">Our team of qualified dental professionals is here to guide you every step of the way.</p>
-            </div>
-            <Button variant="secondary" asChild>
-              <Link to="/team">
-                Meet the Full Team <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-          <DoctorCarousel />
         </div>
       </section>
 

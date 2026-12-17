@@ -5,14 +5,22 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 
 export default function Layout({ children }) {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const progressRef = useRef(null)
   const toTopRef = useRef(null)
 
-  // Scroll to top on route change
+  // Scroll to top on route change — or to the anchored section when a hash
+  // is present (e.g. /#team).
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1)
+      const t = setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 140)
+      return () => clearTimeout(t)
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
 
   // Progress bar + back-to-top
   useEffect(() => {

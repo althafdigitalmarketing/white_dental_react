@@ -8,6 +8,7 @@ import CtaBanner from '@/components/shared/CtaBanner'
 import TreatmentsShowcase from '@/components/sections/TreatmentsShowcase'
 import WhyUsStack from '@/components/sections/WhyUsStack'
 import ReviewsCarousel from '@/components/ui/ReviewsCarousel'
+import TeamShowcase from '@/components/sections/TeamShowcase'
 import CountUp from '@/components/ui/CountUp'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 import { googleRating, googleReviewCount } from '@/data/site'
@@ -446,6 +447,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── TEAM ──────────────────────────────────────────── */}
+      <TeamShowcase />
 
       <CtaBanner
         title="Experience dental care, redefined."

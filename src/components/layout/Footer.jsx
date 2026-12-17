@@ -8,7 +8,7 @@ const footerLinks = [
   { label: 'About Us',       to: '/about' },
   { label: 'Treatments',     to: '/treatments' },
   { label: 'Why Choose Us',  to: '/why-us' },
-  { label: 'Our Doctors',    to: '/team' },
+  { label: 'Our Doctors',    to: '/#team' },
   { label: 'Gallery',        to: '/gallery' },
   { label: 'Contact',        to: '/contact' },
 ]
