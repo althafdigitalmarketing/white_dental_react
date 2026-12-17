@@ -117,7 +117,7 @@ export default function Treatments() {
       />
 
       {/* Intro */}
-      <section className="pt-10 sm:pt-12 pb-0 bg-[#f5f4f1]">
+      <section className="pt-8 sm:pt-10 pb-0 bg-[#f5f4f1]">
         <div className="w-[min(720px,92%)] mx-auto text-center reveal">
           <span className="eyebrow justify-center">CARE DESIGNED AROUND YOU</span>
           <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>The Right Care for Every Smile.</h2>

@@ -16,7 +16,7 @@ export default function Privacy() {
         breadcrumb="Privacy"
       />
 
-      <section className="py-14 sm:py-20 lg:py-24">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="max-w-[720px]">
 

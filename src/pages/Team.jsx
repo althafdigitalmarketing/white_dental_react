@@ -20,7 +20,7 @@ export default function Team() {
       />
 
       {/* Doctors grid */}
-      <section className="py-14 sm:py-20 lg:py-24">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[620px] mx-auto mb-10 sm:mb-12 reveal">
             <span className="eyebrow justify-center">THE PEOPLE BEHIND YOUR SMILE</span>

@@ -25,7 +25,7 @@ export default function Testimonials() {
       />
 
       {/* Rating badge */}
-      <section className="py-10 sm:py-14 bg-white">
+      <section className="pt-8 sm:pt-10 pb-10 sm:pb-14 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto text-center reveal">
           <span className="eyebrow justify-center">GOOGLE REVIEWS</span>
           <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>

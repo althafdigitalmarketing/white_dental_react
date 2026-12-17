@@ -11,7 +11,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
   const hl = highlight ?? (words.length > 1 ? words[words.length - 1] : undefined)
 
   return (
-    <section className="relative overflow-hidden bg-[#161719] pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pt-48 lg:pb-24 text-white">
+    <section className="relative overflow-hidden bg-[#161719] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 text-white">
       {/* Subtle radial light + hairline grid */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -28,7 +28,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
       />
       <div className="relative container-x text-center">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/45 mb-6">
+          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/45 mb-4">
             <Link to="/" className="text-white/65 hover:text-white transition-colors">Home</Link>
             <span className="text-white/25" aria-hidden="true">—</span>
             <span aria-current="page">{breadcrumb}</span>
@@ -40,10 +40,10 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
           highlight={hl}
           immediate
           delay={120}
-          className="leading-[1.02] tracking-[-0.035em] font-medium text-[length:clamp(40px,7vw,88px)]"
+          className="leading-[1.02] tracking-[-0.035em] font-medium text-[length:clamp(36px,5.2vw,68px)]"
         />
         {subtitle && (
-          <p className="hero-in text-white/60 mt-5 mx-auto max-w-[560px] leading-[1.75] text-[14px] sm:text-[15px]" style={{ '--hd': '0.35s' }}>
+          <p className="hero-in text-white/60 mt-4 mx-auto max-w-[560px] leading-[1.7] text-[13.5px] sm:text-[14.5px]" style={{ '--hd': '0.35s' }}>
             {subtitle}
           </p>
         )}

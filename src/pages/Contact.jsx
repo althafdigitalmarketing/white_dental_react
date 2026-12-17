@@ -75,7 +75,7 @@ export default function Contact() {
       />
 
       {/* Contact + Booking */}
-      <section className="py-14 sm:py-20 lg:py-24">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-[1fr_1.3fr] gap-6 sm:gap-10 items-start">
 
           {/* Left: Contact info */}

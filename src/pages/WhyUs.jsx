@@ -36,7 +36,7 @@ export default function WhyUs() {
       />
 
       {/* Intro split */}
-      <section className="py-14 sm:py-20 lg:py-24">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
 
           {/* Image with badge */}
