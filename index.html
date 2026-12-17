@@ -13,6 +13,16 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <!-- Hero image: start downloading before the JS bundle parses -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/hero-smile.webp"
+      imagesrcset="/hero-smile-sm.webp 960w, /hero-smile.webp 1672w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

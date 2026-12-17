@@ -14,8 +14,12 @@ import AnimatedHeading from '@/components/ui/AnimatedHeading'
 import { googleRating, googleReviewCount } from '@/data/site'
 import { stats } from '@/data/stats'
 
-// Hero + below-fold imagery
-import smilingPatient from '@/assets/smiling patient.png'
+// Tiny 64px base64 preview of the hero photo — shows instantly, blurred,
+// while the optimised WebP downloads (no dark/empty hero flash).
+const HERO_BLUR =
+  'data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAAAQCgCdASpAACQAPzmEuVOvKKWoMBgMAeAnCWwAwRABR6RayofyePiBHvq3/vILIFzICFFiL5IqoMjhZMpuJ5Mws8E9xVJRSZivNYXtUFp2I0kMsmbFB5iNAADibxomW6lI6OZCgRN5Dy+N5fUqIky291Cv4utHUqwkVy/rGG1GeMXUI1P+kQeS3vSCvyOO3xjLTeT0uIUptVeqpQ0xPjM+r6zyMnF7UtrBgtGcJ9VjSsZa7nwLsEOoHMTtO9eYxtMAdY4WneQUHceET/nH41jEkiybEdAJnRwmkFyPYgjwG+EPPtczN6VmzNCPSvNieuoHx0Cwf8IWJMlPBrry3iKJLI7dn50K0oxel2FeXzy05I6/1Vp/YD/s0ERCZ9tSXTfXGLUuR2nuXTZ+062t8Do+T2LEyQWGow4UGfYiTUy5krviLKMo2zO7XQ5FuI0QQdtMuaG1QXahd6kKYagAaehvLxwyHavGmVj0Ct3MjOcU9kWTDxhtL89UBlW5RBhlwAUD5EnuwAA='
+
+// Below-fold imagery
 import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
 import whiteSmile     from '@/assets/Bright, Healthy White Smile.png'
 import stainedSmile   from '@/assets/Close-Up of a Stained Smile.png'
@@ -44,8 +48,15 @@ const faqs = [
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(null)
   const [baPos, setBaPos] = useState(50)
+  const [heroLoaded, setHeroLoaded] = useState(false)
   const heroRef = useRef(null)
   const heroWrapRef = useRef(null)
+  const heroImgRef = useRef(null)
+
+  // Handle images restored from cache before React attached onLoad.
+  useEffect(() => {
+    if (heroImgRef.current?.complete) setHeroLoaded(true)
+  }, [])
 
   // Subtle hero parallax — the image drifts slower than the page scroll.
   useEffect(() => {
@@ -75,14 +86,30 @@ export default function Home() {
         className="relative overflow-hidden h-[100svh] min-h-[660px] max-h-[1040px] bg-[#161719]"
         aria-label="Hero"
       >
+        {/* Instant blurred preview while the full image streams in */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-cover bg-[position:62%_18%] lg:bg-center blur-2xl scale-110 transition-opacity duration-700 ${
+            heroLoaded ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{ backgroundImage: `url(${HERO_BLUR})` }}
+        />
         <div ref={heroWrapRef} className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform">
           <img
-            src={smilingPatient}
+            ref={heroImgRef}
+            src="/hero-smile.webp"
+            srcSet="/hero-smile-sm.webp 960w, /hero-smile.webp 1672w"
+            sizes="100vw"
+            width="1672"
+            height="941"
             alt="Smiling patient at White Dental Clinic"
             loading="eager"
-            decoding="sync"
+            decoding="async"
             fetchPriority="high"
-            className="hero-zoom w-full h-full object-cover object-[62%_18%] lg:object-center"
+            onLoad={() => setHeroLoaded(true)}
+            className={`w-full h-full object-cover object-[62%_18%] lg:object-center transition-opacity duration-500 ${
+              heroLoaded ? 'opacity-100 hero-zoom' : 'opacity-0'
+            }`}
           />
         </div>
 

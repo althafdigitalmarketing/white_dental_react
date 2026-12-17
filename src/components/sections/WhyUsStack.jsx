@@ -138,54 +138,119 @@ export default function WhyUsStack() {
     }
   }, [])
 
-  // Scroll-driven stacked deck (desktop only)
+  // Scroll-driven stacked deck (desktop only) — with smooth damped scrubbing
+  // so the cards glide to their scroll position instead of moving 1:1 with
+  // every wheel tick.
   useEffect(() => {
     if (!isDesktop) return
     const section = sectionRef.current
     if (!section) return
 
     const n = cards.length
-    let ticking = false
+    const clamp01 = v => Math.min(Math.max(v, 0), 1)
+    const easeOutCubic = t => 1 - (1 - t) ** 3
 
-    const update = () => {
-      ticking = false
+    let rafId = null
+    let lastTime = 0
+    let current = 0 // smoothed progress (0 … n-1)
+    let target = 0  // raw progress from scroll position
+    let inView = true
+
+    const computeTarget = () => {
       const rect = section.getBoundingClientRect()
       const vh = window.innerHeight
       const total = section.offsetHeight - vh // scrollable distance
-      if (total <= 0) return
+      if (total <= 0) { target = 0; return }
       const scrolled = Math.min(Math.max(-rect.top, 0), total)
-      const p = (scrolled / total) * (n - 1)
+      target = (scrolled / total) * (n - 1)
+    }
 
+    const render = p => {
+      const vh = window.innerHeight
       cardRefs.current.forEach((el, i) => {
         if (!el) return
         if (i === 0) {
-          const nextLocal = Math.min(Math.max(p, 0), 1)
-          el.style.transform = `translate3d(0,0,0) scale(${1 - 0.05 * nextLocal})`
-          el.style.opacity = `${1 - 0.35 * nextLocal}`
+          const nextLocal = easeOutCubic(clamp01(p))
+          el.style.transform = `translate3d(0,0,0) scale(${(1 - 0.05 * nextLocal).toFixed(4)})`
+          el.style.opacity = `${(1 - 0.35 * nextLocal).toFixed(3)}`
           return
         }
-        const local = Math.min(Math.max(p - (i - 1), 0), 1)
+        const local = easeOutCubic(clamp01(p - (i - 1)))
         const y = (1 - local) * vh * 1.02
-        const depth = Math.min(Math.max(p - i, 0), 1)
-        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${1 - 0.05 * depth})`
-        el.style.opacity = `${1 - 0.35 * depth}`
+        const depth = easeOutCubic(clamp01(p - i))
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${(1 - 0.05 * depth).toFixed(4)})`
+        el.style.opacity = `${(1 - 0.35 * depth).toFixed(3)}`
       })
     }
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(update)
+    const tick = now => {
+      rafId = null
+      const dt = lastTime ? Math.min(now - lastTime, 64) : 16.67
+      lastTime = now
+      const diff = target - current
+      // Frame-rate independent exponential smoothing (~0.1 per 60fps frame)
+      const factor = 1 - Math.exp(-dt * 0.0068)
+      current += diff * factor
+
+      if (Math.abs(diff) < 0.0004) {
+        current = target
+        render(current)
+        lastTime = 0
+        return
+      }
+      render(current)
+      if (inView) rafId = requestAnimationFrame(tick)
+      else lastTime = 0
+    }
+
+    const kick = () => {
+      if (rafId == null && inView) {
+        lastTime = 0
+        rafId = requestAnimationFrame(tick)
       }
     }
 
+    const onScroll = () => {
+      computeTarget()
+      kick()
+    }
+
+    const onResize = () => {
+      computeTarget()
+      current = target // snap on resize so nothing looks stretched
+      render(current)
+    }
+
+    // Force jump to the exact position when the section (re)enters view
+    const io = new IntersectionObserver(
+      entries => entries.forEach(entry => {
+        inView = entry.isIntersecting
+        if (inView) {
+          computeTarget()
+          kick()
+        } else {
+          computeTarget()
+          current = target
+          render(current)
+        }
+      }),
+      { rootMargin: '120px 0px' },
+    )
+    io.observe(section)
+
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    update()
+    window.addEventListener('resize', onResize)
+
+    // Initial paint at the current scroll position (no intro drift)
+    computeTarget()
+    current = target
+    render(current)
 
     return () => {
+      if (rafId != null) cancelAnimationFrame(rafId)
+      io.disconnect()
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
     }
   }, [isDesktop])
 
@@ -222,7 +287,11 @@ export default function WhyUsStack() {
                   key={c.num}
                   ref={el => { cardRefs.current[i] = el }}
                   className="absolute inset-x-0 top-0 h-full will-change-transform"
-                  style={{ zIndex: i + 1, transformOrigin: 'center top' }}
+                  style={{
+                    zIndex: i + 1,
+                    transformOrigin: 'center top',
+                    transform: i === 0 ? 'translate3d(0,0,0)' : 'translate3d(0, 102vh, 0)',
+                  }}
                 >
                   <div className="h-full rounded-[28px] overflow-hidden border border-[#e4e2dc] shadow-[0_30px_80px_rgba(20,21,24,0.12)]">
                     <CardBody card={c} dark={i === cards.length - 1} />
