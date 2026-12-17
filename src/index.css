@@ -318,6 +318,12 @@
   animation: dialogContentIn 0.5s var(--ease-out-expo) both;
 }
 
+/* Dark glass select dropdown options */
+.dark-select option {
+  background-color: #1a1b1e;
+  color: #ffffff;
+}
+
 /* ─── Progress bar ────────────────────────────────────── */
 .progress-bar {
   position: fixed;
