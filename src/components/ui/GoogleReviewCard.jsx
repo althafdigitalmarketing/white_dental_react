@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Star } from 'lucide-react'
+import { Star, ArrowRight } from 'lucide-react'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -20,6 +20,11 @@ function GoogleMark({ size = 12 }) {
   )
 }
 
+/**
+ * Modern dark card for patient reviews — dotted matrix background, glowing
+ * accent dots, reviewer header, star rating, clamped review text and a
+ * circular expand control (matches the editorial dark card style).
+ */
 export default function GoogleReviewCard({ review }) {
   const { name, rating, text, approxDate, localGuide, reviewCount, translatedFrom } = review
 
@@ -41,67 +46,95 @@ export default function GoogleReviewCard({ review }) {
   const reviewWord = reviewCount === 1 ? 'review' : 'reviews'
 
   return (
-    <article className="flex h-full flex-col bg-white rounded-[20px] border border-[#e4e2dc] p-6 sm:p-7 transition-colors duration-300 hover:border-[#c9c5bc]">
-      {/* Reviewer */}
-      <div className="flex items-center gap-3.5">
-        <div
-          className="w-10 h-10 rounded-full bg-[#1a1b1e] text-white grid place-items-center font-medium text-sm flex-shrink-0"
-          aria-hidden="true"
-        >
-          {initial}
-        </div>
-        <div className="min-w-0">
-          <h3 className="text-[14px] font-semibold m-0 truncate tracking-[-0.01em]">{name}</h3>
-          <p className="text-[11px] text-[#8b8e94] m-0 mt-0.5">
-            {localGuide ? `Local Guide · ${reviewCount} ${reviewWord}` : `${reviewCount} ${reviewWord}`}
-          </p>
-        </div>
-      </div>
+    <article className="group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#1c1d20] text-white p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-[0_30px_70px_rgba(20,21,24,0.22)]">
 
-      {/* Stars + approximate date */}
-      <div className="flex items-center justify-between gap-3 mt-5">
-        <div className="flex gap-0.5" aria-label={`Rated ${rating} out of 5 stars`}>
+      {/* Subtle sheen only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_0%,rgba(255,255,255,0.08)_0%,transparent_55%)]"
+      />
+
+      {/* Content */}
+      <div className="relative flex flex-col h-full">
+        {/* Reviewer header */}
+        <div className="flex items-center gap-3.5">
+          <div
+            className="w-11 h-11 rounded-full bg-white/[0.08] border border-white/15 text-white grid place-items-center font-medium text-[15px] flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
+            aria-hidden="true"
+          >
+            {initial}
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-[17px] sm:text-[18px] font-medium tracking-[-0.015em] m-0 truncate text-white">
+              {name}
+            </h3>
+            <p className="text-[11px] text-white/45 m-0 mt-0.5">
+              {localGuide ? `Local Guide · ${reviewCount} ${reviewWord}` : `${reviewCount} ${reviewWord}`}
+            </p>
+          </div>
+          <time className="ml-auto text-[11px] text-white/40 font-medium flex-shrink-0">{formatMonth(approxDate)}</time>
+        </div>
+
+        {/* Stars */}
+        <div className="flex gap-0.5 mt-5" aria-label={`Rated ${rating} out of 5 stars`}>
           {[0, 1, 2, 3, 4].map(i => (
             <Star
               key={i}
-              size={14}
+              size={15}
               strokeWidth={1.5}
-              fill={i < rating ? '#b49a72' : 'none'}
-              className={i < rating ? 'text-[#b49a72]' : 'text-[#e4e2dc]'}
+              fill={i < rating ? '#d6c09d' : 'none'}
+              className={i < rating ? 'text-[#d6c09d]' : 'text-white/20'}
               aria-hidden="true"
             />
           ))}
         </div>
-        <time className="text-[11px] text-[#8b8e94] font-medium flex-shrink-0">{formatMonth(approxDate)}</time>
-      </div>
 
-      {/* Review text — clamped to 5 lines with a Read more toggle */}
-      <p
-        ref={textRef}
-        className={`text-[13.5px] text-[#5c5f65] leading-[1.8] mt-4 mb-0 ${expanded ? '' : 'line-clamp-5'}`}
-      >
-        {text}
-      </p>
-      {overflows && (
-        <button
-          type="button"
-          onClick={() => setExpanded(v => !v)}
-          aria-expanded={expanded}
-          className="self-start bg-transparent border-0 p-0 mt-2 text-xs font-semibold text-[#1a1b1e] cursor-pointer hover:underline underline-offset-2"
+        {/* Review text */}
+        <p
+          ref={textRef}
+          className={`text-[14px] sm:text-[14.5px] text-white/65 leading-[1.75] mt-4 mb-0 ${expanded ? '' : 'line-clamp-5'}`}
         >
-          {expanded ? 'Show less' : 'Read more'}
-        </button>
-      )}
+          {text}
+        </p>
 
-      {/* Source */}
-      <div className="mt-auto pt-5 flex flex-col gap-1">
-        <div className="flex items-center gap-1.5 text-[11px] text-[#8b8e94]">
-          <GoogleMark />
-          <span>Google review</span>
+        {/* Footer: source + circular arrow control */}
+        <div className="mt-auto pt-6 flex items-end justify-between gap-4">
+          <div className="flex flex-col gap-1 min-w-0">
+            <div className="flex items-center gap-1.5 text-[11px] text-white/45">
+              <span className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/10 grid place-items-center flex-shrink-0">
+                <GoogleMark size={11} />
+              </span>
+              <span>Google review</span>
+            </div>
+            {translatedFrom && (
+              <p className="text-[10px] text-white/30 m-0">Translated from {translatedFrom} by Google</p>
+            )}
+          </div>
+
+          {overflows ? (
+            <button
+              type="button"
+              onClick={() => setExpanded(v => !v)}
+              aria-expanded={expanded}
+              aria-label={expanded ? 'Show less of this review' : 'Read full review'}
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.07] text-white grid place-items-center flex-shrink-0 cursor-pointer transition-all duration-300 hover:bg-white hover:text-[#1a1b1e] hover:border-white active:scale-95"
+            >
+              <ArrowRight
+                size={17}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className={`transition-transform duration-300 ${expanded ? 'rotate-[-45deg]' : ''}`}
+              />
+            </button>
+          ) : (
+            <span
+              aria-hidden="true"
+              className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.04] text-white/50 grid place-items-center flex-shrink-0"
+            >
+              <ArrowRight size={17} strokeWidth={1.75} />
+            </span>
+          )}
         </div>
-        {translatedFrom && (
-          <p className="text-[10px] text-[#a3a6ab] m-0">Translated from {translatedFrom} by Google</p>
-        )}
       </div>
     </article>
   )
