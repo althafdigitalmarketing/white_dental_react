@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
-import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
-import clinicImg2     from '@/assets/Modern Teal Dental Clinic Interior.png'
-import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
-import smilingPatient from '@/assets/smiling patient.png'
+import clinicImg      from '@/assets/about-clinic.webp'
+import clinicImg2     from '@/assets/treatments/clinic-teal.webp'
+import pediatricImg   from '@/assets/about-pediatric.webp'
+import smilingPatient from '@/assets/about-smiling.webp'
 
 const cards = [
   {

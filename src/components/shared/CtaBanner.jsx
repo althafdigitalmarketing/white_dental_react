@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
-import smilingPatient from '@/assets/Bright, Healthy White Smile.png'
+import smilingPatient from '@/assets/treatments/whitening.webp'
 
 /**
  * Full-bleed cinematic closing CTA — mirrors the hero treatment with a slow

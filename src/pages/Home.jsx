@@ -19,10 +19,10 @@ import { stats } from '@/data/stats'
 const HERO_BLUR =
   'data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAAAQCgCdASpAACQAPzmEuVOvKKWoMBgMAeAnCWwAwRABR6RayofyePiBHvq3/vILIFzICFFiL5IqoMjhZMpuJ5Mws8E9xVJRSZivNYXtUFp2I0kMsmbFB5iNAADibxomW6lI6OZCgRN5Dy+N5fUqIky291Cv4utHUqwkVy/rGG1GeMXUI1P+kQeS3vSCvyOO3xjLTeT0uIUptVeqpQ0xPjM+r6zyMnF7UtrBgtGcJ9VjSsZa7nwLsEOoHMTtO9eYxtMAdY4WneQUHceET/nH41jEkiybEdAJnRwmkFyPYgjwG+EPPtczN6VmzNCPSvNieuoHx0Cwf8IWJMlPBrry3iKJLI7dn50K0oxel2FeXzy05I6/1Vp/YD/s0ERCZ9tSXTfXGLUuR2nuXTZ+062t8Do+T2LEyQWGow4UGfYiTUy5krviLKMo2zO7XQ5FuI0QQdtMuaG1QXahd6kKYagAaehvLxwyHavGmVj0Ct3MjOcU9kWTDxhtL89UBlW5RBhlwAUD5EnuwAA='
 
-// Below-fold imagery
-import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
-import whiteSmile     from '@/assets/Bright, Healthy White Smile.png'
-import stainedSmile   from '@/assets/Close-Up of a Stained Smile.png'
+// Below-fold imagery — optimised WebP (~26–46 KB instead of 1.5–2.4 MB PNGs)
+import clinicImg      from '@/assets/about-clinic.webp'
+import whiteSmile     from '@/assets/treatments/whitening.webp'
+import stainedSmile   from '@/assets/treatments/stained-smile.webp'
 
 const trustItems = [
   { icon: MapPin,      title: '2 Clinic Locations',   sub: 'Manacaud & Kamaleshwaram' },
