@@ -364,6 +364,32 @@
   background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
 }
 
+/* Light 3D glassmorphic card (floating above the background) */
+.glass-card-light {
+  position: relative;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(196, 228, 235, 0.42) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+  box-shadow:
+    0 50px 90px -28px rgba(20, 21, 24, 0.38),
+    0 26px 46px -24px rgba(20, 21, 24, 0.28),
+    0 8px 16px -8px rgba(20, 21, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+.glass-card-light::before {
+  content: "";
+  position: absolute;
+  inset-inline: 8%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.95), transparent);
+}
+
 /* Dark glass select dropdown options */
 .dark-select option {
   background-color: #1a1b1e;

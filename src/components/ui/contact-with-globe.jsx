@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
   ArrowRight,
@@ -638,10 +638,11 @@ const FormDots = React.forwardRef(
 FormDots.displayName = "FormDots";
 
 const inputCls =
-  "w-full bg-white/[0.07] border border-white/15 rounded-xl px-4 py-2.5 text-[13.5px] text-white placeholder:text-white/40 outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md focus:bg-white/[0.12] focus:border-white/50 focus:ring-2 focus:ring-white/15 transition-all duration-200 min-h-[44px] [color-scheme:dark]";
+  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#1a1b1e] placeholder:text-[#8f9299] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#1a1b1e]/60 focus:ring-2 focus:ring-[#1a1b1e]/10 transition-all duration-200 min-h-[44px]";
 const labelCls =
-  "text-[10px] font-semibold tracking-[0.2em] uppercase text-white/50";
+  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#5f6368]";
 const glassDark = "glass-card-dark";
+const glassLight = "glass-card-light";
 
 export default function ContactWithGlobe({
   title = "Let's take care of your smile.",
@@ -650,6 +651,22 @@ export default function ContactWithGlobe({
   className,
 }) {
   const reduce = useReducedMotion();
+
+  // Subtle 3D tilt so the form card feels lifted above the background
+  const tiltX = useSpring(0, { stiffness: 170, damping: 20, mass: 0.6 });
+  const tiltY = useSpring(0, { stiffness: 170, damping: 20, mass: 0.6 });
+  const handleCardMove = (e) => {
+    if (reduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    tiltY.set(px * 7);
+    tiltX.set(-py * 7);
+  };
+  const handleCardLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
 
   const [form, setForm] = useState(INITIAL_FORM);
   const [sending, setSending] = useState(false);
@@ -767,6 +784,15 @@ export default function ContactWithGlobe({
         style={{
           background:
             "radial-gradient(circle at 50% 50%, rgba(190,165,126,0.42) 0%, rgba(190,165,126,0.08) 50%, transparent 74%)",
+        }}
+      />
+      {/* Cool pastel glow behind the floating form card (glassmorphic tint) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] top-[36%] w-[460px] h-[460px] rounded-full blur-3xl opacity-80"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(160,214,226,0.55) 0%, rgba(160,214,226,0.12) 48%, transparent 74%)",
         }}
       />
       {/* Faint editorial grid */}
@@ -893,19 +919,40 @@ export default function ContactWithGlobe({
             </div>
           </motion.div>
 
-          {/* Right — booking form */}
-          <motion.div {...revealProps(0.2, 24)} className="min-w-0">
-            <div className={`${glassDark} p-6 sm:p-8 lg:p-9 flex flex-col gap-5`}>
+          {/* Right — floating 3D glassmorphic booking card */}
+          <motion.div {...revealProps(0.2, 24)} className="min-w-0 relative">
+            {/* Pastel glow showing through the card */}
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-6 sm:-inset-8 -z-10">
+              <div className="absolute -right-4 bottom-0 w-64 h-64 rounded-full bg-[#b8e4ee]/70 blur-3xl" />
+              <div className="absolute -left-6 top-0 w-48 h-48 rounded-full bg-[#f0dfc8]/70 blur-3xl" />
+            </div>
+            {/* Soft floor shadow — makes the card feel lifted above the background */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-8 right-8 -bottom-5 h-10 rounded-[50%] bg-[#1a1b1e]/30 blur-2xl"
+            />
+
+            <motion.div
+              onMouseMove={handleCardMove}
+              onMouseLeave={handleCardLeave}
+              style={{
+                rotateX: tiltX,
+                rotateY: tiltY,
+                transformPerspective: 1200,
+                transformStyle: "preserve-3d",
+              }}
+              className={`${glassLight} relative z-10 p-6 sm:p-8 lg:p-9 flex flex-col gap-5 will-change-transform`}
+            >
               <div>
-                <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-white mb-1 m-0">
+                <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-[#1a1b1e] mb-1 m-0">
                   Request an appointment
                 </h3>
-                <p className="text-[13px] text-white/55 leading-[1.6] m-0">
+                <p className="text-[13px] text-[#5c6066] leading-[1.6] m-0">
                   Fill in your details below and our team will contact you to confirm your appointment.
                 </p>
               </div>
 
-              <FormDots className="text-white/20" />
+              <FormDots className="text-[#8f9aa0]" />
 
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={handleSubmit}>
                 <label className="sm:col-span-2 flex flex-col gap-2">
@@ -937,7 +984,7 @@ export default function ContactWithGlobe({
 
                 <label className="flex flex-col gap-2">
                   <span className={labelCls}>Preferred Branch</span>
-                  <select name="b" value={form.b} onChange={handleChange} className={`${inputCls} dark-select`}>
+                  <select name="b" value={form.b} onChange={handleChange} className={inputCls}>
                     <option value="">Select branch</option>
                     <option>Manacaud</option>
                     <option>Kamaleshwaram</option>
@@ -946,7 +993,7 @@ export default function ContactWithGlobe({
 
                 <label className="sm:col-span-2 flex flex-col gap-2">
                   <span className={labelCls}>Treatment Needed</span>
-                  <select name="t" value={form.t} onChange={handleChange} className={`${inputCls} dark-select`}>
+                  <select name="t" value={form.t} onChange={handleChange} className={inputCls}>
                     <option value="">Select treatment…</option>
                     <option>Root Canal Treatment</option>
                     <option>Dental Implants</option>
@@ -972,7 +1019,7 @@ export default function ContactWithGlobe({
 
                 <label className="flex flex-col gap-2">
                   <span className={labelCls}>Preferred Time</span>
-                  <select name="time" value={form.time} onChange={handleChange} className={`${inputCls} dark-select`}>
+                  <select name="time" value={form.time} onChange={handleChange} className={inputCls}>
                     <option value="">Any time</option>
                     <option>Morning</option>
                     <option>Afternoon</option>
@@ -1002,18 +1049,18 @@ export default function ContactWithGlobe({
                   aria-hidden="true"
                 />
 
-                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-white/65 cursor-pointer">
+                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#33353a] cursor-pointer">
                   <input
                     type="checkbox"
                     name="consent"
                     required
                     checked={form.consent}
                     onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 accent-white flex-shrink-0 [color-scheme:dark]"
+                    className="mt-0.5 w-4 h-4 accent-[#1a1b1e] flex-shrink-0"
                   />
                   <span>
                     I agree to be contacted about my appointment, as described in our{" "}
-                    <Link to="/privacy" className="text-white font-semibold underline underline-offset-2">
+                    <Link to="/privacy" className="text-[#1a1b1e] font-semibold underline underline-offset-2">
                       privacy policy
                     </Link>.
                   </span>
@@ -1022,7 +1069,7 @@ export default function ContactWithGlobe({
                 {status === "success" && (
                   <p
                     role="status"
-                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.08] backdrop-blur-xl px-4 py-3 text-[13px] font-semibold text-white"
+                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-3 text-[13px] font-semibold text-[#1a1b1e]"
                   >
                     <Check size={16} strokeWidth={2.5} className="flex-shrink-0" aria-hidden="true" />
                     Thank you, we'll contact you shortly.
@@ -1032,14 +1079,14 @@ export default function ContactWithGlobe({
                 {status === "error" && (
                   <div
                     role="alert"
-                    className="sm:col-span-2 rounded-xl border border-[#d99b8e]/30 bg-[#8a4a3d]/20 backdrop-blur-xl px-4 py-3.5"
+                    className="sm:col-span-2 rounded-xl border border-[#dcc5bf] bg-[#f9f0ed]/80 backdrop-blur-xl px-4 py-3.5"
                   >
-                    <p className="m-0 flex items-center gap-2 text-[13px] font-semibold text-[#f0c9c0]">
+                    <p className="m-0 flex items-center gap-2 text-[13px] font-semibold text-[#8a4a3d]">
                       <AlertCircle size={16} strokeWidth={2} className="flex-shrink-0" aria-hidden="true" />
                       {error}
                     </p>
-                    <p className="m-0 mt-1.5 text-[12px] text-[#e2b3a8]">Or reach us instantly:</p>
-                    <Button asChild variant="on-image" size="sm" className="mt-2.5">
+                    <p className="m-0 mt-1.5 text-[12px] text-[#9a6356]">Or reach us instantly:</p>
+                    <Button asChild variant="secondary" size="sm" className="mt-2.5">
                       <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                         Book on WhatsApp <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </a>
@@ -1048,7 +1095,7 @@ export default function ContactWithGlobe({
                 )}
 
                 <div className="sm:col-span-2">
-                  <Button type="submit" variant="on-image" className="w-full min-h-[50px]" disabled={sending}>
+                  <Button type="submit" variant="primary" className="w-full min-h-[50px]" disabled={sending}>
                     {sending ? (
                       <>
                         <Loader2 size={16} strokeWidth={2} className="animate-spin" aria-hidden="true" /> Sending…
@@ -1061,11 +1108,11 @@ export default function ContactWithGlobe({
                   </Button>
                 </div>
 
-                <p className="sm:col-span-2 text-[11px] text-white/35 text-center m-0">
-                  Submitting this form does not confirm an appointment. Our team will get in touch to confirm availability.
+                <p className="sm:col-span-2 text-[11px] text-[#7a7d83] text-center m-0">
+                  Submitting this form does not confirm an appointment. 
                 </p>
               </form>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
