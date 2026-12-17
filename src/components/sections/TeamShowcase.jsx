@@ -80,7 +80,6 @@ const AUTOPLAY_MS = 6000
 export default function TeamShowcase() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [touching, setTouching] = useState(false)
   const [tabHidden, setTabHidden] = useState(false)
@@ -97,16 +96,18 @@ export default function TeamShowcase() {
     setIndex(i => (i + dir + total) % total)
   }
 
-  // Autoplay — advances to the next doctor every 6s, paused while the visitor
-  // is hovering, touching, keyboard-focused inside, or the tab is hidden.
+  // Autoplay — advances to the next doctor every 6s. Hovering over the section
+  // does NOT pause it (a resting mouse would otherwise freeze it); only an
+  // active touch/swipe, keyboard focus inside, hidden tab, or reduced-motion
+  // pauses it. Any manual change resets the countdown via the `index` dep.
   useEffect(() => {
-    if (reducedMotion || hovered || focused || touching || tabHidden) return
+    if (reducedMotion || focused || touching || tabHidden) return
     const id = setTimeout(() => {
       setDirection(1)
       setIndex(i => (i + 1) % total)
     }, AUTOPLAY_MS)
     return () => clearTimeout(id)
-  }, [index, reducedMotion, hovered, focused, touching, tabHidden, total])
+  }, [index, reducedMotion, focused, touching, tabHidden, total])
 
   // Pause when the browser tab goes to the background
   useEffect(() => {
@@ -168,8 +169,6 @@ export default function TeamShowcase() {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
           onTouchCancel={() => setTouching(false)}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
           onFocus={onFocus}
           onBlur={onBlur}
           className="mt-9 sm:mt-12 lg:mt-14 grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-8 sm:gap-10 lg:gap-14 xl:gap-20 items-center focus-visible:outline-none"

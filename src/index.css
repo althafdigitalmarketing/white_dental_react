@@ -298,6 +298,26 @@
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
+/* ─── Treatment dialog ────────────────────────────────── */
+@keyframes dialogOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dialogContentIn {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(0.97); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.dialog-overlay {
+  animation: dialogOverlayIn 0.3s ease-out both;
+}
+.dialog-content {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  animation: dialogContentIn 0.5s var(--ease-out-expo) both;
+}
+
 /* ─── Progress bar ────────────────────────────────────── */
 .progress-bar {
   position: fixed;
