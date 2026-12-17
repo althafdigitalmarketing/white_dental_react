@@ -1,11 +1,12 @@
 // Doctor roster — single source of truth shared by the /team page and the /about teaser.
 // Field names mirror the planned GET /api/doctors payload for a drop-in backend swap.
-import aneeshMohan     from '@/assets/doctors/Dr. Aneesh Mohan.png'
-import vinodNair       from '@/assets/doctors/Dr. Vinod Nair.png'
-import priyadarshini   from '@/assets/doctors/Dr. Priyadarshini G R.png'
-import darwinDominic   from '@/assets/doctors/Dr. Darwin Dominic.webp'
-import anjanaRavindran from '@/assets/doctors/Dr. Anjana Ravindran.webp'
-import harshita        from '@/assets/doctors/Dr. Harshita.png'
+// Optimised 800px WebP portraits (~20 KB each, down from 1–1.7 MB originals)
+import aneeshMohan     from '@/assets/doctors/aneesh-mohan.webp'
+import vinodNair       from '@/assets/doctors/vinod-nair.webp'
+import priyadarshini   from '@/assets/doctors/priyadarshini.webp'
+import darwinDominic   from '@/assets/doctors/darwin-dominic.webp'
+import anjanaRavindran from '@/assets/doctors/anjana-ravindran.webp'
+import harshita        from '@/assets/doctors/harshita.webp'
 
 export const doctors = [
   {
