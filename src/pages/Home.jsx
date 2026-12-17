@@ -127,12 +127,6 @@ export default function Home() {
         <div className="absolute inset-0 z-10 flex items-end pb-16 sm:pb-20 lg:pb-24">
           <div className="container-x">
             <div className="max-w-[1000px]">
-              <span
-                className="hero-in eyebrow text-white/60 mb-6 sm:mb-8"
-                style={{ '--hd': '0.15s' }}
-              >
-                White Dental Clinic — Thiruvananthapuram
-              </span>
               <AnimatedHeading
                 tag="h1"
                 text="Your Smile, Our Commitment to Excellence."
@@ -254,7 +248,6 @@ export default function Home() {
 
           {/* Copy */}
           <div>
-            <span className="eyebrow mb-6 reveal">About</span>
             <AnimatedHeading
               tag="h2"
               text="At White Dental Clinic, we provide exceptional dental care in a warm, welcoming environment."
@@ -348,7 +341,6 @@ export default function Home() {
         <div className="container-x">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="max-w-[660px] reveal">
-              <span className="eyebrow mb-5">Your Experience With Us</span>
               <AnimatedHeading
                 tag="h2"
                 text="Your journey to a healthier smile."
@@ -376,7 +368,6 @@ export default function Home() {
       <section className="section-py bg-[#f5f4f1]">
         <div className="container-x">
           <div className="text-center reveal">
-            <span className="eyebrow justify-center mb-5">Smile Transformations</span>
             <AnimatedHeading
               tag="h2"
               text="See the difference."
@@ -429,7 +420,6 @@ export default function Home() {
       <section className="section-py bg-white">
         <div className="container-x">
           <div className="text-center reveal max-w-[620px] mx-auto mb-10 sm:mb-14">
-            <span className="eyebrow justify-center mb-5">Patient Reviews</span>
             <AnimatedHeading
               tag="h2"
               text="What our patients say."
@@ -455,7 +445,6 @@ export default function Home() {
 
           {/* Quick contact */}
           <div>
-            <span className="eyebrow mb-5 reveal">Quick Contact</span>
             <AnimatedHeading
               tag="h2"
               text="Get in touch."
@@ -495,7 +484,6 @@ export default function Home() {
 
           {/* FAQs */}
           <div>
-            <span className="eyebrow mb-5 reveal">Common Questions</span>
             <AnimatedHeading
               tag="h2"
               text="FAQs."

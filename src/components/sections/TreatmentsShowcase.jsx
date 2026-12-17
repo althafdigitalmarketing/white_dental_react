@@ -43,7 +43,6 @@ export default function TreatmentsShowcase() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
           <div className="max-w-[720px] reveal">
-            <span className="eyebrow text-white/50 mb-5">What We Offer</span>
             <AnimatedHeading
               tag="h2"
               text="Transforming smiles with modern treatments."

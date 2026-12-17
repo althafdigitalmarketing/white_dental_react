@@ -69,7 +69,6 @@ export default function Footer() {
         {/* Big editorial sign-off */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 sm:pb-12 border-b border-white/10">
           <div>
-            <span className="eyebrow text-white/40 mb-5">White Dental Clinic</span>
             <p className="font-medium leading-[1.02] tracking-[-0.035em] text-white text-[length:clamp(34px,4.8vw,64px)]">
               Excellence in every <span className="font-serif italic font-normal">smile.</span>
             </p>

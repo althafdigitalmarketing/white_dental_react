@@ -116,7 +116,6 @@ export default function Treatments() {
       <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-[#f5f4f1]">
         <div className="container-x">
           <div className="max-w-[720px] mx-auto text-center reveal">
-            <span className="eyebrow justify-center mb-5">Care Designed Around You</span>
             <AnimatedHeading
               tag="h2"
               text="The right care for every smile."

@@ -112,30 +112,6 @@
     margin-inline: auto;
   }
 
-  .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: #6b6f76;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    line-height: 1;
-  }
-  .eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.55;
-    display: block;
-    flex-shrink: 0;
-    transform: scaleX(1);
-    transform-origin: left center;
-    transition: transform 0.7s var(--ease-out-expo);
-  }
-
   /* Shared large section heading */
   .section-heading {
     font-size: clamp(34px, 4.7vw, 66px);
@@ -195,10 +171,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-.reveal:not(.visible) .eyebrow::before {
-  transform: scaleX(0);
 }
 
 /* ─── Animated heading — masked line/word reveal ──────── */

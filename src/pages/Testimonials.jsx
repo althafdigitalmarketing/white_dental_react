@@ -27,7 +27,6 @@ export default function Testimonials() {
       {/* Rating badge */}
       <section className="pt-8 sm:pt-10 pb-10 sm:pb-14 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto text-center reveal">
-          <span className="eyebrow justify-center">GOOGLE REVIEWS</span>
           <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
             What our patients say.
           </h2>
@@ -92,7 +91,6 @@ export default function Testimonials() {
       {googleReviewUrl && (
         <section className="py-14 sm:py-24 bg-white">
           <div className="w-[min(760px,92%)] mx-auto text-center reveal">
-            <span className="eyebrow justify-center">SHARE YOUR EXPERIENCE</span>
             <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(26px, 3.5vw, 44px)' }}>Had a great visit?</h2>
             <p className="text-[#63666c] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">
               We'd love to hear about your experience. Leave us a review on Google and help others discover trusted dental care in Thiruvananthapuram.

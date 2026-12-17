@@ -27,7 +27,6 @@ export default function Gallery() {
       <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-white">
         <div className="container-x">
           <div className="reveal max-w-[640px]">
-            <span className="eyebrow mb-5">Inside Our Clinic</span>
             <h2 className="leading-[1.05] tracking-[-0.03em] font-medium" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               A Space Designed for <span className="font-serif italic font-normal">Comfort.</span>
             </h2>

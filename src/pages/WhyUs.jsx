@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, HeartPulse, Award, ScanLine, MessagesSquare, Users, MapPin, Check, Building2 } from 'lucide-react'
+import {
+  ArrowUpRight, HeartPulse, Award, ScanLine, MessagesSquare, Users, MapPin, Building2,
+} from 'lucide-react'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
-import { Button } from '@/components/ui/button'
+import AnimatedHeading from '@/components/ui/AnimatedHeading'
 
-import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
-import clinicImg2     from '@/assets/Modern Teal Dental Clinic Interior.png'
-import smilingPatient from '@/assets/smiling patient.png'
+// Optimised WebP imagery
+import clinicImg      from '@/assets/about-clinic.webp'
+import clinicImg2     from '@/assets/treatments/clinic-teal.webp'
+import smilingPatient from '@/assets/about-smiling.webp'
 
 const values = [
   { icon: HeartPulse, title: 'Patient-First Philosophy', desc: 'Every decision we make centres on your comfort, your concerns and your long-term oral health.' },
@@ -26,6 +29,29 @@ const reasons = [
   { title: 'Child-Friendly Environment', desc: 'We take extra care with younger patients to ensure their visits are calm and positive.' },
 ]
 
+const stats = [
+  ['20+', 'Years of Experience'],
+  ['2', 'Clinic Locations'],
+  ['10+', 'Treatments Offered'],
+  ['OPG & IOPA', 'Imaging Available'],
+]
+
+const pad = n => String(n).padStart(2, '0')
+
+function ArrowLink({ to, children }) {
+  return (
+    <Link
+      to={to}
+      className="group inline-flex items-center gap-3 rounded-full bg-[#1a1b1e] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#33353a] hover:scale-[0.97]"
+    >
+      {children}
+      <span className="w-8 h-8 rounded-full bg-white text-[#1a1b1e] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+        <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+      </span>
+    </Link>
+  )
+}
+
 export default function WhyUs() {
   return (
     <>
@@ -35,197 +61,311 @@ export default function WhyUs() {
         breadcrumb="Why Us"
       />
 
-      {/* Intro split */}
-      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
-        <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
+      {/* INTRO — editorial split */}
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24 bg-white overflow-hidden">
+        <div className="container-x grid lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-20 items-center">
 
-          {/* Image with badge */}
-          <div className="relative reveal">
-            {/* Mobile: simple image */}
-            <div className="md:hidden rounded-[18px] overflow-hidden shadow-[0_12px_40px_rgba(22,63,67,.09)]" style={{ height: '240px' }}>
+          {/* Portrait with glass overlays */}
+          <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#f1f0ec]">
               <img
                 src={clinicImg}
-                alt="White Dental Clinic"
+                alt="White Dental Clinic interior"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover"
+                className="media-zoom w-full h-full object-cover"
               />
-            </div>
-            {/* Desktop: image + floating badge */}
-            <div className="hidden md:block" style={{ height: '500px' }}>
-              <div className="absolute inset-0 mr-8 rounded-[20px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)]">
-                <img
-                  src={clinicImg}
-                  alt="White Dental Clinic"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.5)_0%,transparent_45%)]" aria-hidden="true" />
+              <div
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                aria-hidden="true"
+              >
+                <Award size={19} strokeWidth={1.5} />
               </div>
-              <div className="absolute bottom-7 -left-4 bg-white rounded-[16px] p-4 shadow-[0_12px_36px_rgba(21,63,67,.12)] flex items-center gap-3 z-10">
-                <div className="w-[42px] h-[42px] rounded-[12px] bg-[#f1f0ec] grid place-items-center flex-shrink-0" aria-hidden="true"><Award size={20} strokeWidth={1.75} className="text-[#33353a]" /></div>
-                <div>
-                  <strong className="block text-[14px]  font-semibold">20+ Years</strong>
-                  <span className="text-[11px] text-[#8b8e94]">Of trusted dental care</span>
-                </div>
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+                20+ years of trusted care
               </div>
             </div>
           </div>
 
-          <div className="reveal">
-            <span className="eyebrow">OUR COMMITMENT</span>
-            <h2 className="leading-[1.1] mt-4 mb-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Dental care you can count on.</h2>
-            <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-4">At White Dental Clinic, we've built our reputation on consistent, honest and effective dental care. With two clinic locations in Thiruvananthapuram, our team combines clinical expertise with a genuine commitment to patient comfort.</p>
-            <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-6">We know dental visits can feel daunting. That's why everything about how we work — from how we communicate to how we design our clinics — is aimed at making your experience as smooth and stress-free as possible.</p>
-            <div className="grid grid-cols-2 gap-3 mb-6 sm:mb-7">
+          {/* Copy */}
+          <div>
+            <div className="reveal">
+              <AnimatedHeading
+                tag="h2"
+                text="Dental care you can count on."
+                highlight="count on."
+                className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.04] tracking-[-0.035em] font-medium"
+              />
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+                At White Dental Clinic, we've built our reputation on consistent, honest and effective dental care. With two clinic locations in Thiruvananthapuram, our team combines clinical expertise with a genuine commitment to patient comfort.
+              </p>
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-7">
+                We know dental visits can feel daunting. That's why everything about how we work — from how we communicate to how we design our clinics — is aimed at making your experience as smooth and stress-free as possible.
+              </p>
+            </div>
+
+            <div className="reveal grid sm:grid-cols-2 gap-x-6 gap-y-0 mb-8" style={{ '--d': '0.1s' }}>
               {['Qualified Dental Team', 'Two Clinic Locations', 'Gentle & Caring Approach', 'Emergency Support Available'].map(item => (
-                <div key={item} className="flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold">
-                  <Check size={16} strokeWidth={2.5} className="text-[#33353a] flex-shrink-0" aria-hidden="true" /> {item}
+                <div key={item} className="flex items-center gap-3 py-3 border-b border-[#e4e2dc] text-[13px] font-medium tracking-[-0.01em]">
+                  <span className="font-serif italic text-[#b49a72] text-[17px] leading-none" aria-hidden="true">+</span>
+                  {item}
                 </div>
               ))}
             </div>
-            <Button asChild>
-              <Link to="/contact">
-                Book a Consultation <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </Button>
+
+            <div className="reveal" style={{ '--d': '0.16s' }}>
+              <ArrowLink to="/contact">Book a Consultation</ArrowLink>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Values Grid */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
-        <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="max-w-[520px] mb-10 sm:mb-12 reveal">
-            <span className="eyebrow">WHAT SETS US APART</span>
-            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our values in practice.</h2>
-            <p className="text-[#63666c] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">These aren't just words on a wall — they're the principles our team applies every single day.</p>
+      {/* VALUES — 3×2 card grid */}
+      <section className="section-py bg-[#f5f4f1]">
+        <div className="container-x">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+            <div className="max-w-[620px] reveal">
+              <AnimatedHeading
+                tag="h2"
+                text="Our values in practice."
+                highlight="practice."
+                className="section-heading"
+              />
+            </div>
+            <p className="text-[#63666c] max-w-[330px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
+              These aren't just words on a wall — they're the principles our team applies every single day.
+            </p>
           </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {values.map((item, i) => (
               <div
                 key={item.title}
-                className="bg-white border border-[#e4e2dc] rounded-[20px] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(21,63,67,.08)] reveal"
-                style={{ '--d': `${i * 0.09}s` }}
+                className="reveal h-full"
+                style={{ '--d': `${(i % 3) * 0.08}s` }}
               >
-                <div className="w-[48px] h-[48px] sm:w-[52px] sm:h-[52px] rounded-[14px] sm:rounded-[16px] bg-[#f1f0ec] grid place-items-center mb-4 sm:mb-5" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#33353a]" /></div>
-                <h3 className="text-[17px] sm:text-[18px] font-bold mb-2">{item.title}</h3>
-                <p className="text-[13px] text-[#63666c] leading-[1.72] m-0">{item.desc}</p>
+                <div className="group h-full flex flex-col bg-white border border-[#e4e2dc] rounded-[24px] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#cfccc4] hover:shadow-[0_24px_60px_rgba(20,21,24,0.08)]">
+                  <div className="flex items-center justify-between mb-6">
+                    <div
+                      className="w-11 h-11 rounded-2xl bg-[#f5f4f1] border border-[#e4e2dc] grid place-items-center transition-all duration-500 group-hover:bg-[#1a1b1e] group-hover:border-[#1a1b1e]"
+                      aria-hidden="true"
+                    >
+                      <item.icon size={20} strokeWidth={1.5} className="text-[#33353a] transition-colors duration-500 group-hover:text-white" />
+                    </div>
+                    <span className="font-serif italic text-[17px] leading-none text-[#9a9da3]">
+                      ({pad(i + 1)})
+                    </span>
+                  </div>
+                  <h3 className="text-[18px] sm:text-[19px] font-medium tracking-[-0.02em] mb-2.5">{item.title}</h3>
+                  <p className="text-[13.5px] text-[#63666c] leading-[1.8] m-0">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="bg-[#1a1b1e] py-12 sm:py-14" aria-label="Clinic statistics">
-        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 text-center">
-          {[['20+', 'Years of Experience'], ['2', 'Clinic Locations'], ['10+', 'Treatments Offered'], ['OPG', 'Imaging Available']].map(([val, label], i) => (
-            <div key={label} className="md:border-r md:border-white/10 md:last:border-r-0 px-3 sm:px-5 reveal" style={{ '--d': `${i * 0.09}s` }}>
-              <b className="block  font-semibold text-[#c9cbd0] mb-2" style={{ fontSize: 'clamp(32px, 4.5vw, 54px)' }}>{val}</b>
-              <small className="text-[#a9acb3] text-[11px] tracking-[0.08em] uppercase leading-tight block">{label}</small>
+      {/* STATS — neat floating dark panel */}
+      <section className="bg-white py-12 sm:py-16" aria-label="Clinic statistics">
+        <div className="container-x">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#161719] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_85%_0%,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.02)_42%,transparent_68%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -right-6 -bottom-16 font-serif italic text-[240px] leading-none text-white/[0.035]"
+            >
+              trust
+            </span>
+
+            <div className="relative grid grid-cols-2 lg:grid-cols-4">
+              {stats.map(([val, label], i) => {
+                const longText = val.length > 4
+                return (
+                  <div
+                    key={label}
+                    className={`group relative px-5 sm:px-8 lg:px-10 py-8 sm:py-10 lg:py-12 border-white/10 transition-colors duration-500 hover:bg-white/[0.035]
+                      ${i > 0 ? 'lg:border-l' : ''}
+                      ${i % 2 === 1 ? 'border-l' : ''}
+                      ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
+                  >
+                    <span className="block font-serif italic text-[14px] leading-none text-white/30 mb-5 sm:mb-6">
+                      ({pad(i + 1)})
+                    </span>
+                    <div className="h-[42px] sm:h-[52px] flex items-center">
+                      <b
+                        className={`block font-medium leading-none tracking-[-0.04em] text-white whitespace-nowrap ${
+                          longText
+                            ? 'text-[length:clamp(18px,2.3vw,32px)] tracking-[-0.02em]'
+                            : 'text-[length:clamp(32px,3.6vw,52px)]'
+                        }`}
+                      >
+                        {val}
+                      </b>
+                    </div>
+                    <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
+                      <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
+                      <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/45 leading-snug">
+                        {label}
+                      </span>
+                    </span>
+                  </div>
+                )
+              })}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* Reasons grid */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-white">
-        <div className="w-[min(1160px,92%)] mx-auto">
-          <div className="text-center max-w-[520px] mx-auto mb-10 sm:mb-12 reveal">
-            <span className="eyebrow justify-center">THE DETAIL</span>
-            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Reasons patients choose us.</h2>
+      {/* REASONS — editorial numbered list */}
+      <section className="section-py bg-[#f5f4f1]">
+        <div className="container-x grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20 items-start">
+          <div className="lg:sticky lg:top-28 reveal">
+            <AnimatedHeading
+              tag="h2"
+              text="Reasons patients choose us."
+              highlight="choose us."
+              className="text-[length:clamp(30px,3.6vw,50px)] leading-[1.05] tracking-[-0.035em] font-medium"
+            />
+            <p className="text-[#63666c] leading-[1.8] text-[14px] sm:text-[15px] mt-5 mb-7 max-w-[360px]">
+              Thoughtful clinical care, clear communication and a genuinely comfortable experience — every visit, every time.
+            </p>
+            <div className="hidden lg:block">
+              <ArrowLink to="/contact">Book a Consultation</ArrowLink>
+            </div>
           </div>
-          {/* Mobile: simple list; md+: bordered grid */}
-          <div className="hidden md:grid md:grid-cols-2 border border-[#e4e2dc] rounded-[22px] overflow-hidden">
+
+          <div className="border-t border-[#d6d3cc]">
             {reasons.map((r, i) => (
               <div
                 key={r.title}
-                className={`flex gap-5 p-7 border-b border-[#e4e2dc] hover:bg-[#f5f4f1] transition-colors reveal
-                  ${i % 2 === 0 ? 'md:border-r' : ''}
-                  ${i >= reasons.length - 2 ? 'border-b-0' : ''}
-                `}
-                style={{ '--d': `${i * 0.07}s` }}
+                className="reveal group border-b border-[#d6d3cc] py-6 sm:py-7 flex items-start gap-5 sm:gap-8 transition-colors duration-500 hover:bg-white/50"
+                style={{ '--d': `${i * 0.05}s` }}
               >
-                <span className=" text-[26px] font-semibold text-[#e4e2dc] flex-shrink-0 leading-none pt-0.5 min-w-[32px]" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="font-serif italic text-[20px] sm:text-[24px] leading-none text-[#9a9da3] group-hover:text-[#1a1b1e] transition-colors flex-shrink-0 pt-1 w-[38px]">
+                  ({pad(i + 1)})
                 </span>
-                <div>
-                  <h4 className="text-[15px]  font-bold mb-1.5">{r.title}</h4>
-                  <p className="text-[13px] text-[#63666c] leading-[1.65] m-0">{r.desc}</p>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-[18px] sm:text-[22px] leading-[1.2] font-medium tracking-[-0.025em] mb-2 transition-transform duration-500 group-hover:translate-x-1">
+                    {r.title}
+                  </h3>
+                  <p className="text-[13.5px] sm:text-[14px] text-[#63666c] leading-[1.8] m-0 max-w-[560px]">{r.desc}</p>
                 </div>
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="hidden sm:block flex-shrink-0 mt-1.5 text-[#c9c5bc] transition-all duration-300 group-hover:text-[#1a1b1e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </div>
             ))}
+            <div className="lg:hidden mt-8">
+              <ArrowLink to="/contact">Book a Consultation</ArrowLink>
+            </div>
           </div>
-          {/* Mobile version */}
-          <div className="grid gap-3 md:hidden">
-            {reasons.map((r, i) => (
+        </div>
+      </section>
+
+      {/* FACILITIES */}
+      <section className="section-py bg-white overflow-hidden">
+        <div className="container-x grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+          <div>
+            <div className="reveal">
+              <AnimatedHeading
+                tag="h2"
+                text="Modern clinics designed around your comfort."
+                highlight="comfort."
+                className="text-[length:clamp(28px,3.4vw,46px)] leading-[1.06] tracking-[-0.03em] font-medium"
+              />
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+                Our clinics are designed to feel welcoming and calm — a deliberate departure from the clinical anxiety that can come with dental appointments. Clean, modern and well-equipped spaces that reflect the quality of care we provide.
+              </p>
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
+                The Manacaud clinic features OPG and IOPA imaging facilities for comprehensive on-site diagnostics.
+              </p>
+            </div>
+            <div className="reveal" style={{ '--d': '0.1s' }}>
+              <ArrowLink to="/contact">Book a Visit</ArrowLink>
+            </div>
+          </div>
+
+          <div className="relative reveal max-w-[560px] w-full mx-auto lg:mx-0 lg:justify-self-end" style={{ '--d': '0.08s' }}>
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/3] bg-[#f1f0ec] shadow-[0_28px_70px_rgba(20,21,24,0.12)]">
+              <img
+                src={clinicImg2}
+                alt="Modern dental clinic interior"
+                loading="lazy"
+                decoding="async"
+                className="media-zoom w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.45)_0%,transparent_45%)]" aria-hidden="true" />
               <div
-                key={r.title}
-                className="flex gap-4 p-5 bg-[#f5f4f1] rounded-[16px] reveal"
-                style={{ '--d': `${i * 0.07}s` }}
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                aria-hidden="true"
               >
-                <span className=" text-[22px] font-semibold text-[#d6d3cc] flex-shrink-0 leading-none pt-0.5 min-w-[28px]" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h4 className="text-[14px]  font-bold mb-1">{r.title}</h4>
-                  <p className="text-[13px] text-[#63666c] leading-[1.65] m-0">{r.desc}</p>
-                </div>
+                <Building2 size={19} strokeWidth={1.5} />
               </div>
-            ))}
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+                Manacaud · Kamaleshwaram
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Split section — facilities */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
-        <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
-          <div className="reveal">
-            <span className="inline-flex items-center gap-1.5 bg-[#f1f0ec] text-[#33353a] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4"><Building2 size={13} strokeWidth={1.75} aria-hidden="true" /> OUR FACILITIES</span>
-            <h2 className="leading-[1.1] mb-4  font-bold" style={{ fontSize: 'clamp(24px, 3.2vw, 38px)' }}>Modern clinics designed around your comfort.</h2>
-            <p className="text-[#63666c] leading-[1.82] text-[14px] sm:text-[15px] mb-3">Our clinics are designed to feel welcoming and calm — a deliberate departure from the clinical anxiety that can come with dental appointments. Clean, modern and well-equipped spaces that reflect the quality of care we provide.</p>
-            <p className="text-[#63666c] leading-[1.82] text-[14px] sm:text-[15px] mb-6">The Manacaud clinic features OPG and IOPA imaging facilities for comprehensive on-site diagnostics.</p>
-            <Button asChild>
-              <Link to="/contact">
-                Book a Visit <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </Button>
+      {/* FAMILY CARE */}
+      <section className="section-py bg-[#f5f4f1] overflow-hidden">
+        <div className="container-x grid lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-20 items-center">
+          <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0 lg:order-1">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#f1f0ec]">
+              <img
+                src={smilingPatient}
+                alt="Smiling patient at White Dental Clinic"
+                loading="lazy"
+                decoding="async"
+                className="media-zoom w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.45)_0%,transparent_45%)]" aria-hidden="true" />
+              <div
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                aria-hidden="true"
+              >
+                <Users size={19} strokeWidth={1.5} />
+              </div>
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+                Care for all ages
+              </div>
+            </div>
           </div>
-          <div className="rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal" style={{ height: 'clamp(220px, 30vw, 420px)' }}>
-            <img
-              src={clinicImg2}
-              alt="Modern dental clinic interior"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
 
-      {/* Split section — family care */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-white">
-        <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
-          <div className="rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] order-2 md:order-1 reveal" style={{ height: 'clamp(220px, 30vw, 420px)' }}>
-            <img
-              src={smilingPatient}
-              alt="Smiling patient"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="order-1 md:order-2 reveal">
-            <span className="inline-flex items-center gap-1.5 bg-[#f1f0ec] text-[#33353a] text-[11px] font-bold tracking-[0.1em] uppercase px-3.5 py-1.5 rounded-full mb-4"><Users size={13} strokeWidth={1.75} aria-hidden="true" /> FAMILY CARE</span>
-            <h2 className="leading-[1.1] mb-4  font-bold" style={{ fontSize: 'clamp(24px, 3.2vw, 38px)' }}>Care the whole family can rely on.</h2>
-            <p className="text-[#63666c] leading-[1.82] text-[14px] sm:text-[15px] mb-3">From your child's first dental check-up to restorative care for older family members, our team has the experience and patience to care for patients of all ages.</p>
-            <p className="text-[#63666c] leading-[1.82] text-[14px] sm:text-[15px] mb-6">We understand that building trust with young patients takes time, and we approach every child's visit with patience, gentleness and a friendly chair-side manner.</p>
-            <Button asChild>
-              <Link to="/contact">
-                Book for Your Family <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </Button>
+          <div className="lg:order-2">
+            <div className="reveal">
+              <AnimatedHeading
+                tag="h2"
+                text="Care the whole family can rely on."
+                highlight="rely on."
+                className="text-[length:clamp(28px,3.4vw,46px)] leading-[1.06] tracking-[-0.03em] font-medium"
+              />
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+                From your child's first dental check-up to restorative care for older family members, our team has the experience and patience to care for patients of all ages.
+              </p>
+              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
+                We understand that building trust with young patients takes time, and we approach every child's visit with patience, gentleness and a friendly chair-side manner.
+              </p>
+            </div>
+            <div className="reveal" style={{ '--d': '0.1s' }}>
+              <ArrowLink to="/contact">Book for Your Family</ArrowLink>
+            </div>
           </div>
         </div>
       </section>

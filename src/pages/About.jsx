@@ -76,8 +76,7 @@ export default function About() {
           </div>
 
           <div className="reveal">
-            <span className="eyebrow">GET TO KNOW US</span>
-            <h2 className="leading-[1.1] mt-4 mb-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+            <h2 className="leading-[1.1] mb-4 font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
               More Than Dental Care.<br />A Commitment to Your Smile.
             </h2>
             <p className="text-[#63666c] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
@@ -102,8 +101,7 @@ export default function About() {
       <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[620px] mx-auto reveal">
-            <span className="eyebrow justify-center">WHAT WE STAND FOR</span>
-            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
+            <h2 className="leading-[1.1] font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
             <p className="text-[#63666c] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mt-9 sm:mt-11">
@@ -156,7 +154,6 @@ export default function About() {
           {/* Copy + feature cards */}
           <div>
             <div className="reveal">
-              <span className="eyebrow mb-5">The White Dental Difference</span>
               <AnimatedHeading
                 tag="h2"
                 text="Care That Puts You First."

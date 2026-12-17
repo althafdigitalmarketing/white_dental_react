@@ -18,7 +18,6 @@ export default function Contact() {
       <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="mb-6 sm:mb-8 reveal">
-            <span className="eyebrow">Find Us</span>
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               We're easy to <span className="font-serif italic font-normal">find.</span>
             </h2>
@@ -41,7 +40,6 @@ export default function Contact() {
       <section className="py-14 sm:py-20 lg:py-24 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-8 sm:gap-10 items-start">
           <div className="reveal">
-            <span className="eyebrow">When We're Open</span>
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               Opening <span className="font-serif italic font-normal">hours.</span>
             </h2>
@@ -58,7 +56,6 @@ export default function Contact() {
             <p className="mt-4 text-[13px] text-[#8b8e94] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
           </div>
           <div className="reveal">
-            <span className="eyebrow">Urgent Care</span>
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               Emergency <span className="font-serif italic font-normal">contact.</span>
             </h2>

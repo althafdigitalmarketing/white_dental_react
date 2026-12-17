@@ -646,7 +646,6 @@ const glassLight = "glass-card-light";
 
 export default function ContactWithGlobe({
   title = "Let's take care of your smile.",
-  subtitle = "Get in Touch",
   description = "Have questions or ready to book? Our team is here to help you take the next step towards better dental care.",
   className,
 }) {
@@ -808,15 +807,7 @@ export default function ContactWithGlobe({
 
       <div className="relative mx-auto w-[min(1240px,92%)]">
         {/* Header */}
-        <div className="flex flex-col items-center text-center gap-4 mb-10 sm:mb-14">
-          <motion.span
-            {...revealProps(0, -10)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/55 backdrop-blur-xl px-4 py-2 text-[10px] font-semibold tracking-[0.22em] uppercase text-[#33353a] shadow-[0_10px_30px_rgba(20,21,24,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1a1b1e]" aria-hidden="true" />
-            {subtitle}
-          </motion.span>
-
+        <div className="flex flex-col items-center text-center gap-5 mb-10 sm:mb-14">
           <motion.h2
             {...revealProps(0.08, 14)}
             className="text-[length:clamp(32px,4.6vw,60px)] leading-[1.03] tracking-[-0.035em] font-medium text-[#1a1b1e] m-0"

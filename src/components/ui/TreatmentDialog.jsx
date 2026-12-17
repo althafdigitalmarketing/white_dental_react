@@ -64,7 +64,6 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
 
               {/* Content — the ONLY scrollable area inside the popup */}
               <div className="treatment-scroll flex-1 min-h-0 md:h-full overflow-y-auto overscroll-contain p-7 sm:p-9 lg:p-11">
-                <span className="eyebrow mb-5">Treatment Details</span>
 
                 <Dialog.Title className="text-[length:clamp(26px,3vw,40px)] leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#1a1b1e]">
                   <ModalTitle title={treatment.title} />

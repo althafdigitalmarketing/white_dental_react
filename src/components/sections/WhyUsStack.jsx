@@ -267,7 +267,6 @@ export default function WhyUsStack() {
             {/* Header — kept compact so cards fit on shorter laptop screens */}
             <div className="flex items-end justify-between gap-8 pb-4 lg:pb-5">
               <div className="max-w-[680px]">
-                <span className="eyebrow mb-3">Why Us?</span>
                 <AnimatedHeading
                   tag="h2"
                   text="Expert solutions with a touch of innovation."
@@ -304,7 +303,6 @@ export default function WhyUsStack() {
       ) : (
         <div className="container-x py-16 sm:py-20 lg:py-28">
           <div className="max-w-[640px] mb-9 sm:mb-12 reveal">
-            <span className="eyebrow mb-4">Why Us?</span>
             <AnimatedHeading
               tag="h2"
               text="Expert solutions with a touch of innovation."

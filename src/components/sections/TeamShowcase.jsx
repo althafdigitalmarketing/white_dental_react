@@ -151,7 +151,6 @@ export default function TeamShowcase() {
       <div className="container-x">
         {/* Statement header */}
         <div className="max-w-[900px] reveal">
-          <span className="eyebrow mb-5">Team</span>
           <AnimatedHeading
             tag="h2"
             text="Our team of skilled professionals is committed to providing you with personalized, high-quality dental care."
