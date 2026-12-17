@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
@@ -75,17 +75,46 @@ function ProfileContent({ doctor, number, total, active = true }) {
   )
 }
 
+const AUTOPLAY_MS = 6000
+
 export default function TeamShowcase() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [touching, setTouching] = useState(false)
+  const [tabHidden, setTabHidden] = useState(false)
   const touchStart = useRef(null)
   const total = doctors.length
   const activeDoctor = doctors[index]
+
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const go = dir => {
     setDirection(dir)
     setIndex(i => (i + dir + total) % total)
   }
+
+  // Autoplay — advances to the next doctor every 6s, paused while the visitor
+  // is hovering, touching, keyboard-focused inside, or the tab is hidden.
+  useEffect(() => {
+    if (reducedMotion || hovered || focused || touching || tabHidden) return
+    const id = setTimeout(() => {
+      setDirection(1)
+      setIndex(i => (i + 1) % total)
+    }, AUTOPLAY_MS)
+    return () => clearTimeout(id)
+  }, [index, reducedMotion, hovered, focused, touching, tabHidden, total])
+
+  // Pause when the browser tab goes to the background
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.visibilityState === 'hidden')
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
 
   const onKeyDown = e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1) }
@@ -93,9 +122,11 @@ export default function TeamShowcase() {
   }
 
   const onTouchStart = e => {
+    setTouching(true)
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
   }
   const onTouchEnd = e => {
+    setTouching(false)
     const t = touchStart.current
     touchStart.current = null
     if (!t) return
@@ -103,6 +134,15 @@ export default function TeamShowcase() {
     const dy = e.changedTouches[0].clientY - t.y
     if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return
     go(dx < 0 ? 1 : -1)
+  }
+
+  // Only keyboard focus pauses autoplay — mouse clicks on arrows shouldn't
+  // freeze the carousel permanently.
+  const onFocus = e => {
+    if (e.target.matches?.(':focus-visible')) setFocused(true)
+  }
+  const onBlur = e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
   }
 
   return (
@@ -127,6 +167,11 @@ export default function TeamShowcase() {
           onKeyDown={onKeyDown}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
+          onTouchCancel={() => setTouching(false)}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={onFocus}
+          onBlur={onBlur}
           className="mt-9 sm:mt-12 lg:mt-14 grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-8 sm:gap-10 lg:gap-14 xl:gap-20 items-center focus-visible:outline-none"
         >
           {/* Portrait stack — smooth crossfade between doctors */}
@@ -138,7 +183,8 @@ export default function TeamShowcase() {
                   src={d.photo}
                   alt={i === index ? d.name : ''}
                   aria-hidden={i !== index}
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
+                  fetchPriority={i === index ? 'high' : 'low'}
                   decoding="async"
                   className={`absolute inset-0 w-full h-full object-cover object-top will-change-[opacity,transform] transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     i === index ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.05]'
