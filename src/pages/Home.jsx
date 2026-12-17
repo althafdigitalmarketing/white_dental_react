@@ -284,28 +284,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── STATS ─────────────────────────────────────────── */}
-      <section className="bg-[#161719] text-white" aria-label="Clinic statistics">
-        <div className="container-x grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
+      {/* ── STATS — premium floating dark panel ───────────── */}
+      <section className="bg-white py-12 sm:py-16 lg:py-20" aria-label="Clinic statistics">
+        <div className="container-x">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#161719] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
+            {/* Ambient sheen */}
             <div
-              key={s.label}
-              className={`reveal py-12 sm:py-16 px-4 sm:px-8 border-white/10
-                ${i > 0 ? 'border-l' : ''}
-                ${i === 2 ? 'border-l-0 lg:border-l' : ''}
-                ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
-              style={{ '--d': `${i * 0.08}s` }}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_85%_0%,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.02)_42%,transparent_68%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            />
+            {/* Subtle oversized watermark */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -right-6 -bottom-16 font-serif italic text-[240px] leading-none text-white/[0.035]"
             >
-              <CountUp
-                value={s.value}
-                suffix={s.suffix}
-                display={s.display}
-                className="block font-medium tracking-[-0.04em] text-white tabular-nums"
-                style={{ fontSize: 'clamp(34px, 4.4vw, 62px)' }}
-              />
-              <span className="block text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-white/45 mt-3 leading-tight">{s.label}</span>
+              care
+            </span>
+
+            <div className="relative grid grid-cols-2 lg:grid-cols-4">
+              {stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={`group relative px-5 sm:px-8 lg:px-10 py-8 sm:py-10 lg:py-12 border-white/10 transition-colors duration-500 hover:bg-white/[0.035]
+                    ${i > 0 ? 'lg:border-l' : ''}
+                    ${i % 2 === 1 ? 'border-l' : ''}
+                    ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
+                >
+                  <span className="block font-serif italic text-[14px] leading-none text-white/30 mb-5 sm:mb-6">
+                    ({String(i + 1).padStart(2, '0')})
+                  </span>
+                  <CountUp
+                    value={s.value}
+                    suffix={s.suffix}
+                    display={s.display}
+                    className="block whitespace-nowrap font-medium tracking-[-0.045em] text-white tabular-nums leading-none"
+                    style={{ fontSize: 'clamp(22px, 3vw, 48px)' }}
+                  />
+                  <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
+                    <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
+                    <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/45 leading-snug">
+                      {s.label}
+                    </span>
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
