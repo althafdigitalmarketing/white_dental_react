@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight, ArrowRight, ArrowDown, MoveHorizontal, Plus,
-  Phone, MessageCircle, MapPin, Star,
+  Phone, MessageCircle, MapPin, Star, Stethoscope, ScanLine, Award,
 } from 'lucide-react'
 import CtaBanner from '@/components/shared/CtaBanner'
 import TreatmentsShowcase from '@/components/sections/TreatmentsShowcase'
@@ -25,10 +25,10 @@ import whiteSmile     from '@/assets/Bright, Healthy White Smile.png'
 import stainedSmile   from '@/assets/Close-Up of a Stained Smile.png'
 
 const trustItems = [
-  { title: '2 Clinic Locations',   sub: 'Manacaud & Kamaleshwaram' },
-  { title: '10+ Treatments',       sub: 'Comprehensive dental care' },
-  { title: 'OPG & IOPA Imaging',   sub: 'At Manacaud clinic' },
-  { title: '20+ Years Experience', sub: 'Established 2004' },
+  { icon: MapPin,      title: '2 Clinic Locations',   sub: 'Manacaud & Kamaleshwaram' },
+  { icon: Stethoscope, title: '10+ Treatments',       sub: 'Comprehensive dental care' },
+  { icon: ScanLine,    title: 'OPG & IOPA Imaging',   sub: 'At Manacaud clinic' },
+  { icon: Award,       title: '20+ Years Experience', sub: 'Established 2004' },
 ]
 
 const steps = [
@@ -181,26 +181,50 @@ export default function Home() {
         />
       </section>
 
-      {/* ── CLINIC HIGHLIGHTS ─────────────────────────────── */}
-      <section className="relative bg-[#f5f4f1] border-b border-[#e4e2dc]" aria-label="Clinic highlights">
-        <div className="container-x grid grid-cols-2 lg:grid-cols-4">
-          {trustItems.map((t, i) => (
+      {/* ── CLINIC HIGHLIGHTS — floating glass bar below the hero ── */}
+      <section className="relative z-20 bg-white pt-7 sm:pt-9 lg:pt-11" aria-label="Clinic highlights">
+        <div className="container-x">
+          <div className="reveal relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/15 bg-[#141518]/80 backdrop-blur-2xl shadow-[0_32px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.14)]">
+            {/* Top glass sheen */}
             <div
-              key={t.title}
-              className={`reveal flex flex-col gap-1.5 py-7 sm:py-9 px-4 sm:px-7 border-[#e4e2dc]
-                ${i % 2 === 1 ? 'border-l' : ''}
-                ${i < 2 ? 'border-b lg:border-b-0' : ''}
-                ${i === 2 ? 'lg:border-l' : ''}
-                ${i === 0 ? 'lg:border-l-0' : ''}`}
-              style={{ '--d': `${i * 0.08}s` }}
-            >
-              <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8b8e94] mb-1.5">
-                ({String(i + 1).padStart(2, '0')})
-              </span>
-              <strong className="text-[15px] sm:text-[17px] font-medium tracking-[-0.02em] leading-tight">{t.title}</strong>
-              <small className="text-[12px] sm:text-[12.5px] text-[#8b8e94]">{t.sub}</small>
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_15%_0%,rgba(255,255,255,0.14)_0%,transparent_55%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            />
+
+            <div className="relative grid grid-cols-2 lg:grid-cols-4">
+              {trustItems.map((t, i) => (
+                <div
+                  key={t.title}
+                  className={`group flex items-center gap-3.5 sm:gap-4 px-5 sm:px-7 py-6 sm:py-8 border-white/10 transition-colors duration-500 hover:bg-white/[0.05]
+                    ${i > 0 ? 'lg:border-l' : ''}
+                    ${i % 2 === 1 ? 'border-l' : ''}
+                    ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
+                >
+                  <div
+                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-md grid place-items-center flex-shrink-0 text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-500 group-hover:bg-white group-hover:text-[#1a1b1e] group-hover:border-white"
+                    aria-hidden="true"
+                  >
+                    <t.icon size={19} strokeWidth={1.5} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block font-serif italic text-[13px] leading-none text-white/35 mb-1.5">
+                      ({String(i + 1).padStart(2, '0')})
+                    </span>
+                    <strong className="block text-[13.5px] sm:text-[15.5px] font-medium tracking-[-0.02em] leading-tight text-white">
+                      {t.title}
+                    </strong>
+                    <small className="block text-[11.5px] sm:text-[12px] text-white/45 mt-1 leading-snug">
+                      {t.sub}
+                    </small>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
