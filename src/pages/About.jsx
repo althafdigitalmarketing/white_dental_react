@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom'
 import PageHero from '@/components/shared/PageHero'
 import { Award, HeartHandshake, ShieldCheck, Microscope, Siren, MessageCircleHeart, Check, ArrowRight } from 'lucide-react'
 import CtaBanner from '@/components/shared/CtaBanner'
+import AnimatedHeading from '@/components/ui/AnimatedHeading'
 import { Button } from '@/components/ui/button'
 
-import clinicImg      from '@/assets/Bright Modern Dental Clinic Interior.png'
-import pediatricImg   from '@/assets/Gentle Pediatric Dental Examination.png'
-import smilingPatient from '@/assets/smiling patient.png'
+// Optimised WebP images for this page
+import clinicImg      from '@/assets/about-clinic.webp'
+import pediatricImg   from '@/assets/about-pediatric.webp'
+import smilingPatient from '@/assets/about-smiling.webp'
 
 const missionCards = [
   { icon: Award, title: 'Excellence in Care', desc: 'We hold ourselves to the highest standards of dental practice — using proven techniques and staying current with advances in the field.' },
@@ -120,30 +122,69 @@ export default function About() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="py-14 sm:py-20 lg:py-24">
-        <div className="w-[min(1160px,92%)] mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="hidden md:block rounded-[22px] overflow-hidden shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal" style={{ height: '480px' }}>
-            <img
-              src={smilingPatient}
-              alt="Happy patient at White Dental Clinic"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
+      {/* WHY CHOOSE US — modern editorial split */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-white overflow-hidden">
+        <div className="container-x grid lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-20 items-center">
+
+          {/* Portrait with glass overlays */}
+          <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#f1f0ec]">
+              <img
+                src={smilingPatient}
+                alt="Happy patient at White Dental Clinic"
+                loading="lazy"
+                decoding="async"
+                className="media-zoom w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.5)_0%,transparent_45%)]" aria-hidden="true" />
+
+              {/* Glass icon chip — always legible over the photo */}
+              <div
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                aria-hidden="true"
+              >
+                <Award size={19} strokeWidth={1.5} />
+              </div>
+
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+                Patient-first care
+              </div>
+            </div>
           </div>
-          <div className="reveal">
-            <span className="eyebrow">THE WHITE DENTAL DIFFERENCE</span>
-            <h2 className="leading-[1.1] mt-4 mb-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Care That Puts You First.</h2>
-            <p className="text-[#63666c] max-w-[570px] leading-[1.8] mb-6 sm:mb-7 text-[14px] sm:text-[15px]">We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.</p>
-            <div className="grid gap-4 sm:gap-5">
-              {whyPoints.map(item => (
-                <div key={item.title} className="flex gap-3.5 sm:gap-4">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-[14px] sm:rounded-[15px] bg-[#f1f0ec] grid place-items-center" aria-hidden="true"><item.icon size={28} strokeWidth={1.75} className="text-[#33353a]" /></div>
-                  <div>
-                    <h3 className="text-[15px] sm:text-[16px] font-bold mb-1">{item.title}</h3>
-                    <p className="text-[13px] text-[#63666c] leading-[1.65] m-0">{item.desc}</p>
+
+          {/* Copy + feature cards */}
+          <div>
+            <div className="reveal">
+              <span className="eyebrow mb-5">The White Dental Difference</span>
+              <AnimatedHeading
+                tag="h2"
+                text="Care That Puts You First."
+                highlight="First."
+                className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.04] tracking-[-0.035em] font-medium"
+              />
+              <p className="text-[#63666c] max-w-[560px] leading-[1.85] mt-5 text-[14px] sm:text-[15px]">
+                We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3.5 sm:gap-4 mt-7 sm:mt-8">
+              {whyPoints.map((item, i) => (
+                <div
+                  key={item.title}
+                  className="reveal group h-full flex flex-col bg-[#f5f4f1] border border-transparent hover:border-[#d6d3cc] rounded-[20px] p-5 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_44px_rgba(20,21,24,0.07)]"
+                  style={{ '--d': `${i * 0.07}s` }}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-[#e4e2dc] grid place-items-center transition-all duration-300 group-hover:bg-[#1a1b1e] group-hover:border-[#1a1b1e]" aria-hidden="true">
+                      <item.icon size={19} strokeWidth={1.6} className="text-[#33353a] transition-colors duration-300 group-hover:text-white" />
+                    </div>
+                    <span className="font-serif italic text-[17px] leading-none text-[#9a9da3]">
+                      ({String(i + 1).padStart(2, '0')})
+                    </span>
                   </div>
+                  <h3 className="text-[15.5px] sm:text-[16px] font-medium tracking-[-0.015em] mb-1.5">{item.title}</h3>
+                  <p className="text-[13px] text-[#63666c] leading-[1.65] m-0">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -151,15 +192,44 @@ export default function About() {
         </div>
       </section>
 
-      {/* STATS */}
-      <section className="bg-[#1a1b1e] text-white py-10 sm:py-12" aria-label="Clinic statistics">
-        <div className="w-[min(1160px,92%)] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 text-center">
-          {[['20+', 'Years of Experience'], ['2', 'Clinic Locations'], ['OPG & IOPA', 'Imaging at Manacaud'], ['10+', 'Treatment Options']].map(([val, label]) => (
-            <div key={label} className="reveal">
-              <b className="block  font-semibold text-[#c9cbd0]" style={{ fontSize: 'clamp(28px, 4vw, 50px)' }}>{val}</b>
-              <small className="text-[#a9acb3] text-xs tracking-[0.07em] uppercase block mt-1 leading-tight">{label}</small>
-            </div>
-          ))}
+      {/* STATS — neat aligned grid */}
+      <section className="bg-[#161719] text-white py-12 sm:py-16" aria-label="Clinic statistics">
+        <div className="container-x">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-[20px] overflow-hidden">
+            {[
+              ['20+', 'Years of Experience'],
+              ['2', 'Clinic Locations'],
+              ['OPG & IOPA', 'Imaging at Manacaud'],
+              ['10+', 'Treatment Options'],
+            ].map(([val, label], i) => {
+              const longText = val.length > 4
+              return (
+                <div
+                  key={label}
+                  className="reveal bg-[#161719] px-5 sm:px-7 py-6 sm:py-8"
+                  style={{ '--d': `${i * 0.07}s` }}
+                >
+                  <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-white/30 mb-4">
+                    ({String(i + 1).padStart(2, '0')})
+                  </span>
+                  <div className="h-[46px] sm:h-[58px] flex items-center">
+                    <b
+                      className={`block font-medium leading-none tracking-[-0.04em] text-white whitespace-nowrap ${
+                        longText
+                          ? 'text-[length:clamp(18px,2.3vw,32px)] tracking-[-0.02em]'
+                          : 'text-[length:clamp(32px,3.8vw,54px)]'
+                      }`}
+                    >
+                      {val}
+                    </b>
+                  </div>
+                  <small className="block text-[10px] sm:text-[10.5px] text-white/45 tracking-[0.16em] uppercase mt-3 leading-snug">
+                    {label}
+                  </small>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 

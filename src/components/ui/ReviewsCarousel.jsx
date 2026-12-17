@@ -7,9 +7,9 @@ import GoogleReviewCard from '@/components/ui/GoogleReviewCard'
 
 const approvedReviews = reviews.filter(r => r.approved)
 
-// `duration` controls how long Embla eases from one snap to the next —
-// higher than the default (25ms) gives next/prev clicks a smooth glide.
-const CAROUSEL_OPTIONS = { loop: true, align: 'start', duration: 55 }
+// `duration` tunes Embla's scroll-body spring so next/prev clicks glide to
+// the next snap with a natural ease-out (settles in ~1.1s, never abrupt).
+const CAROUSEL_OPTIONS = { loop: true, align: 'start', duration: 30 }
 // Slightly slower than the doctors carousel — review text takes longer to read.
 const AUTOPLAY_DELAY_MS = 6000
 
