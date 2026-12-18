@@ -2,13 +2,13 @@
 
 @theme {
   /* Monochrome editorial palette */
-  --color-ink: #1a1b1e;
-  --color-charcoal: #42454b;
-  --color-paper: #f5f4f1;
-  --color-paper2: #edeae4;
-  --color-muted: #63666c;
-  --color-line: #e4e2dc;
-  --color-gold: #b49a72;
+  --color-ink: #141311;
+  --color-charcoal: #2b3a36;
+  --color-paper: #f2f6f4;
+  --color-paper2: #e4eeea;
+  --color-muted: #56645f;
+  --color-line: #d9e5e0;
+  --color-gold: #037463;
 
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-heading: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -293,7 +293,7 @@
 /* Thin, contained scrollbar for the treatment popup's right column */
 .treatment-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(26, 27, 30, 0.22) transparent;
+  scrollbar-color: rgba(18, 19, 17, 0.22) transparent;
   -webkit-overflow-scrolling: touch;
 }
 .treatment-scroll::-webkit-scrollbar {
@@ -303,11 +303,11 @@
   background: transparent;
 }
 .treatment-scroll::-webkit-scrollbar-thumb {
-  background: rgba(26, 27, 30, 0.18);
+  background: rgba(18, 19, 17, 0.18);
   border-radius: 999px;
 }
 .treatment-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(26, 27, 30, 0.32);
+  background: rgba(18, 19, 17, 0.32);
 }
 
 /* Translucent black glassmorphic card */
@@ -318,7 +318,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   background:
     radial-gradient(130% 90% at 100% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 42%, transparent 68%),
-    linear-gradient(135deg, rgba(18, 19, 22, 0.62) 0%, rgba(18, 19, 22, 0.44) 52%, rgba(18, 19, 22, 0.58) 100%);
+    linear-gradient(135deg, rgba(8, 24, 20, 0.64) 0%, rgba(10, 31, 26, 0.46) 52%, rgba(8, 24, 20, 0.60) 100%);
   -webkit-backdrop-filter: blur(36px) saturate(135%);
   backdrop-filter: blur(36px) saturate(135%);
   box-shadow:
@@ -342,7 +342,7 @@
   border-radius: 32px;
   border: 1px solid rgba(255, 255, 255, 0.75);
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(196, 228, 235, 0.42) 100%);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(188, 232, 219, 0.48) 100%);
   -webkit-backdrop-filter: blur(30px) saturate(140%);
   backdrop-filter: blur(30px) saturate(140%);
   box-shadow:
@@ -364,7 +364,7 @@
 
 /* Dark glass select dropdown options */
 .dark-select option {
-  background-color: #1a1b1e;
+  background-color: #141311;
   color: #ffffff;
 }
 
@@ -412,7 +412,7 @@
   transform: none;
 }
 .to-top:hover {
-  background: #42454b;
+  background: #2b3a36;
   transform: scale(0.95);
 }
 .to-top:focus-visible {
@@ -435,7 +435,7 @@
     z-index: 40;
     gap: 10px;
     background: #ffffff;
-    border-top: 1px solid #e4e2dc;
+    border-top: 1px solid #d9e5e0;
     box-shadow: 0 -8px 24px rgba(20, 21, 24, 0.08);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     transform: translateY(100%);
@@ -542,7 +542,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #1a1b1e;
+  outline: 2px solid #141311;
   outline-offset: 2px;
 }
 

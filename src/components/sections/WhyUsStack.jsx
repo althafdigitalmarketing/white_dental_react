@@ -60,7 +60,7 @@ function CardTitle({ title, accent }) {
 
 function CardBody({ card, dark = false }) {
   return (
-    <div className={`grid sm:grid-cols-[1.08fr_0.92fr] h-full ${dark ? 'bg-[#1a1b1e] text-white' : 'bg-white text-[#1a1b1e]'}`}>
+    <div className={`grid sm:grid-cols-[1.08fr_0.92fr] h-full ${dark ? 'bg-[#141311] text-white' : 'bg-white text-[#141311]'}`}>
       {/* Content */}
       <div className="relative flex flex-col justify-between p-7 sm:p-9 lg:p-10 xl:p-12 overflow-hidden">
         <span
@@ -71,29 +71,29 @@ function CardBody({ card, dark = false }) {
         </span>
 
         <div className="relative flex items-center justify-between gap-4">
-          <span className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${dark ? 'text-white/40' : 'text-[#8b8e94]'}`}>
+          <span className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${dark ? 'text-white/60' : 'text-[#56645f]'}`}>
             ({card.num})
           </span>
-          <span className={`text-[11px] font-semibold tracking-[0.16em] uppercase ${dark ? 'text-white/45' : 'text-[#8b8e94]'}`}>
+          <span className={`text-[11px] font-semibold tracking-[0.16em] uppercase ${dark ? 'text-white/65' : 'text-[#56645f]'}`}>
             ({card.tag})
           </span>
         </div>
 
         <div className="relative my-6 sm:my-8">
           <CardTitle title={card.title} accent={card.accent} />
-          <p className={`mt-4 max-w-[400px] text-[14px] leading-[1.8] m-0 ${dark ? 'text-white/55' : 'text-[#63666c]'}`}>
+          <p className={`mt-4 max-w-[400px] text-[14px] leading-[1.8] m-0 ${dark ? 'text-white/55' : 'text-[#56645f]'}`}>
             {card.desc}
           </p>
         </div>
 
         <Link
           to="/contact"
-          className={`group relative inline-flex items-center gap-2.5 text-[12.5px] font-semibold self-start ${dark ? 'text-white' : 'text-[#1a1b1e]'}`}
+          className={`group relative inline-flex items-center gap-2.5 text-[12.5px] font-semibold self-start ${dark ? 'text-white' : 'text-[#141311]'}`}
         >
           Book an Appointment
           <span
             className={`w-8 h-8 rounded-full grid place-items-center transition-transform duration-300 group-hover:rotate-45 ${
-              dark ? 'bg-white text-[#1a1b1e]' : 'bg-[#1a1b1e] text-white'
+              dark ? 'bg-white text-[#141311]' : 'bg-[#141311] text-white'
             }`}
           >
             <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -258,7 +258,7 @@ export default function WhyUsStack() {
     <section
       ref={sectionRef}
       aria-label="Why choose White Dental"
-      className="relative bg-[#f5f4f1]"
+      className="relative bg-[#f2f6f4]"
       style={isDesktop ? { height: `${cards.length * 100}vh` } : undefined}
     >
       {isDesktop ? (
@@ -274,7 +274,7 @@ export default function WhyUsStack() {
                   className="text-[length:clamp(24px,3vw,42px)] leading-[1.05] tracking-[-0.035em] font-medium"
                 />
               </div>
-              <p className="hidden xl:block max-w-[270px] text-[12.5px] leading-[1.7] text-[#63666c] pb-1">
+              <p className="hidden xl:block max-w-[270px] text-[12.5px] leading-[1.7] text-[#56645f] pb-1">
                 Choosing the right dental clinic matters. These are the reasons patients across Thiruvananthapuram trust White Dental.
               </p>
             </div>
@@ -292,7 +292,7 @@ export default function WhyUsStack() {
                     transform: i === 0 ? 'translate3d(0,0,0)' : 'translate3d(0, 102vh, 0)',
                   }}
                 >
-                  <div className="h-full rounded-[28px] overflow-hidden border border-[#e4e2dc] shadow-[0_30px_80px_rgba(20,21,24,0.12)]">
+                  <div className="h-full rounded-[28px] overflow-hidden border border-[#d9e5e0] shadow-[0_30px_80px_rgba(20,21,24,0.12)]">
                     <CardBody card={c} dark={i === cards.length - 1} />
                   </div>
                 </article>
@@ -309,7 +309,7 @@ export default function WhyUsStack() {
               highlight="innovation"
               className="section-heading"
             />
-            <p className="text-[#63666c] mt-5 max-w-[540px] leading-[1.8] text-[14px] sm:text-[15px]">
+            <p className="text-[#56645f] mt-5 max-w-[540px] leading-[1.8] text-[14px] sm:text-[15px]">
               Choosing the right dental clinic matters. These are the reasons patients across Thiruvananthapuram trust White Dental.
             </p>
           </div>
@@ -317,7 +317,7 @@ export default function WhyUsStack() {
             {cards.map((c, i) => (
               <div
                 key={c.num}
-                className="reveal rounded-[24px] overflow-hidden border border-[#e4e2dc] shadow-[0_16px_44px_rgba(20,21,24,0.06)]"
+                className="reveal rounded-[24px] overflow-hidden border border-[#d9e5e0] shadow-[0_16px_44px_rgba(20,21,24,0.06)]"
                 style={{ '--d': `${i * 0.08}s` }}
               >
                 <CardBody card={c} dark={i === cards.length - 1} />

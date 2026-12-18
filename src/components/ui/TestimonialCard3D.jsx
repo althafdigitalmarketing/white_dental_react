@@ -85,7 +85,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
       onMouseEnter={onMouseEnter}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className="relative rounded-[20px] bg-white border border-[#e4eeec] overflow-hidden cursor-default select-none reveal"
+      className="relative rounded-[20px] bg-white border border-[#e3efeb] overflow-hidden cursor-default select-none reveal"
       style={{
         transformStyle: 'preserve-3d',
         willChange: 'transform',
@@ -104,7 +104,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
       <div
         className="absolute top-0 left-0 right-0 h-[3px] rounded-t-[20px]"
         style={{
-          background: 'linear-gradient(90deg, #33353a, #b49a72)',
+          background: 'linear-gradient(90deg, #1f5f56, #037463)',
           transformStyle: 'preserve-3d',
           transform: 'translateZ(2px)',
         }}
@@ -118,7 +118,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
       >
         {/* Quote mark */}
         <div
-          className="text-[42px] leading-none  font-semibold text-[#ddecea] mb-3 select-none"
+          className="text-[42px] leading-none  font-semibold text-[#d8ebe5] mb-3 select-none"
           aria-hidden="true"
           style={{ transform: 'translateZ(4px)' }}
         >
@@ -136,7 +136,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
               key={i}
               width="14" height="14"
               viewBox="0 0 24 24"
-              fill="#b49a72"
+              fill="#037463"
               aria-hidden="true"
             >
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -146,7 +146,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
 
         {/* Review text */}
         <p
-          className="text-[#4a6264] leading-[1.82] text-[13.5px] sm:text-[14px] flex-1 mb-5"
+          className="text-[#4e5c58] leading-[1.82] text-[13.5px] sm:text-[14px] flex-1 mb-5"
           style={{ transform: 'translateZ(4px)' }}
         >
           {text}
@@ -154,7 +154,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
 
         {/* Divider */}
         <div
-          className="h-px bg-[#e4eeec] mb-4"
+          className="h-px bg-[#e3efeb] mb-4"
           aria-hidden="true"
           style={{ transform: 'translateZ(2px)' }}
         />
@@ -165,10 +165,10 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
           style={{ transform: 'translateZ(6px)' }}
         >
           <div>
-            <h4 className="text-[13px] font-bold text-[#1a1b1e] mb-0.5">{name}</h4>
-            <small className="text-[#a3a6ab] text-[12px]">{loc}</small>
+            <h4 className="text-[13px] font-bold text-[#141311] mb-0.5">{name}</h4>
+            <small className="text-[#5c6a66] text-[12px]">{loc}</small>
           </div>
-          <span className="text-[11px] font-bold text-[#33353a] bg-[#f1f0ec] px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+          <span className="text-[11px] font-bold text-[#1f5f56] bg-[#eaf2ef] px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
             {treat}
           </span>
         </div>

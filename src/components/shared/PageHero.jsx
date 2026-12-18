@@ -11,7 +11,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
   const hl = highlight ?? (words.length > 1 ? words[words.length - 1] : undefined)
 
   return (
-    <section className="relative overflow-hidden bg-[#161719] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 text-white">
+    <section className="relative overflow-hidden bg-[#0f1c19] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 text-white">
       {/* Subtle radial light + hairline grid */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -28,7 +28,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
       />
       <div className="relative container-x text-center">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/45 mb-4">
+          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/65 mb-4">
             <Link to="/" className="text-white/65 hover:text-white transition-colors">Home</Link>
             <span className="text-white/25" aria-hidden="true">—</span>
             <span aria-current="page">{breadcrumb}</span>

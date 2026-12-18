@@ -212,9 +212,7 @@ function GlobeWireframe({
   useEffect(() => {
     const loadWorldData = async () => {
       try {
-        const response = await fetch(
-          "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",
-        );
+        const response = await fetch("/countries-110m.json");
         const world = await response.json();
         const countries = feature(world, world.objects.countries).features;
         setWorldData(countries);
@@ -638,9 +636,9 @@ const FormDots = React.forwardRef(
 FormDots.displayName = "FormDots";
 
 const inputCls =
-  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#1a1b1e] placeholder:text-[#8f9299] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#1a1b1e]/60 focus:ring-2 focus:ring-[#1a1b1e]/10 transition-all duration-200 min-h-[44px]";
+  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#141311] placeholder:text-[#5c6a66] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#141311]/60 focus:ring-2 focus:ring-[#141311]/10 transition-all duration-200 min-h-[44px]";
 const labelCls =
-  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#5f6368]";
+  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#52605c]";
 const glassDark = "glass-card-dark";
 const glassLight = "glass-card-light";
 
@@ -740,7 +738,7 @@ export default function ContactWithGlobe({
       className={cn("relative w-full overflow-hidden py-14 sm:py-20 lg:py-24", className)}
       style={{
         background:
-          "linear-gradient(140deg, #faf9f6 0%, #efede8 45%, #e6e3db 100%)",
+          "linear-gradient(140deg, #f6faf8 0%, #e9f1ee 45%, #dfeae5 100%)",
       }}
     >
       {/* Soft ambient light blobs behind the glass panels */}
@@ -749,7 +747,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute -top-32 -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-70"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, rgba(26,27,30,0.20) 0%, rgba(26,27,30,0.04) 45%, transparent 70%)",
+            "radial-gradient(circle at 35% 35%, rgba(10,36,31,0.22) 0%, rgba(10,36,31,0.04) 45%, transparent 70%)",
         }}
       />
       <div
@@ -757,7 +755,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute -bottom-40 -left-28 w-[560px] h-[560px] rounded-full blur-3xl opacity-80"
         style={{
           background:
-            "radial-gradient(circle at 60% 40%, rgba(180,154,114,0.26) 0%, rgba(180,154,114,0.06) 45%, transparent 72%)",
+            "radial-gradient(circle at 60% 40%, rgba(3,116,99,0.24) 0%, rgba(3,116,99,0.06) 45%, transparent 72%)",
         }}
       />
       <div
@@ -774,7 +772,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute left-[8%] top-[42%] w-[440px] h-[440px] rounded-full blur-3xl opacity-70"
         style={{
           background:
-            "radial-gradient(circle at 45% 45%, rgba(66,69,75,0.45) 0%, rgba(66,69,75,0.08) 48%, transparent 72%)",
+            "radial-gradient(circle at 45% 45%, rgba(9,44,38,0.45) 0%, rgba(9,44,38,0.08) 48%, transparent 72%)",
         }}
       />
       <div
@@ -782,7 +780,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute right-[10%] top-[28%] w-[380px] h-[380px] rounded-full blur-3xl opacity-75"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(190,165,126,0.42) 0%, rgba(190,165,126,0.08) 50%, transparent 74%)",
+            "radial-gradient(circle at 50% 50%, rgba(3,116,99,0.38) 0%, rgba(3,116,99,0.08) 50%, transparent 74%)",
         }}
       />
       {/* Cool pastel glow behind the floating form card (glassmorphic tint) */}
@@ -791,7 +789,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute right-[4%] top-[36%] w-[460px] h-[460px] rounded-full blur-3xl opacity-80"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(160,214,226,0.55) 0%, rgba(160,214,226,0.12) 48%, transparent 74%)",
+            "radial-gradient(circle at 50% 50%, rgba(111,214,194,0.55) 0%, rgba(111,214,194,0.12) 48%, transparent 74%)",
         }}
       />
       {/* Faint editorial grid */}
@@ -800,7 +798,7 @@ export default function ContactWithGlobe({
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(26,27,30,0.05) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(10,36,31,0.05) 1px, transparent 1px)",
           backgroundSize: "calc(100% / 6) 100%",
         }}
       />
@@ -810,7 +808,7 @@ export default function ContactWithGlobe({
         <div className="flex flex-col items-center text-center gap-5 mb-10 sm:mb-14">
           <motion.h2
             {...revealProps(0.08, 14)}
-            className="text-[length:clamp(32px,4.6vw,60px)] leading-[1.03] tracking-[-0.035em] font-medium text-[#1a1b1e] m-0"
+            className="text-[length:clamp(32px,4.6vw,60px)] leading-[1.03] tracking-[-0.035em] font-medium text-[#141311] m-0"
           >
             {titleWords.join(" ")}{" "}
             <span className="font-serif italic font-normal">{lastWord}</span>
@@ -818,7 +816,7 @@ export default function ContactWithGlobe({
 
           <motion.p
             {...revealProps(0.16, 14)}
-            className="text-[14px] sm:text-[15px] leading-[1.8] text-[#63666c] max-w-[500px] m-0"
+            className="text-[14px] sm:text-[15px] leading-[1.8] text-[#56645f] max-w-[500px] m-0"
           >
             {description}
           </motion.p>
@@ -857,14 +855,14 @@ export default function ContactWithGlobe({
                   className="group flex items-center gap-3 w-full rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-all duration-300 hover:bg-white/[0.14] hover:border-white/30 hover:text-white hover:-translate-y-0.5"
                 >
                   <span className="w-9 h-9 rounded-xl bg-white/[0.12] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] group-hover:bg-white group-hover:border-white flex items-center justify-center shrink-0 transition-all duration-300">
-                    <Icon className="w-4 h-4 text-white/80 group-hover:text-[#1a1b1e] transition-colors duration-300" />
+                    <Icon className="w-4 h-4 text-white/80 group-hover:text-[#141311] transition-colors duration-300" />
                   </span>
                   <span className="min-w-0 break-all">{label}</span>
                   <ArrowUpRight
                     size={15}
                     strokeWidth={1.75}
                     aria-hidden="true"
-                    className="ml-auto flex-shrink-0 text-white/30 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="ml-auto flex-shrink-0 text-white/65 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </motion.a>
               ))}
@@ -902,7 +900,7 @@ export default function ContactWithGlobe({
                 sphereOutlineColor="#ffffff"
                 enableInteraction={false}
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(14,15,18,0.7)_10%,transparent)]" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(7,22,18,0.72)_10%,transparent)]" />
               <div className="absolute left-4 bottom-4 flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] uppercase text-white/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" aria-hidden="true" />
                 Thiruvananthapuram · Kerala
@@ -914,13 +912,13 @@ export default function ContactWithGlobe({
           <motion.div {...revealProps(0.2, 24)} className="min-w-0 relative">
             {/* Pastel glow showing through the card */}
             <div aria-hidden="true" className="pointer-events-none absolute -inset-6 sm:-inset-8 -z-10">
-              <div className="absolute -right-4 bottom-0 w-64 h-64 rounded-full bg-[#b8e4ee]/70 blur-3xl" />
-              <div className="absolute -left-6 top-0 w-48 h-48 rounded-full bg-[#f0dfc8]/70 blur-3xl" />
+              <div className="absolute -right-4 bottom-0 w-64 h-64 rounded-full bg-[#bfe9df]/70 blur-3xl" />
+              <div className="absolute -left-6 top-0 w-48 h-48 rounded-full bg-[#d8f0e7]/70 blur-3xl" />
             </div>
             {/* Soft floor shadow — makes the card feel lifted above the background */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-8 right-8 -bottom-5 h-10 rounded-[50%] bg-[#1a1b1e]/30 blur-2xl"
+              className="pointer-events-none absolute left-8 right-8 -bottom-5 h-10 rounded-[50%] bg-[#141311]/30 blur-2xl"
             />
 
             <motion.div
@@ -935,15 +933,15 @@ export default function ContactWithGlobe({
               className={`${glassLight} relative z-10 p-6 sm:p-8 lg:p-9 flex flex-col gap-5 will-change-transform`}
             >
               <div>
-                <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-[#1a1b1e] mb-1 m-0">
+                <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-[#141311] mb-1 m-0">
                   Request an appointment
                 </h3>
-                <p className="text-[13px] text-[#5c6066] leading-[1.6] m-0">
+                <p className="text-[13px] text-[#4e5c58] leading-[1.6] m-0">
                   Fill in your details below and our team will contact you to confirm your appointment.
                 </p>
               </div>
 
-              <FormDots className="text-[#8f9aa0]" />
+              <FormDots className="text-[#6f8c84]" />
 
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={handleSubmit}>
                 <label className="sm:col-span-2 flex flex-col gap-2">
@@ -1040,18 +1038,18 @@ export default function ContactWithGlobe({
                   aria-hidden="true"
                 />
 
-                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#33353a] cursor-pointer">
+                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#1f5f56] cursor-pointer">
                   <input
                     type="checkbox"
                     name="consent"
                     required
                     checked={form.consent}
                     onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 accent-[#1a1b1e] flex-shrink-0"
+                    className="mt-0.5 w-4 h-4 accent-[#141311] flex-shrink-0"
                   />
                   <span>
                     I agree to be contacted about my appointment, as described in our{" "}
-                    <Link to="/privacy" className="text-[#1a1b1e] font-semibold underline underline-offset-2">
+                    <Link to="/privacy" className="text-[#141311] font-semibold underline underline-offset-2">
                       privacy policy
                     </Link>.
                   </span>
@@ -1060,7 +1058,7 @@ export default function ContactWithGlobe({
                 {status === "success" && (
                   <p
                     role="status"
-                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-3 text-[13px] font-semibold text-[#1a1b1e]"
+                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-3 text-[13px] font-semibold text-[#141311]"
                   >
                     <Check size={16} strokeWidth={2.5} className="flex-shrink-0" aria-hidden="true" />
                     Thank you, we'll contact you shortly.
@@ -1099,7 +1097,7 @@ export default function ContactWithGlobe({
                   </Button>
                 </div>
 
-                <p className="sm:col-span-2 text-[11px] text-[#7a7d83] text-center m-0">
+                <p className="sm:col-span-2 text-[11px] text-[#52605c] text-center m-0">
                   Submitting this form does not confirm an appointment. 
                 </p>
               </form>

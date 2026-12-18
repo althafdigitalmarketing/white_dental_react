@@ -8,7 +8,7 @@ const STRIP = s => s.toLowerCase().replace(/[^a-z0-9]/g, '')
  * Highlighted words are set in the editorial serif italic face.
  *
  * Props
- *   text      full heading text (kept intact for screen readers via aria-label)
+ *   text      full heading text (supports "\n" for deliberate line breaks)
  *   tag       semantic tag: 'h1' | 'h2' | 'h3' (default 'h2')
  *   className extra classes — font size / colour / spacing stay untouched
  *   highlight optional word or phrase rendered in serif italic
@@ -26,7 +26,12 @@ export default function AnimatedHeading({
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
 
-  const words = String(text).split(' ')
+  const lines = String(text)
+    .split('\n')
+    .map(line => line.trim().split(/\s+/).filter(Boolean))
+    .filter(line => line.length > 0)
+
+  const words = lines.flat()
   const hlTokens = highlight ? highlight.split(' ').map(STRIP).filter(Boolean) : []
 
   // First word index of the highlight phrase (word-level match, punctuation-insensitive)
@@ -80,21 +85,31 @@ export default function AnimatedHeading({
     }
   }, [immediate])
 
+  let wordIndex = 0
+
   return (
     <Tag
       ref={ref}
       className={`ah${shown ? ' is-shown' : ''} ${className}`}
-      aria-label={String(text)}
+      aria-label={String(text).replace(/\s+/g, ' ').trim()}
       style={{ '--ah-delay': `${delay}ms` }}
     >
-      {words.map((w, i) => (
-        <Fragment key={i}>
-          {i > 0 ? ' ' : null}
-          <span className="ah-mask" aria-hidden="true">
-            <span className="ah-word" style={{ '--i': i }}>
-              {isHighlighted(i) ? <span className="ah-em">{w}</span> : w}
-            </span>
-          </span>
+      {lines.map((line, lineIdx) => (
+        <Fragment key={lineIdx}>
+          {lineIdx > 0 ? <br /> : null}
+          {line.map((w, i) => {
+            const currentIndex = wordIndex++
+            return (
+              <Fragment key={i}>
+                {i > 0 ? ' ' : null}
+                <span className="ah-mask" aria-hidden="true">
+                  <span className="ah-word" style={{ '--i': currentIndex }}>
+                    {isHighlighted(currentIndex) ? <span className="ah-em">{w}</span> : w}
+                  </span>
+                </span>
+              </Fragment>
+            )
+          })}
         </Fragment>
       ))}
     </Tag>

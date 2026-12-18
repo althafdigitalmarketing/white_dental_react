@@ -1,10 +1,16 @@
 import { ArrowRight, Siren } from 'lucide-react'
+import Seo from '@/components/shared/Seo'
 import PageHero from '@/components/shared/PageHero'
 import ContactWithGlobe from '@/components/ui/contact-with-globe'
 
 export default function Contact() {
   return (
     <>
+      <Seo
+        title="Contact & Book an Appointment | White Dental Clinic"
+        description="Book a dental appointment at White Dental Clinic in Manacaud or Kamaleshwaram, Thiruvananthapuram. Call, WhatsApp or send an appointment request online."
+        path="/contact"
+      />
       <PageHero
         title="Contact & Book Appointment"
         subtitle="Reach out to our team — we're happy to help you find the right care."
@@ -15,7 +21,7 @@ export default function Contact() {
       <ContactWithGlobe />
 
       {/* Map */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f5f4f1]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#f2f6f4]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="mb-6 sm:mb-8 reveal">
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
@@ -45,32 +51,36 @@ export default function Contact() {
             </h2>
             <table className="border-collapse w-full max-w-[380px] mt-5">
               <tbody>
-                {[['Monday – Saturday', '[Opening Hours]'], ['Sunday', '[Please call to confirm]'], ['Emergency', '+91 97474 05236']].map(([day, time]) => (
+                {[
+                  ['Monday – Saturday', 'By appointment'],
+                  ['Sunday', 'Call to confirm availability'],
+                  ['Emergency', '+91 97474 05236'],
+                ].map(([day, time]) => (
                   <tr key={day}>
-                    <td className="py-3.5 border-b border-[#e4e2dc] text-[14px]">{day}</td>
-                    <td className="py-3.5 border-b border-[#e4e2dc] text-[14px] text-right font-semibold">{time}</td>
+                    <td className="py-3.5 border-b border-[#d9e5e0] text-[14px]">{day}</td>
+                    <td className="py-3.5 border-b border-[#d9e5e0] text-[14px] text-right font-semibold">{time}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-[13px] text-[#8b8e94] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
+            <p className="mt-4 text-[13px] text-[#56645f] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
           </div>
           <div className="reveal">
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               Emergency <span className="font-serif italic font-normal">contact.</span>
             </h2>
-            <div className="mt-5 bg-[#f5f4f1] border border-[#e4e2dc] rounded-[20px] p-6 sm:p-8 flex gap-4 sm:gap-5 items-start">
-              <div className="flex-shrink-0 mt-1 w-11 h-11 rounded-full bg-[#1a1b1e] text-white grid place-items-center" aria-hidden="true">
+            <div className="mt-5 bg-[#f2f6f4] border border-[#d9e5e0] rounded-[20px] p-6 sm:p-8 flex gap-4 sm:gap-5 items-start">
+              <div className="flex-shrink-0 mt-1 w-11 h-11 rounded-full bg-[#141311] text-white grid place-items-center" aria-hidden="true">
                 <Siren size={19} strokeWidth={1.5} />
               </div>
               <div>
-                <h3 className="text-[16px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#1a1b1e] mb-2">Dental Emergency?</h3>
-                <p className="text-[13.5px] text-[#63666c] leading-[1.8] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
-                <p className="text-[13.5px] text-[#63666c] leading-[1.8] m-0">
-                  <strong className="font-semibold text-[#1a1b1e]">Call us:</strong>{' '}
-                  <a href="tel:+919747405236" className="text-[#1a1b1e] font-semibold hover:underline">+91 97474 05236</a><br />
-                  <strong className="font-semibold text-[#1a1b1e]">WhatsApp:</strong>{' '}
-                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="inline-flex items-center gap-1 text-[#1a1b1e] font-semibold hover:underline">
+                <h3 className="text-[16px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#141311] mb-2">Dental Emergency?</h3>
+                <p className="text-[13.5px] text-[#56645f] leading-[1.8] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
+                <p className="text-[13.5px] text-[#56645f] leading-[1.8] m-0">
+                  <strong className="font-semibold text-[#141311]">Call us:</strong>{' '}
+                  <a href="tel:+919747405236" className="text-[#141311] font-semibold hover:underline">+91 97474 05236</a><br />
+                  <strong className="font-semibold text-[#141311]">WhatsApp:</strong>{' '}
+                  <a href="https://wa.me/919747405236?text=I+have+a+dental+emergency" className="inline-flex items-center gap-1 text-[#141311] font-semibold hover:underline">
                     Message us now <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </p>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight, HeartPulse, Award, ScanLine, MessagesSquare, Users, MapPin, Building2,
 } from 'lucide-react'
+import Seo from '@/components/shared/Seo'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
@@ -42,10 +43,10 @@ function ArrowLink({ to, children }) {
   return (
     <Link
       to={to}
-      className="group inline-flex items-center gap-3 rounded-full bg-[#1a1b1e] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#33353a] hover:scale-[0.97]"
+      className="group inline-flex items-center gap-3 rounded-full bg-[#141311] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#1f5f56] hover:scale-[0.97]"
     >
       {children}
-      <span className="w-8 h-8 rounded-full bg-white text-[#1a1b1e] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+      <span className="w-8 h-8 rounded-full bg-white text-[#141311] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
         <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
       </span>
     </Link>
@@ -55,6 +56,11 @@ function ArrowLink({ to, children }) {
 export default function WhyUs() {
   return (
     <>
+      <Seo
+        title="Why Choose White Dental Clinic | Patient-First Dentistry"
+        description="Discover why families across Thiruvananthapuram choose White Dental Clinic — experienced clinicians, modern technology, transparent pricing and two convenient locations."
+        path="/why-us"
+      />
       <PageHero
         title="Why Choose White Dental"
         subtitle="The qualities that make White Dental Clinic the right choice for your family's dental health."
@@ -67,7 +73,7 @@ export default function WhyUs() {
 
           {/* Portrait with glass overlays */}
           <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0">
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#f1f0ec]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#eaf2ef]">
               <img
                 src={clinicImg}
                 alt="White Dental Clinic interior"
@@ -77,12 +83,12 @@ export default function WhyUs() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.5)_0%,transparent_45%)]" aria-hidden="true" />
               <div
-                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#0f1c19]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
                 aria-hidden="true"
               >
                 <Award size={19} strokeWidth={1.5} />
               </div>
-              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0f1c19]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 20+ years of trusted care
               </div>
@@ -98,18 +104,18 @@ export default function WhyUs() {
                 highlight="count on."
                 className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.04] tracking-[-0.035em] font-medium"
               />
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
                 At White Dental Clinic, we've built our reputation on consistent, honest and effective dental care. With two clinic locations in Thiruvananthapuram, our team combines clinical expertise with a genuine commitment to patient comfort.
               </p>
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-7">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mb-7">
                 We know dental visits can feel daunting. That's why everything about how we work — from how we communicate to how we design our clinics — is aimed at making your experience as smooth and stress-free as possible.
               </p>
             </div>
 
             <div className="reveal grid sm:grid-cols-2 gap-x-6 gap-y-0 mb-8" style={{ '--d': '0.1s' }}>
               {['Qualified Dental Team', 'Two Clinic Locations', 'Gentle & Caring Approach', 'Emergency Support Available'].map(item => (
-                <div key={item} className="flex items-center gap-3 py-3 border-b border-[#e4e2dc] text-[13px] font-medium tracking-[-0.01em]">
-                  <span className="font-serif italic text-[#b49a72] text-[17px] leading-none" aria-hidden="true">+</span>
+                <div key={item} className="flex items-center gap-3 py-3 border-b border-[#d9e5e0] text-[13px] font-medium tracking-[-0.01em]">
+                  <span className="font-serif italic text-[#037463] text-[17px] leading-none" aria-hidden="true">+</span>
                   {item}
                 </div>
               ))}
@@ -123,7 +129,7 @@ export default function WhyUs() {
       </section>
 
       {/* VALUES — 3×2 card grid */}
-      <section className="section-py bg-[#f5f4f1]">
+      <section className="section-py bg-[#f2f6f4]">
         <div className="container-x">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
             <div className="max-w-[620px] reveal">
@@ -134,7 +140,7 @@ export default function WhyUs() {
                 className="section-heading"
               />
             </div>
-            <p className="text-[#63666c] max-w-[330px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
+            <p className="text-[#56645f] max-w-[330px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
               These aren't just words on a wall — they're the principles our team applies every single day.
             </p>
           </div>
@@ -146,20 +152,20 @@ export default function WhyUs() {
                 className="reveal h-full"
                 style={{ '--d': `${(i % 3) * 0.08}s` }}
               >
-                <div className="group h-full flex flex-col bg-white border border-[#e4e2dc] rounded-[24px] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#cfccc4] hover:shadow-[0_24px_60px_rgba(20,21,24,0.08)]">
+                <div className="group h-full flex flex-col bg-white border border-[#d9e5e0] rounded-[24px] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#b9cdc6] hover:shadow-[0_24px_60px_rgba(20,21,24,0.08)]">
                   <div className="flex items-center justify-between mb-6">
                     <div
-                      className="w-11 h-11 rounded-2xl bg-[#f5f4f1] border border-[#e4e2dc] grid place-items-center transition-all duration-500 group-hover:bg-[#1a1b1e] group-hover:border-[#1a1b1e]"
+                      className="w-11 h-11 rounded-2xl bg-[#f2f6f4] border border-[#d9e5e0] grid place-items-center transition-all duration-500 group-hover:bg-[#141311] group-hover:border-[#141311]"
                       aria-hidden="true"
                     >
-                      <item.icon size={20} strokeWidth={1.5} className="text-[#33353a] transition-colors duration-500 group-hover:text-white" />
+                      <item.icon size={20} strokeWidth={1.5} className="text-[#1f5f56] transition-colors duration-500 group-hover:text-white" />
                     </div>
-                    <span className="font-serif italic text-[17px] leading-none text-[#9a9da3]">
+                    <span className="font-serif italic text-[17px] leading-none text-[#5c6a66]">
                       ({pad(i + 1)})
                     </span>
                   </div>
                   <h3 className="text-[18px] sm:text-[19px] font-medium tracking-[-0.02em] mb-2.5">{item.title}</h3>
-                  <p className="text-[13.5px] text-[#63666c] leading-[1.8] m-0">{item.desc}</p>
+                  <p className="text-[13.5px] text-[#56645f] leading-[1.8] m-0">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -170,7 +176,7 @@ export default function WhyUs() {
       {/* STATS — neat floating dark panel */}
       <section className="bg-white py-12 sm:py-16" aria-label="Clinic statistics">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#161719] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0f1c19] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_140%_at_85%_0%,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.02)_42%,transparent_68%)]"
@@ -197,7 +203,7 @@ export default function WhyUs() {
                       ${i % 2 === 1 ? 'border-l' : ''}
                       ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
                   >
-                    <span className="block font-serif italic text-[14px] leading-none text-white/30 mb-5 sm:mb-6">
+                    <span className="block font-serif italic text-[14px] leading-none text-white/65 mb-5 sm:mb-6">
                       ({pad(i + 1)})
                     </span>
                     <div className="h-[42px] sm:h-[52px] flex items-center">
@@ -213,7 +219,7 @@ export default function WhyUs() {
                     </div>
                     <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
                       <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
-                      <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/45 leading-snug">
+                      <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/65 leading-snug">
                         {label}
                       </span>
                     </span>
@@ -226,7 +232,7 @@ export default function WhyUs() {
       </section>
 
       {/* REASONS — editorial numbered list */}
-      <section className="section-py bg-[#f5f4f1]">
+      <section className="section-py bg-[#f2f6f4]">
         <div className="container-x grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-28 reveal">
             <AnimatedHeading
@@ -235,7 +241,7 @@ export default function WhyUs() {
               highlight="choose us."
               className="text-[length:clamp(30px,3.6vw,50px)] leading-[1.05] tracking-[-0.035em] font-medium"
             />
-            <p className="text-[#63666c] leading-[1.8] text-[14px] sm:text-[15px] mt-5 mb-7 max-w-[360px]">
+            <p className="text-[#56645f] leading-[1.8] text-[14px] sm:text-[15px] mt-5 mb-7 max-w-[360px]">
               Thoughtful clinical care, clear communication and a genuinely comfortable experience — every visit, every time.
             </p>
             <div className="hidden lg:block">
@@ -243,27 +249,27 @@ export default function WhyUs() {
             </div>
           </div>
 
-          <div className="border-t border-[#d6d3cc]">
+          <div className="border-t border-[#c9d9d3]">
             {reasons.map((r, i) => (
               <div
                 key={r.title}
-                className="reveal group border-b border-[#d6d3cc] py-6 sm:py-7 flex items-start gap-5 sm:gap-8 transition-colors duration-500 hover:bg-white/50"
+                className="reveal group border-b border-[#c9d9d3] py-6 sm:py-7 flex items-start gap-5 sm:gap-8 transition-colors duration-500 hover:bg-white/50"
                 style={{ '--d': `${i * 0.05}s` }}
               >
-                <span className="font-serif italic text-[20px] sm:text-[24px] leading-none text-[#9a9da3] group-hover:text-[#1a1b1e] transition-colors flex-shrink-0 pt-1 w-[38px]">
+                <span className="font-serif italic text-[20px] sm:text-[24px] leading-none text-[#5c6a66] group-hover:text-[#141311] transition-colors flex-shrink-0 pt-1 w-[38px]">
                   ({pad(i + 1)})
                 </span>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-[18px] sm:text-[22px] leading-[1.2] font-medium tracking-[-0.025em] mb-2 transition-transform duration-500 group-hover:translate-x-1">
                     {r.title}
                   </h3>
-                  <p className="text-[13.5px] sm:text-[14px] text-[#63666c] leading-[1.8] m-0 max-w-[560px]">{r.desc}</p>
+                  <p className="text-[13.5px] sm:text-[14px] text-[#56645f] leading-[1.8] m-0 max-w-[560px]">{r.desc}</p>
                 </div>
                 <ArrowUpRight
                   size={18}
                   strokeWidth={1.5}
                   aria-hidden="true"
-                  className="hidden sm:block flex-shrink-0 mt-1.5 text-[#c9c5bc] transition-all duration-300 group-hover:text-[#1a1b1e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="hidden sm:block flex-shrink-0 mt-1.5 text-[#b3c8c1] transition-all duration-300 group-hover:text-[#141311] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </div>
             ))}
@@ -285,10 +291,10 @@ export default function WhyUs() {
                 highlight="comfort."
                 className="text-[length:clamp(28px,3.4vw,46px)] leading-[1.06] tracking-[-0.03em] font-medium"
               />
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
                 Our clinics are designed to feel welcoming and calm — a deliberate departure from the clinical anxiety that can come with dental appointments. Clean, modern and well-equipped spaces that reflect the quality of care we provide.
               </p>
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
                 The Manacaud clinic features OPG and IOPA imaging facilities for comprehensive on-site diagnostics.
               </p>
             </div>
@@ -298,7 +304,7 @@ export default function WhyUs() {
           </div>
 
           <div className="relative reveal max-w-[560px] w-full mx-auto lg:mx-0 lg:justify-self-end" style={{ '--d': '0.08s' }}>
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/3] bg-[#f1f0ec] shadow-[0_28px_70px_rgba(20,21,24,0.12)]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/3] bg-[#eaf2ef] shadow-[0_28px_70px_rgba(20,21,24,0.12)]">
               <img
                 src={clinicImg2}
                 alt="Modern dental clinic interior"
@@ -308,12 +314,12 @@ export default function WhyUs() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.45)_0%,transparent_45%)]" aria-hidden="true" />
               <div
-                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#0f1c19]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
                 aria-hidden="true"
               >
                 <Building2 size={19} strokeWidth={1.5} />
               </div>
-              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0f1c19]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 Manacaud · Kamaleshwaram
               </div>
@@ -323,10 +329,10 @@ export default function WhyUs() {
       </section>
 
       {/* FAMILY CARE */}
-      <section className="section-py bg-[#f5f4f1] overflow-hidden">
+      <section className="section-py bg-[#f2f6f4] overflow-hidden">
         <div className="container-x grid lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-20 items-center">
           <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0 lg:order-1">
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#f1f0ec]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#eaf2ef]">
               <img
                 src={smilingPatient}
                 alt="Smiling patient at White Dental Clinic"
@@ -336,12 +342,12 @@ export default function WhyUs() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.45)_0%,transparent_45%)]" aria-hidden="true" />
               <div
-                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#161719]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#0f1c19]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
                 aria-hidden="true"
               >
                 <Users size={19} strokeWidth={1.5} />
               </div>
-              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#161719]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0f1c19]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 Care for all ages
               </div>
@@ -356,10 +362,10 @@ export default function WhyUs() {
                 highlight="rely on."
                 className="text-[length:clamp(28px,3.4vw,46px)] leading-[1.06] tracking-[-0.03em] font-medium"
               />
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mt-5 mb-4">
                 From your child's first dental check-up to restorative care for older family members, our team has the experience and patience to care for patients of all ages.
               </p>
-              <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
+              <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mb-8">
                 We understand that building trust with young patients takes time, and we approach every child's visit with patience, gentleness and a friendly chair-side manner.
               </p>
             </div>

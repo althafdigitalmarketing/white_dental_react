@@ -20,7 +20,7 @@ const slideCls =
   'min-w-0 shrink-0 grow-0 basis-full sm:basis-[calc(50%_-_10px)] lg:basis-[calc(33.333%_-_13.333px)]'
 
 const arrowCls =
-  'w-11 h-11 rounded-full bg-transparent border border-[#d6d3cc] text-[#1a1b1e] grid place-items-center cursor-pointer hover:bg-[#1a1b1e] hover:border-[#1a1b1e] hover:text-white transition-all duration-300 flex-shrink-0'
+  'w-11 h-11 rounded-full bg-transparent border border-[#c9d9d3] text-[#141311] grid place-items-center cursor-pointer hover:bg-[#141311] hover:border-[#141311] hover:text-white transition-all duration-300 flex-shrink-0'
 
 export default function ReviewsCarousel() {
   const reducedMotion =
@@ -100,7 +100,7 @@ export default function ReviewsCarousel() {
           <ChevronLeft size={18} aria-hidden="true" />
         </button>
 
-        <div className="flex items-center gap-2.5" role="tablist" aria-label="Review slides">
+        <div className="flex items-center gap-0.5 sm:gap-2" role="tablist" aria-label="Review slides">
           {Array.from({ length: snapCount }).map((_, i) => (
             <button
               key={i}
@@ -109,10 +109,15 @@ export default function ReviewsCarousel() {
               aria-selected={i === selected}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => emblaApi?.scrollTo(i)}
-              className={`w-2 h-2 rounded-full border-0 cursor-pointer transition-all duration-300 min-w-[8px] min-h-[8px] ${
-                i === selected ? 'bg-[#1a1b1e] scale-125' : 'bg-[#d6d3cc]'
-              }`}
-            />
+              className="w-6 h-6 min-w-[24px] min-h-[24px] grid place-items-center bg-transparent border-0 cursor-pointer p-0"
+            >
+              <span
+                aria-hidden="true"
+                className={`block w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                  i === selected ? 'bg-[#141311] scale-150' : 'bg-[#b3c8c1]'
+                }`}
+              />
+            </button>
           ))}
         </div>
 

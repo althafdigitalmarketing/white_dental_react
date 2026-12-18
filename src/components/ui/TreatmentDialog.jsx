@@ -30,7 +30,7 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
               <button
                 type="button"
                 aria-label="Close treatment details"
-                className="absolute right-4 top-4 z-30 w-10 h-10 rounded-full bg-white/95 backdrop-blur border border-[#e4e2dc] text-[#1a1b1e] grid place-items-center cursor-pointer transition-all duration-300 hover:bg-[#1a1b1e] hover:text-white hover:border-[#1a1b1e] active:scale-95 shadow-[0_6px_20px_rgba(20,21,24,0.12)]"
+                className="absolute right-4 top-4 z-30 w-10 h-10 rounded-full bg-white/95 backdrop-blur border border-[#d9e5e0] text-[#141311] grid place-items-center cursor-pointer transition-all duration-300 hover:bg-[#141311] hover:text-white hover:border-[#141311] active:scale-95 shadow-[0_6px_20px_rgba(20,21,24,0.12)]"
               >
                 <X size={18} strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -38,7 +38,7 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
 
             <div className="flex flex-col md:grid md:grid-cols-[0.88fr_1.12fr] h-full min-h-0">
               {/* Image panel — fixed in place, never scrolls */}
-              <div className="relative shrink-0 overflow-hidden bg-[#f1f0ec] h-[190px] sm:h-[220px] md:h-full md:min-h-0">
+              <div className="relative shrink-0 overflow-hidden bg-[#eaf2ef] h-[190px] sm:h-[220px] md:h-full md:min-h-0">
                 <img
                   src={treatment.img}
                   alt={treatment.title}
@@ -65,38 +65,38 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
               {/* Content — the ONLY scrollable area inside the popup */}
               <div className="treatment-scroll flex-1 min-h-0 md:h-full overflow-y-auto overscroll-contain p-7 sm:p-9 lg:p-11">
 
-                <Dialog.Title className="text-[length:clamp(26px,3vw,40px)] leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#1a1b1e]">
+                <Dialog.Title className="text-[length:clamp(26px,3vw,40px)] leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#141311]">
                   <ModalTitle title={treatment.title} />
                 </Dialog.Title>
 
                 <Dialog.Description
                   id="treatment-dialog-desc"
-                  className="text-[#63666c] leading-[1.8] text-[14px] sm:text-[15px] mt-4 mb-0"
+                  className="text-[#56645f] leading-[1.8] text-[14px] sm:text-[15px] mt-4 mb-0"
                 >
                   {treatment.desc}
                 </Dialog.Description>
 
                 <div className="mt-7">
                   {treatment.details.map(d => (
-                    <div key={d.label} className="border-t border-[#e4e2dc] pt-4 pb-4 last:pb-0">
-                      <h4 className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8b8e94] mb-1.5">
+                    <div key={d.label} className="border-t border-[#d9e5e0] pt-4 pb-4 last:pb-0">
+                      <h3 className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#56645f] mb-1.5">
                         {d.label}
-                      </h4>
-                      <p className="text-[13.5px] sm:text-[14px] leading-[1.8] text-[#5c5f65] m-0">
+                      </h3>
+                      <p className="text-[13.5px] sm:text-[14px] leading-[1.8] text-[#4e5c58] m-0">
                         {d.text}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 mt-7 pt-6 border-t border-[#e4e2dc]">
+                <div className="flex flex-wrap items-center gap-3 mt-7 pt-6 border-t border-[#d9e5e0]">
                   <Dialog.Close asChild>
                     <Link
                       to="/contact"
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-[#1a1b1e] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#33353a] hover:scale-[0.97]"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-[#141311] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#1f5f56] hover:scale-[0.97]"
                     >
                       Book Appointment
-                      <span className="w-8 h-8 rounded-full bg-white text-[#1a1b1e] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                      <span className="w-8 h-8 rounded-full bg-white text-[#141311] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                         <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </span>
                     </Link>
@@ -105,7 +105,7 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                     href={`https://wa.me/919747405236?text=I%20would%20like%20to%20enquire%20about%20${treatment.wa}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#d6d3cc] px-5 py-3 text-[12.5px] font-semibold text-[#1a1b1e] transition-all duration-300 hover:border-[#1a1b1e] hover:bg-[#f5f4f1]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#c9d9d3] px-5 py-3 text-[12.5px] font-semibold text-[#141311] transition-all duration-300 hover:border-[#141311] hover:bg-[#f2f6f4]"
                   >
                     <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
                     Enquire on WhatsApp

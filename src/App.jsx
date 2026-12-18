@@ -11,6 +11,7 @@ const Gallery      = lazy(() => import('@/pages/Gallery'))
 const Testimonials = lazy(() => import('@/pages/Testimonials'))
 const Contact      = lazy(() => import('@/pages/Contact'))
 const Privacy      = lazy(() => import('@/pages/Privacy'))
+const NotFound     = lazy(() => import('@/pages/NotFound'))
 
 function PageLoader() {
   return (
@@ -20,7 +21,7 @@ function PageLoader() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#63666c',
+        color: '#56645f',
         fontSize: '14px',
       }}
       aria-label="Loading page"
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/team"         element={<Navigate to="/#team" replace />} />
             <Route path="/contact"      element={<Contact />} />
             <Route path="/privacy"      element={<Privacy />} />
+            <Route path="*"             element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>

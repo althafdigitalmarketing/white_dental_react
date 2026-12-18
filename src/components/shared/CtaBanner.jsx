@@ -22,7 +22,7 @@ export default function CtaBanner({
   const hl = highlight ?? (words.length > 1 ? words[words.length - 1].replace(/[?.!]+$/, '') : undefined)
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[#161719] text-white">
+    <section ref={ref} className="relative overflow-hidden bg-[#0f1c19] text-white">
       <img
         src={smilingPatient}
         alt=""
@@ -32,7 +32,7 @@ export default function CtaBanner({
         className="absolute inset-0 w-full h-full object-cover object-center scale-105"
         style={{ filter: 'grayscale(0.15)' }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(16,17,19,.82),rgba(16,17,19,.64))]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,22,18,.84),rgba(9,28,23,.66))]" aria-hidden="true" />
 
       <div className="relative container-x py-24 sm:py-32 lg:py-40 text-center">
         <span className="hero-in eyebrow justify-center text-white/55 mb-7" style={{ '--hd': '0s' }}>
@@ -52,10 +52,10 @@ export default function CtaBanner({
         <div className="mt-9 flex justify-center">
           <Link
             to={btnTo}
-            className="group inline-flex items-center gap-3 rounded-full bg-white text-[#1a1b1e] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+            className="group inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
           >
             {btnLabel}
-            <span className="w-9 h-9 rounded-full bg-[#1a1b1e] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+            <span className="w-9 h-9 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </span>
           </Link>

@@ -1,32 +1,32 @@
-import { PencilLine, Mail, Phone } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
+import Seo from '@/components/shared/Seo'
 import PageHero from '@/components/shared/PageHero'
 import { clinicEmail, clinicPhone, clinicPhoneHref } from '@/data/site'
 
-const LAST_UPDATED = '9 December 2026'
+const LAST_UPDATED = '18 December 2026'
 
-const h2Cls = 'text-[20px] sm:text-[22px]  font-bold text-[#1a1b1e] mb-2.5'
-const pCls = 'text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] m-0'
+const h2Cls = 'text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em] text-[#141311] mb-2.5'
+const pCls = 'text-[#4e5c58] leading-[1.85] text-[14px] sm:text-[15px] m-0'
 
 export default function Privacy() {
   return (
     <>
+      <Seo
+        title="Privacy Policy | White Dental Clinic"
+        description="How White Dental Clinic collects, uses and protects the information you share through appointment enquiries."
+        path="/privacy"
+      />
       <PageHero
         title="Privacy Policy"
         subtitle="How White Dental Clinic collects, uses and protects the information you share with us."
         breadcrumb="Privacy"
       />
 
-      <section className="pt-10 sm:pt-14 lg:pt-16 pb-14 sm:pb-20 lg:pb-24">
+      <section className="py-14 sm:py-20 lg:py-24 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="max-w-[720px]">
 
-            {/* Draft notice — remove once the clinic has reviewed this page */}
-            <div role="note" className="flex items-center gap-2.5 rounded-[12px] border border-[#e0d6c2] bg-[#f7f3ea] px-4 py-3 text-[13px] font-semibold text-[#6b5a35]">
-              <PencilLine size={16} strokeWidth={2} className="flex-shrink-0" aria-hidden="true" />
-              Draft - to be reviewed by the clinic before launch.
-            </div>
-
-            <div className="grid gap-9 sm:gap-10 mt-8 sm:mt-10">
+            <div className="grid gap-9 sm:gap-10">
 
               <div>
                 <h2 className={h2Cls}>Who we are</h2>
@@ -75,8 +75,9 @@ export default function Privacy() {
               <div>
                 <h2 className={h2Cls}>How long we keep it</h2>
                 <p className={pCls}>
-                  We keep enquiry details only for as long as we need them to handle your request.{' '}
-                  <span className="inline-block border border-dashed border-[#b49a72] bg-[#f7f3ea] text-[#6b5a35] rounded-md px-2 py-0.5 font-semibold">[TODO: retention period - clinic to confirm]</span>
+                  We keep enquiry details only for as long as we need them to handle your request. Once your
+                  enquiry is resolved, we retain the record only as long as necessary for follow-up and
+                  ordinary clinic record-keeping, after which it is deleted or anonymised securely.
                 </p>
               </div>
 
@@ -106,17 +107,17 @@ export default function Privacy() {
                 </p>
                 <ul className="list-none m-0 p-0 grid gap-2.5">
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Mail size={15} strokeWidth={1.75} className="text-[#33353a] flex-shrink-0" aria-hidden="true" />
-                    <a href={`mailto:${clinicEmail}`} className="text-[#33353a] font-bold hover:underline break-all">{clinicEmail}</a>
+                    <Mail size={15} strokeWidth={1.75} className="text-[#1f5f56] flex-shrink-0" aria-hidden="true" />
+                    <a href={`mailto:${clinicEmail}`} className="text-[#141311] font-semibold hover:underline break-all">{clinicEmail}</a>
                   </li>
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Phone size={15} strokeWidth={1.75} className="text-[#33353a] flex-shrink-0" aria-hidden="true" />
-                    <a href={clinicPhoneHref} className="text-[#33353a] font-bold hover:underline">{clinicPhone}</a>
+                    <Phone size={15} strokeWidth={1.75} className="text-[#1f5f56] flex-shrink-0" aria-hidden="true" />
+                    <a href={clinicPhoneHref} className="text-[#141311] font-semibold hover:underline">{clinicPhone}</a>
                   </li>
                 </ul>
               </div>
 
-              <div className="border-t border-[#e4e2dc] pt-6 text-[13px] text-[#8b8e94]">
+              <div className="border-t border-[#d9e5e0] pt-6 text-[13px] text-[#5c6a66]">
                 Last updated: {LAST_UPDATED}
               </div>
 

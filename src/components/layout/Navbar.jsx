@@ -68,7 +68,7 @@ export default function Navbar() {
           className={`
             flex items-center justify-between rounded-full pl-3 pr-2 py-2 gap-3 transition-all duration-500 border
             ${scrolled
-              ? 'bg-[rgba(22,23,25,0.82)] backdrop-blur-[22px] border-white/10 shadow-[0_16px_44px_rgba(0,0,0,0.28)]'
+              ? 'bg-[rgba(9,25,21,0.82)] backdrop-blur-[22px] border-white/10 shadow-[0_16px_44px_rgba(0,0,0,0.28)]'
               : 'bg-white/[0.04] backdrop-blur-[10px] border-white/10'}
           `}
         >
@@ -76,7 +76,6 @@ export default function Navbar() {
           <Link
             to="/"
             className="flex items-center gap-2.5 flex-shrink-0 no-underline min-h-[44px]"
-            aria-label="White Dental Clinic — home"
           >
             <img
               src={logo}
@@ -117,10 +116,10 @@ export default function Navbar() {
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <Link
               to="/contact"
-              className="hidden md:inline-flex items-center gap-2 rounded-full bg-white text-[#1a1b1e] pl-4 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-white text-[#141311] pl-4 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
             >
               Book an Appointment
-              <span className="w-7 h-7 rounded-full bg-[#1a1b1e] text-white grid place-items-center">
+              <span className="w-7 h-7 rounded-full bg-[#141311] text-white grid place-items-center">
                 <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </span>
             </Link>
@@ -143,7 +142,7 @@ export default function Navbar() {
             id="mobile-nav"
             role="navigation"
             aria-label="Mobile navigation"
-            className="absolute top-[calc(100%+10px)] left-0 right-0 bg-[rgba(20,21,23,0.97)] backdrop-blur-[24px] rounded-[24px] p-5 flex flex-col gap-1 shadow-[0_24px_60px_rgba(0,0,0,.4)] border border-white/10 lg:hidden z-50"
+            className="absolute top-[calc(100%+10px)] left-0 right-0 bg-[rgba(8,22,18,0.97)] backdrop-blur-[24px] rounded-[24px] p-5 flex flex-col gap-1 shadow-[0_24px_60px_rgba(0,0,0,.4)] border border-white/10 lg:hidden z-50"
           >
             {navLinks.map(({ label, to }, i) => (
               <Link
@@ -156,7 +155,7 @@ export default function Navbar() {
                 aria-current={location.pathname === to ? 'page' : undefined}
               >
                 <span>{label}</span>
-                <span className="text-[11px] tracking-[0.18em] text-white/30 tabular-nums">
+                <span className="text-[11px] tracking-[0.18em] text-white/65 tabular-nums">
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </Link>
@@ -165,7 +164,7 @@ export default function Navbar() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 rounded-full bg-white text-[#1a1b1e] px-5 py-3.5 text-sm font-semibold min-h-[48px]"
+                className="w-full flex items-center justify-center gap-2 rounded-full bg-white text-[#141311] px-5 py-3.5 text-sm font-semibold min-h-[48px]"
               >
                 Book an Appointment <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </Link>

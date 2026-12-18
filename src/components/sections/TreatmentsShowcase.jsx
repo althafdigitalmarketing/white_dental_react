@@ -38,7 +38,7 @@ export default function TreatmentsShowcase() {
   }
 
   return (
-    <section className="section-py bg-[#141517] text-white" aria-label="Our treatments">
+    <section className="section-py bg-[#0d1a17] text-white" aria-label="Our treatments">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
@@ -49,16 +49,16 @@ export default function TreatmentsShowcase() {
               highlight="modern treatments"
               className="text-white section-heading"
             />
-            <p className="text-white/50 max-w-[520px] leading-[1.8] mt-5 text-[14px] sm:text-[15px]">
+            <p className="text-white/65 max-w-[520px] leading-[1.8] mt-5 text-[14px] sm:text-[15px]">
               Every smile has different needs. Explore our comprehensive range of dental treatments — from routine care to complete smile restoration.
             </p>
           </div>
           <Link
             to="/treatments"
-            className="group self-start lg:self-auto inline-flex items-center gap-3 rounded-full bg-white text-[#1a1b1e] pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97] whitespace-nowrap"
+            className="group self-start lg:self-auto inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97] whitespace-nowrap"
           >
             View All Treatments
-            <span className="w-8 h-8 rounded-full bg-[#1a1b1e] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+            <span className="w-8 h-8 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </span>
           </Link>
@@ -89,14 +89,14 @@ export default function TreatmentsShowcase() {
                   >
                     <span
                       className={`font-serif italic text-[17px] sm:text-[19px] leading-none transition-colors duration-300 flex-shrink-0 ${
-                        isActive ? 'text-white' : 'text-white/30'
+                        isActive ? 'text-white' : 'text-white/65'
                       }`}
                     >
                       ({pad(i + 1)})
                     </span>
                     <span
                       className={`flex-1 text-[length:clamp(20px,2.5vw,34px)] leading-[1.08] tracking-[-0.03em] font-medium transition-colors duration-300 ${
-                        isActive ? 'text-white' : 'text-white/45 group-hover:text-white/80'
+                        isActive ? 'text-white' : 'text-white/65 group-hover:text-white/80'
                       }`}
                     >
                       <TreatmentTitle title={t.title} />
@@ -104,7 +104,7 @@ export default function TreatmentsShowcase() {
                     <span
                       className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border grid place-items-center flex-shrink-0 transition-all duration-500 ${
                         isActive
-                          ? 'bg-white text-[#1a1b1e] border-white rotate-45'
+                          ? 'bg-white text-[#141311] border-white rotate-45'
                           : 'border-white/20 text-white/60 group-hover:border-white/50'
                       }`}
                       aria-hidden="true"
@@ -127,7 +127,7 @@ export default function TreatmentsShowcase() {
                         }`}
                       >
                         {/* Mobile inline image */}
-                        <div className="lg:hidden mb-5 overflow-hidden rounded-[20px] aspect-[16/10] bg-[#22242a]">
+                        <div className="lg:hidden mb-5 overflow-hidden rounded-[20px] aspect-[16/10] bg-[#14241f]">
                           <img
                             src={t.image}
                             alt={t.title}
@@ -145,10 +145,10 @@ export default function TreatmentsShowcase() {
                           <Link
                             to="/contact"
                             tabIndex={isActive ? 0 : -1}
-                            className="group inline-flex items-center gap-2.5 rounded-full bg-white text-[#1a1b1e] pl-5 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+                            className="group inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                           >
                             Book Appointment
-                            <span className="w-7 h-7 rounded-full bg-[#1a1b1e] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                            <span className="w-7 h-7 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                               <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
                             </span>
                           </Link>
@@ -157,7 +157,7 @@ export default function TreatmentsShowcase() {
                             tabIndex={isActive ? 0 : -1}
                             className="link-roll text-[12.5px] font-semibold text-white/75 hover:text-white"
                           >
-                            Learn More
+                            Learn more about {t.title}
                           </Link>
                         </div>
                       </div>
@@ -170,7 +170,7 @@ export default function TreatmentsShowcase() {
 
           {/* Sticky image preview — desktop */}
           <div className="hidden lg:block lg:sticky lg:top-28 reveal" style={{ '--d': '0.12s' }}>
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#22242a]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#14241f]">
               {treatments.map((t, i) => (
                 <img
                   key={t.id}
@@ -201,7 +201,7 @@ export default function TreatmentsShowcase() {
                   <span className="font-serif italic text-[16px] tracking-normal normal-case leading-none">
                     {pad(active + 1)}
                   </span>
-                  <span className="text-white/40">/</span>
+                  <span className="text-white/60">/</span>
                   <span className="text-white/60 tabular-nums">{pad(treatments.length)}</span>
                 </span>
               </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import Seo from '@/components/shared/Seo'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 import AnimatedHeading from '@/components/ui/AnimatedHeading'
@@ -106,6 +107,11 @@ export default function Treatments() {
 
   return (
     <>
+      <Seo
+        title="Dental Treatments | White Dental Clinic, Thiruvananthapuram"
+        description="Explore dental treatments at White Dental Clinic — root canal treatment, dental implants, clear aligners, teeth whitening, crowns, bridges, braces and orthodontics."
+        path="/treatments"
+      />
       <PageHero
         title="Our Treatments"
         subtitle="Comprehensive dental care — from restorative procedures to cosmetic enhancements."
@@ -113,7 +119,7 @@ export default function Treatments() {
       />
 
       {/* Intro + treatment cards */}
-      <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-[#f5f4f1]">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-[#f2f6f4]">
         <div className="container-x">
           <div className="max-w-[720px] mx-auto text-center reveal">
             <AnimatedHeading
@@ -122,7 +128,7 @@ export default function Treatments() {
               highlight="smile."
               className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.06] tracking-[-0.035em] font-medium"
             />
-            <p className="text-[#63666c] leading-[1.85] text-[14px] sm:text-[15px] mt-4">
+            <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mt-4">
               Every smile has different needs. Explore our dental treatments designed to help you maintain oral health, address dental concerns and feel more confident about your smile.
             </p>
           </div>
@@ -137,10 +143,9 @@ export default function Treatments() {
                 <button
                   type="button"
                   onClick={() => setSelected({ ...t, number: i + 1 })}
-                  aria-label={`View details for ${t.title}`}
-                  className="group h-full w-full text-left flex flex-col bg-white border border-[#e4e2dc] rounded-[24px] overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-[#c9c5bc] hover:shadow-[0_24px_60px_rgba(20,21,24,0.09)] cursor-pointer p-0"
+                  className="group h-full w-full text-left flex flex-col bg-white border border-[#d9e5e0] rounded-[24px] overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-[#b3c8c1] hover:shadow-[0_24px_60px_rgba(20,21,24,0.09)] cursor-pointer p-0"
                 >
-                  <div className="relative overflow-hidden aspect-[4/3] w-full bg-[#f1f0ec]">
+                  <div className="relative overflow-hidden aspect-[4/3] w-full bg-[#eaf2ef]">
                     <img
                       src={t.img}
                       alt=""
@@ -161,12 +166,12 @@ export default function Treatments() {
                     <h3 className="text-[20px] sm:text-[22px] leading-[1.12] tracking-[-0.025em] font-medium m-0">
                       <CardTitle title={t.title} />
                     </h3>
-                    <p className="text-[#63666c] text-[13.5px] leading-[1.75] mt-3 mb-6 flex-1">
+                    <p className="text-[#56645f] text-[13.5px] leading-[1.75] mt-3 mb-6 flex-1">
                       {t.desc}
                     </p>
-                    <span className="flex items-center justify-between pt-4 border-t border-[#e4e2dc] text-[12px] font-semibold tracking-[-0.01em] text-[#1a1b1e]">
+                    <span className="flex items-center justify-between pt-4 border-t border-[#d9e5e0] text-[12px] font-semibold tracking-[-0.01em] text-[#141311]">
                       View details
-                      <span className="w-8 h-8 rounded-full border border-[#d6d3cc] grid place-items-center transition-all duration-300 group-hover:bg-[#1a1b1e] group-hover:border-[#1a1b1e] group-hover:text-white group-hover:rotate-45">
+                      <span className="w-8 h-8 rounded-full border border-[#c9d9d3] grid place-items-center transition-all duration-300 group-hover:bg-[#141311] group-hover:border-[#141311] group-hover:text-white group-hover:rotate-45">
                         <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </span>
                     </span>

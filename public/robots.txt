@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /team
+
+Sitemap: https://white-dental-react.vercel.app/sitemap.xml

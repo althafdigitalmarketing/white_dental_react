@@ -46,7 +46,7 @@ export default function GoogleReviewCard({ review }) {
   const reviewWord = reviewCount === 1 ? 'review' : 'reviews'
 
   return (
-    <article className="group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#1c1d20] text-white p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-[0_30px_70px_rgba(20,21,24,0.22)]">
+    <article className="group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#12211e] text-white p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-[0_30px_70px_rgba(20,21,24,0.22)]">
 
       {/* Subtle sheen only */}
       <div
@@ -68,22 +68,22 @@ export default function GoogleReviewCard({ review }) {
             <h3 className="text-[17px] sm:text-[18px] font-medium tracking-[-0.015em] m-0 truncate text-white">
               {name}
             </h3>
-            <p className="text-[11px] text-white/45 m-0 mt-0.5">
+            <p className="text-[11px] text-white/65 m-0 mt-0.5">
               {localGuide ? `Local Guide · ${reviewCount} ${reviewWord}` : `${reviewCount} ${reviewWord}`}
             </p>
           </div>
-          <time className="ml-auto text-[11px] text-white/40 font-medium flex-shrink-0">{formatMonth(approxDate)}</time>
+          <time className="ml-auto text-[11px] text-white/60 font-medium flex-shrink-0">{formatMonth(approxDate)}</time>
         </div>
 
         {/* Stars */}
-        <div className="flex gap-0.5 mt-5" aria-label={`Rated ${rating} out of 5 stars`}>
+        <div className="flex gap-0.5 mt-5" role="img" aria-label={`Rated ${rating} out of 5 stars`}>
           {[0, 1, 2, 3, 4].map(i => (
             <Star
               key={i}
               size={15}
               strokeWidth={1.5}
-              fill={i < rating ? '#d6c09d' : 'none'}
-              className={i < rating ? 'text-[#d6c09d]' : 'text-white/20'}
+              fill={i < rating ? '#6fd6c2' : 'none'}
+              className={i < rating ? 'text-[#6fd6c2]' : 'text-white/20'}
               aria-hidden="true"
             />
           ))}
@@ -100,14 +100,14 @@ export default function GoogleReviewCard({ review }) {
         {/* Footer: source + circular arrow control */}
         <div className="mt-auto pt-6 flex items-end justify-between gap-4">
           <div className="flex flex-col gap-1 min-w-0">
-            <div className="flex items-center gap-1.5 text-[11px] text-white/45">
+            <div className="flex items-center gap-1.5 text-[11px] text-white/65">
               <span className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/10 grid place-items-center flex-shrink-0">
                 <GoogleMark size={11} />
               </span>
               <span>Google review</span>
             </div>
             {translatedFrom && (
-              <p className="text-[10px] text-white/30 m-0">Translated from {translatedFrom} by Google</p>
+              <p className="text-[10px] text-white/65 m-0">Translated from {translatedFrom} by Google</p>
             )}
           </div>
 
@@ -117,7 +117,7 @@ export default function GoogleReviewCard({ review }) {
               onClick={() => setExpanded(v => !v)}
               aria-expanded={expanded}
               aria-label={expanded ? 'Show less of this review' : 'Read full review'}
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.07] text-white grid place-items-center flex-shrink-0 cursor-pointer transition-all duration-300 hover:bg-white hover:text-[#1a1b1e] hover:border-white active:scale-95"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.07] text-white grid place-items-center flex-shrink-0 cursor-pointer transition-all duration-300 hover:bg-white hover:text-[#141311] hover:border-white active:scale-95"
             >
               <ArrowRight
                 size={17}
@@ -129,7 +129,7 @@ export default function GoogleReviewCard({ review }) {
           ) : (
             <span
               aria-hidden="true"
-              className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.04] text-white/50 grid place-items-center flex-shrink-0"
+              className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.04] text-white/65 grid place-items-center flex-shrink-0"
             >
               <ArrowRight size={17} strokeWidth={1.75} />
             </span>

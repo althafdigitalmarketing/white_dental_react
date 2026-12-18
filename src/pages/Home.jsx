@@ -4,6 +4,7 @@ import {
   ArrowUpRight, ArrowRight, ArrowDown, MoveHorizontal, Plus,
   Phone, MessageCircle, MapPin, Star, Stethoscope, ScanLine, Award,
 } from 'lucide-react'
+import Seo from '@/components/shared/Seo'
 import CtaBanner from '@/components/shared/CtaBanner'
 import TreatmentsShowcase from '@/components/sections/TreatmentsShowcase'
 import WhyUsStack from '@/components/sections/WhyUsStack'
@@ -80,10 +81,15 @@ export default function Home() {
 
   return (
     <>
+      <Seo
+        title="White Dental Clinic | Modern Dentistry in Thiruvananthapuram"
+        description="Gentle, modern dental care at White Dental Clinic in Manacaud and Kamaleshwaram, Thiruvananthapuram — root canals, implants, aligners, whitening, braces and more."
+        path="/"
+      />
       {/* ── HERO ──────────────────────────────────────────── */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden h-[100svh] min-h-[660px] max-h-[1040px] bg-[#161719]"
+        className="relative overflow-hidden h-[100svh] min-h-[660px] max-h-[1040px] bg-[#0f1c19]"
         aria-label="Hero"
       >
         {/* Instant blurred preview while the full image streams in */}
@@ -115,39 +121,40 @@ export default function Home() {
 
         {/* Cinematic scrims */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(12,13,15,0.9)_0%,rgba(12,13,15,0.42)_46%,rgba(12,13,15,0.28)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,22,18,0.92)_0%,rgba(8,22,18,0.44)_46%,rgba(8,22,18,0.28)_100%)]"
           aria-hidden="true"
         />
         <div
-          className="hidden lg:block absolute inset-0 bg-[linear-gradient(to_right,rgba(12,13,15,0.62)_0%,rgba(12,13,15,0.18)_55%,transparent_100%)]"
+          className="hidden lg:block absolute inset-0 bg-[linear-gradient(to_right,rgba(8,22,18,0.80)_0%,rgba(8,22,18,0.46)_42%,rgba(8,22,18,0.10)_68%,transparent_100%)]"
           aria-hidden="true"
         />
 
         {/* Copy */}
         <div className="absolute inset-0 z-10 flex items-end pb-16 sm:pb-20 lg:pb-24">
           <div className="container-x">
-            <div className="max-w-[1000px]">
+            {/* Keep hero copy in the left column so it never crosses the portrait */}
+            <div className="max-w-[640px] lg:max-w-[min(720px,56vw)]">
               <AnimatedHeading
                 tag="h1"
-                text="Your Smile, Our Commitment to Excellence."
+                text={'Your Smile, Our\nCommitment to\nExcellence.'}
                 highlight="Commitment"
                 immediate
                 delay={320}
-                className="text-white font-medium leading-[0.98] tracking-[-0.04em] text-[length:clamp(42px,6.6vw,100px)]"
+                className="text-white font-medium leading-[0.98] tracking-[-0.04em] text-[length:clamp(38px,5.5vw,86px)]"
               />
               <div className="hero-in mt-7 sm:mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7" style={{ '--hd': '0.65s' }}>
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-white text-[#1a1b1e] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+                  className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-white text-[#141311] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                 >
                   Book an Appointment
-                  <span className="w-9 h-9 rounded-full bg-[#1a1b1e] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                  <span className="w-9 h-9 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
                 <Link
                   to="/treatments"
-                  className="link-roll text-[13px] font-semibold text-white/80 hover:text-white self-start"
+                  className="link-roll self-start sm:self-auto text-[13px] font-semibold text-white/80 hover:text-white"
                 >
                   Explore Treatments <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
@@ -163,14 +170,14 @@ export default function Home() {
         </div>
 
         {/* Scroll cue */}
-        <div className="hidden lg:flex absolute right-8 bottom-8 z-10 flex-col items-center gap-4 text-white/45" aria-hidden="true">
+        <div className="hidden lg:flex absolute right-8 bottom-8 z-10 flex-col items-center gap-4 text-white/65" aria-hidden="true">
           <span className="text-[10px] tracking-[0.26em] uppercase [writing-mode:vertical-rl]">Scroll</span>
           <span className="scroll-line block w-[1px] h-14 bg-white/40" />
         </div>
         <ArrowDown
           size={16}
           strokeWidth={1.5}
-          className="lg:hidden absolute right-5 bottom-6 z-10 text-white/45"
+          className="lg:hidden absolute right-5 bottom-6 z-10 text-white/65"
           aria-hidden="true"
         />
       </section>
@@ -178,7 +185,7 @@ export default function Home() {
       {/* ── CLINIC HIGHLIGHTS — floating glass bar below the hero ── */}
       <section className="relative z-20 bg-white pt-7 sm:pt-9 lg:pt-11" aria-label="Clinic highlights">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/15 bg-[#141518]/80 backdrop-blur-2xl shadow-[0_32px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.14)]">
+          <div className="reveal relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/15 bg-[#0d1a17]/80 backdrop-blur-2xl shadow-[0_32px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.14)]">
             {/* Top glass sheen */}
             <div
               aria-hidden="true"
@@ -199,19 +206,19 @@ export default function Home() {
                     ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
                 >
                   <div
-                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-md grid place-items-center flex-shrink-0 text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-500 group-hover:bg-white group-hover:text-[#1a1b1e] group-hover:border-white"
+                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-md grid place-items-center flex-shrink-0 text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-500 group-hover:bg-white group-hover:text-[#141311] group-hover:border-white"
                     aria-hidden="true"
                   >
                     <t.icon size={19} strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0">
-                    <span className="block font-serif italic text-[13px] leading-none text-white/35 mb-1.5">
+                    <span className="block font-serif italic text-[13px] leading-none text-white/55 mb-1.5">
                       ({String(i + 1).padStart(2, '0')})
                     </span>
                     <strong className="block text-[13.5px] sm:text-[15.5px] font-medium tracking-[-0.02em] leading-tight text-white">
                       {t.title}
                     </strong>
-                    <small className="block text-[11.5px] sm:text-[12px] text-white/45 mt-1 leading-snug">
+                    <small className="block text-[11.5px] sm:text-[12px] text-white/65 mt-1 leading-snug">
                       {t.sub}
                     </small>
                   </div>
@@ -228,7 +235,7 @@ export default function Home() {
 
           {/* Image */}
           <div className="relative reveal">
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] max-h-[660px] bg-[#f1f0ec]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] max-h-[660px] bg-[#eaf2ef]">
               <img
                 src={clinicImg}
                 alt="White Dental Clinic interior"
@@ -237,11 +244,11 @@ export default function Home() {
                 className="media-zoom w-full h-full object-cover"
               />
             </div>
-            <div className="absolute right-4 bottom-4 sm:-right-5 sm:bottom-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#1a1b1e] text-white flex flex-col items-center justify-center text-center shadow-[0_20px_50px_rgba(20,21,24,0.25)]">
-              <span className="text-[9px] tracking-[0.24em] uppercase text-white/50">Since</span>
+            <div className="absolute right-4 bottom-4 sm:-right-5 sm:bottom-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#141311] text-white flex flex-col items-center justify-center text-center shadow-[0_20px_50px_rgba(20,21,24,0.25)]">
+              <span className="text-[9px] tracking-[0.24em] uppercase text-white/65">Since</span>
               <span className="font-serif italic text-[32px] sm:text-[40px] leading-none mt-1">2004</span>
             </div>
-            <div className="hidden sm:flex absolute -top-4 -left-4 w-16 h-16 rounded-full border border-[#d6d3cc] bg-white items-center justify-center text-[#1a1b1e]" aria-hidden="true">
+            <div className="hidden sm:flex absolute -top-4 -left-4 w-16 h-16 rounded-full border border-[#c9d9d3] bg-white items-center justify-center text-[#141311]" aria-hidden="true">
               <Plus size={22} strokeWidth={1.25} />
             </div>
           </div>
@@ -254,23 +261,23 @@ export default function Home() {
               highlight="exceptional"
               className="text-[length:clamp(28px,3.2vw,46px)] leading-[1.14] tracking-[-0.03em] font-medium"
             />
-            <p className="reveal mt-6 text-[#63666c] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.1s' }}>
+            <p className="reveal mt-6 text-[#56645f] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.1s' }}>
               We offer top-tier dental care in a welcoming space, using advanced technology for tailored treatments that prioritize your smile.
             </p>
-            <p className="reveal mt-4 text-[#63666c] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.16s' }}>
+            <p className="reveal mt-4 text-[#56645f] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.16s' }}>
               From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable options. Because every smile is different, every patient deserves attention that feels personal.
             </p>
 
             <div className="reveal grid sm:grid-cols-2 gap-x-6 gap-y-0 mt-8 mb-9" style={{ '--d': '0.22s' }}>
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
-                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#e4e2dc] text-[13px] font-medium tracking-[-0.01em]">
-                  <span className="font-serif italic text-[#b49a72] text-[17px] leading-none" aria-hidden="true">+</span>
+                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#d9e5e0] text-[13px] font-medium tracking-[-0.01em]">
+                  <span className="font-serif italic text-[#037463] text-[17px] leading-none" aria-hidden="true">+</span>
                   {p}
                 </div>
               ))}
             </div>
 
-            <Link to="/about" className="link-roll reveal text-[13px] font-semibold text-[#1a1b1e]" style={{ '--d': '0.28s' }}>
+            <Link to="/about" className="link-roll reveal text-[13px] font-semibold text-[#141311]" style={{ '--d': '0.28s' }}>
               Learn About Us <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
@@ -280,7 +287,7 @@ export default function Home() {
       {/* ── STATS — premium floating dark panel ───────────── */}
       <section className="bg-white py-12 sm:py-16 lg:py-20" aria-label="Clinic statistics">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#161719] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0f1c19] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
             {/* Ambient sheen */}
             <div
               aria-hidden="true"
@@ -307,7 +314,7 @@ export default function Home() {
                     ${i % 2 === 1 ? 'border-l' : ''}
                     ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}
                 >
-                  <span className="block font-serif italic text-[14px] leading-none text-white/30 mb-5 sm:mb-6">
+                  <span className="block font-serif italic text-[14px] leading-none text-white/65 mb-5 sm:mb-6">
                     ({String(i + 1).padStart(2, '0')})
                   </span>
                   <CountUp
@@ -319,7 +326,7 @@ export default function Home() {
                   />
                   <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
                     <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
-                    <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/45 leading-snug">
+                    <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/65 leading-snug">
                       {s.label}
                     </span>
                   </span>
@@ -348,16 +355,16 @@ export default function Home() {
                 className="section-heading"
               />
             </div>
-            <p className="text-[#63666c] max-w-[320px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
+            <p className="text-[#56645f] max-w-[320px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
               We make the process simple, clear and stress-free from first contact to final treatment.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
             {steps.map((s, i) => (
-              <div key={s.num} className="reveal border-t border-[#1a1b1e]/15 pt-6" style={{ '--d': `${i * 0.08}s` }}>
-                <span className="font-serif italic text-[26px] leading-none text-[#8b8e94]">{s.num}</span>
+              <div key={s.num} className="reveal border-t border-[#141311]/15 pt-6" style={{ '--d': `${i * 0.08}s` }}>
+                <span className="font-serif italic text-[26px] leading-none text-[#56645f]">{s.num}</span>
                 <h3 className="text-[17px] font-medium tracking-[-0.02em] mt-4 mb-2.5">{s.title}</h3>
-                <p className="text-[13.5px] leading-[1.8] text-[#63666c] m-0">{s.desc}</p>
+                <p className="text-[13.5px] leading-[1.8] text-[#56645f] m-0">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -365,7 +372,7 @@ export default function Home() {
       </section>
 
       {/* ── BEFORE / AFTER ────────────────────────────────── */}
-      <section className="section-py bg-[#f5f4f1]">
+      <section className="section-py bg-[#f2f6f4]">
         <div className="container-x">
           <div className="text-center reveal">
             <AnimatedHeading
@@ -374,7 +381,7 @@ export default function Home() {
               highlight="difference"
               className="section-heading"
             />
-            <p className="text-[#63666c] max-w-[520px] mx-auto leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
+            <p className="text-[#56645f] max-w-[520px] mx-auto leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
               Slide to compare before and after treatment results.
             </p>
           </div>
@@ -430,8 +437,8 @@ export default function Home() {
           <ReviewsCarousel />
           {googleRating != null && googleReviewCount != null && (
             <div className="text-center mt-7">
-              <span className="inline-flex items-center gap-2 border border-[#e4e2dc] text-[#1a1b1e] font-medium text-[12px] px-4 py-2.5 rounded-full">
-                <Star size={13} fill="#b49a72" strokeWidth={0} aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 border border-[#d9e5e0] text-[#141311] font-medium text-[12px] px-4 py-2.5 rounded-full">
+                <Star size={13} fill="#037463" strokeWidth={0} aria-hidden="true" />
                 {googleRating} Google Rating · {googleReviewCount} Reviews
               </span>
             </div>
@@ -440,7 +447,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ + QUICK CONTACT ───────────────────────────── */}
-      <section className="section-py bg-[#f5f4f1]">
+      <section className="section-py bg-[#f2f6f4]">
         <div className="container-x grid lg:grid-cols-[0.85fr_1.15fr] gap-10 sm:gap-16 items-start">
 
           {/* Quick contact */}
@@ -451,31 +458,31 @@ export default function Home() {
               highlight="touch."
               className="section-heading"
             />
-            <p className="text-[#63666c] leading-[1.8] mt-4 text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.08s' }}>
+            <p className="text-[#56645f] leading-[1.8] mt-4 text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.08s' }}>
               Have a question or ready to book? Our team is happy to help you take the first step.
             </p>
-            <div className="mt-8 sm:mt-10 p-7 sm:p-9 bg-[#1a1b1e] text-white rounded-[24px] reveal" style={{ '--d': '0.14s' }}>
+            <div className="mt-8 sm:mt-10 p-7 sm:p-9 bg-[#141311] text-white rounded-[24px] reveal" style={{ '--d': '0.14s' }}>
               <h3 className="text-[19px] font-medium tracking-[-0.02em] mb-4">Contact us directly</h3>
               <div className="grid gap-3.5 text-[14px] text-white/60">
                 <a href="tel:+919747405236" className="flex items-start gap-3 hover:text-white transition-colors">
-                  <Phone size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/40" aria-hidden="true" />
+                  <Phone size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/60" aria-hidden="true" />
                   +91 97474 05236
                 </a>
                 <a href="https://wa.me/919747405236" className="flex items-start gap-3 hover:text-white transition-colors">
-                  <MessageCircle size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/40" aria-hidden="true" />
+                  <MessageCircle size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/60" aria-hidden="true" />
                   WhatsApp us
                 </a>
                 <span className="flex items-start gap-3">
-                  <MapPin size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/40" aria-hidden="true" />
+                  <MapPin size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/60" aria-hidden="true" />
                   Manacaud &amp; Kamaleshwaram, Thiruvananthapuram
                 </span>
               </div>
               <Link
                 to="/contact"
-                className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#1a1b1e] pl-5 pr-1.5 py-1.5 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+                className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
               >
                 Book Appointment
-                <span className="w-8 h-8 rounded-full bg-[#1a1b1e] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                <span className="w-8 h-8 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </span>
               </Link>
@@ -491,22 +498,22 @@ export default function Home() {
             />
             <div className="reveal" style={{ '--d': '0.08s' }}>
               {faqs.map((f, i) => (
-                <div key={i} className="border-b border-[#d6d3cc]">
+                <div key={i} className="border-b border-[#c9d9d3]">
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     aria-expanded={openFaq === i}
-                    className="w-full bg-transparent border-0 py-5 sm:py-6 px-0 flex justify-between items-center text-left text-[#1a1b1e] font-medium text-[15px] sm:text-[17px] tracking-[-0.015em] cursor-pointer min-h-[52px] gap-4"
+                    className="w-full bg-transparent border-0 py-5 sm:py-6 px-0 flex justify-between items-center text-left text-[#141311] font-medium text-[15px] sm:text-[17px] tracking-[-0.015em] cursor-pointer min-h-[52px] gap-4"
                   >
                     <span>{f.q}</span>
                     <span
-                      className={`w-8 h-8 rounded-full border border-[#cfccc4] grid place-items-center flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45 bg-[#1a1b1e] border-[#1a1b1e] text-white' : ''}`}
+                      className={`w-8 h-8 rounded-full border border-[#b9cdc6] grid place-items-center flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45 bg-[#141311] border-[#141311] text-white' : ''}`}
                       aria-hidden="true"
                     >
                       <Plus size={15} strokeWidth={1.5} />
                     </span>
                   </button>
                   {openFaq === i && (
-                    <div className="pr-8 pb-6 text-[13.5px] sm:text-[14px] text-[#63666c] leading-[1.85] max-w-[620px]">{f.a}</div>
+                    <div className="pr-8 pb-6 text-[13.5px] sm:text-[14px] text-[#56645f] leading-[1.85] max-w-[620px]">{f.a}</div>
                   )}
                 </div>
               ))}

@@ -28,7 +28,7 @@ function ProfileContent({ doctor, number, total, active = true }) {
   const tags = specialisationTags(doctor.specialisation)
   return (
     <>
-      <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8b8e94] mb-4">
+      <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#56645f] mb-4">
         ({String(number).padStart(2, '0')}) — Doctor
       </span>
 
@@ -36,19 +36,19 @@ function ProfileContent({ doctor, number, total, active = true }) {
         <DoctorName name={doctor.name} />
       </h3>
 
-      <p className="text-[11px] sm:text-[12px] font-semibold tracking-[0.16em] uppercase text-[#8b8e94] mt-4 mb-0">
+      <p className="text-[11px] sm:text-[12px] font-semibold tracking-[0.16em] uppercase text-[#56645f] mt-4 mb-0">
         {doctor.qualification}
       </p>
 
       <div className="mt-6 sm:mt-7">
-        <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8b8e94] mb-3">
+        <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#56645f] mb-3">
           (Specialization)
         </span>
         <div className="flex flex-wrap gap-2">
           {tags.map(tag => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full border border-[#e4e2dc] bg-[#f5f4f1] px-4 py-2 text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-[#33353a]"
+              className="inline-flex items-center rounded-full border border-[#d9e5e0] bg-[#f2f6f4] px-4 py-2 text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-[#1f5f56]"
             >
               {tag}
             </span>
@@ -56,17 +56,17 @@ function ProfileContent({ doctor, number, total, active = true }) {
         </div>
       </div>
 
-      <p className="text-[#63666c] leading-[1.8] text-[14px] sm:text-[15px] mt-5 sm:mt-6 mb-0 max-w-[520px]">
+      <p className="text-[#56645f] leading-[1.8] text-[14px] sm:text-[15px] mt-5 sm:mt-6 mb-0 max-w-[520px]">
         {doctor.bio}
       </p>
 
       <Link
         to="/contact"
         tabIndex={active ? 0 : -1}
-        className="group mt-7 sm:mt-8 inline-flex items-center gap-3 rounded-full bg-[#1a1b1e] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#33353a] hover:scale-[0.97]"
+        className="group mt-7 sm:mt-8 inline-flex items-center gap-3 rounded-full bg-[#141311] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#1f5f56] hover:scale-[0.97]"
       >
         Book an Appointment
-        <span className="w-8 h-8 rounded-full bg-white text-[#1a1b1e] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+        <span className="w-8 h-8 rounded-full bg-white text-[#141311] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
           <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
         </span>
       </Link>
@@ -174,7 +174,7 @@ export default function TeamShowcase() {
         >
           {/* Portrait stack — smooth crossfade between doctors */}
           <div className="reveal w-full mx-auto lg:mx-0 max-w-[250px] sm:max-w-[300px] lg:max-w-none">
-            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] aspect-[4/5] w-full bg-[#f1f0ec]">
+            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] aspect-[4/5] w-full bg-[#eaf2ef]">
               {doctors.map((d, i) => (
                 <img
                   key={d.id}
@@ -219,13 +219,13 @@ export default function TeamShowcase() {
             </div>
 
             {/* Controls — arrows + counter */}
-            <div className="flex items-center gap-4 sm:gap-5 mt-7 sm:mt-9 pt-6 sm:pt-7 border-t border-[#e4e2dc]">
+            <div className="flex items-center gap-4 sm:gap-5 mt-7 sm:mt-9 pt-6 sm:pt-7 border-t border-[#d9e5e0]">
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Previous doctor"
-                  className="w-11 h-11 rounded-full border border-[#d6d3cc] text-[#1a1b1e] grid place-items-center cursor-pointer hover:bg-[#1a1b1e] hover:border-[#1a1b1e] hover:text-white active:scale-95 transition-all duration-300"
+                  className="w-11 h-11 rounded-full border border-[#c9d9d3] text-[#141311] grid place-items-center cursor-pointer hover:bg-[#141311] hover:border-[#141311] hover:text-white active:scale-95 transition-all duration-300"
                 >
                   <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -233,15 +233,15 @@ export default function TeamShowcase() {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next doctor"
-                  className="w-11 h-11 rounded-full border border-[#d6d3cc] text-[#1a1b1e] grid place-items-center cursor-pointer hover:bg-[#1a1b1e] hover:border-[#1a1b1e] hover:text-white active:scale-95 transition-all duration-300"
+                  className="w-11 h-11 rounded-full border border-[#c9d9d3] text-[#141311] grid place-items-center cursor-pointer hover:bg-[#141311] hover:border-[#141311] hover:text-white active:scale-95 transition-all duration-300"
                 >
                   <ChevronRight size={18} strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>
-              <span className="font-serif italic text-[22px] leading-none text-[#1a1b1e] tabular-nums" aria-hidden="true">
+              <span className="font-serif italic text-[22px] leading-none text-[#141311] tabular-nums" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="text-[12px] tracking-[0.16em] text-[#8b8e94] tabular-nums" aria-hidden="true">
+              <span className="text-[12px] tracking-[0.16em] text-[#56645f] tabular-nums" aria-hidden="true">
                 / {String(total).padStart(2, '0')}
               </span>
               <span className="sr-only" aria-live="polite">
