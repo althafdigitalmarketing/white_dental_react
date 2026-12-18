@@ -37,7 +37,7 @@ export default function Gallery() {
             <h2 className="leading-[1.05] tracking-[-0.03em] font-medium" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               A Space Designed for <span className="font-serif italic font-normal">Comfort.</span>
             </h2>
-            <p className="text-[#56645f] max-w-[570px] leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] max-w-[570px] leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
               Take a closer look at our clinic, treatment spaces and the facilities designed to support your dental care.
             </p>
           </div>
@@ -52,7 +52,7 @@ export default function Gallery() {
             {clinicPhotos.map((p, i) => (
               <figure
                 key={i}
-                className={`m-0 rounded-[20px] overflow-hidden bg-[#eaf2ef] reveal ${p.span || ''}`}
+                className={`m-0 rounded-[20px] overflow-hidden bg-[#E3F2ED] reveal ${p.span || ''}`}
                 style={{ '--d': `${i * 0.09}s` }}
               >
                 <img
@@ -64,16 +64,16 @@ export default function Gallery() {
                 />
               </figure>
             ))}
-            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#dfeae5] to-[#f2f6f4] grid place-items-center text-center p-4 reveal">
+            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#D5EBE3] to-[#F2FAF7] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="mb-2.5" aria-hidden="true"><Armchair size={34} strokeWidth={1.5} className="text-[#1f5f56]" /></div>
-                <span className="text-xs font-semibold text-[#1f5f56]">Waiting Area</span>
+                <div className="mb-2.5" aria-hidden="true"><Armchair size={34} strokeWidth={1.5} className="text-[#037463]" /></div>
+                <span className="text-xs font-semibold text-[#037463]">Waiting Area</span>
               </div>
             </figure>
-            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#dfeae5] to-[#f2f6f4] grid place-items-center text-center p-4 reveal">
+            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#D5EBE3] to-[#F2FAF7] grid place-items-center text-center p-4 reveal">
               <div>
-                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={34} strokeWidth={1.5} className="text-[#1f5f56]" /></div>
-                <span className="text-xs font-semibold text-[#1f5f56]">Treatment Room</span>
+                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={34} strokeWidth={1.5} className="text-[#037463]" /></div>
+                <span className="text-xs font-semibold text-[#037463]">Treatment Room</span>
               </div>
             </figure>
           </div>
@@ -81,7 +81,7 @@ export default function Gallery() {
           {/* Mobile: simple grid */}
           <div className="grid grid-cols-1 gap-4 mt-9 sm:hidden" role="group" aria-label="Clinic photo gallery">
             {clinicPhotos.map((p, i) => (
-              <figure key={i} className="m-0 rounded-[18px] overflow-hidden bg-[#eaf2ef] reveal" style={{ height: '220px', '--d': `${i * 0.07}s` }}>
+              <figure key={i} className="m-0 rounded-[18px] overflow-hidden bg-[#E3F2ED] reveal" style={{ height: '220px', '--d': `${i * 0.07}s` }}>
                 <img
                   src={p.src}
                   alt={p.alt}

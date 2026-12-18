@@ -46,7 +46,7 @@ export default function GoogleReviewCard({ review }) {
   const reviewWord = reviewCount === 1 ? 'review' : 'reviews'
 
   return (
-    <article className="group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#12211e] text-white p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-[0_30px_70px_rgba(20,21,24,0.22)]">
+    <article className="group relative flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#0E2D26] text-white p-6 sm:p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-[0_30px_70px_rgba(20,21,24,0.22)]">
 
       {/* Subtle sheen only */}
       <div
@@ -82,8 +82,8 @@ export default function GoogleReviewCard({ review }) {
               key={i}
               size={15}
               strokeWidth={1.5}
-              fill={i < rating ? '#6fd6c2' : 'none'}
-              className={i < rating ? 'text-[#6fd6c2]' : 'text-white/20'}
+              fill={i < rating ? '#7FE3CE' : 'none'}
+              className={i < rating ? 'text-[#7FE3CE]' : 'text-white/20'}
               aria-hidden="true"
             />
           ))}

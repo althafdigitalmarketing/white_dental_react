@@ -11,7 +11,7 @@ export default function NotFound() {
         path="/404"
         noIndex
       />
-      <section className="relative min-h-[78vh] bg-[#0f1c19] text-white flex items-center overflow-hidden">
+      <section className="relative min-h-[78vh] bg-[#0B2B24] text-white flex items-center overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
@@ -31,7 +31,7 @@ export default function NotFound() {
           >
             <Home size={15} strokeWidth={1.75} aria-hidden="true" />
             Back to Home
-            <span className="w-8 h-8 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+            <span className="w-8 h-8 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </span>
           </Link>

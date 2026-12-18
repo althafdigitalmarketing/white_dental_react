@@ -11,7 +11,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
   const hl = highlight ?? (words.length > 1 ? words[words.length - 1] : undefined)
 
   return (
-    <section className="relative overflow-hidden bg-[#0f1c19] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 text-white">
+    <section className="relative overflow-hidden bg-[#0B2B24] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 text-white">
       {/* Subtle radial light + hairline grid */}
       <div
         className="absolute inset-0 pointer-events-none"

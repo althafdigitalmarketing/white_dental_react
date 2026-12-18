@@ -3,11 +3,11 @@
 @theme {
   /* Monochrome editorial palette */
   --color-ink: #141311;
-  --color-charcoal: #2b3a36;
-  --color-paper: #f2f6f4;
-  --color-paper2: #e4eeea;
-  --color-muted: #56645f;
-  --color-line: #d9e5e0;
+  --color-charcoal: #243E36;
+  --color-paper: #F2FAF7;
+  --color-paper2: #DCEFE8;
+  --color-muted: #4F665F;
+  --color-line: #CCE3DB;
   --color-gold: #037463;
 
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -198,6 +198,11 @@
   letter-spacing: -0.01em;
   font-size: 1.06em;
   line-height: 0.9;
+  color: #037463;
+}
+.text-white .ah-em,
+.ah.text-white .ah-em {
+  color: #7FE3CE;
 }
 
 /* ─── Hero / image motion ─────────────────────────────── */
@@ -318,7 +323,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   background:
     radial-gradient(130% 90% at 100% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 42%, transparent 68%),
-    linear-gradient(135deg, rgba(8, 24, 20, 0.64) 0%, rgba(10, 31, 26, 0.46) 52%, rgba(8, 24, 20, 0.60) 100%);
+    linear-gradient(135deg, rgba(9, 43, 36, 0.68) 0%, rgba(12, 53, 44, 0.52) 52%, rgba(8, 38, 31, 0.64) 100%);
   -webkit-backdrop-filter: blur(36px) saturate(135%);
   backdrop-filter: blur(36px) saturate(135%);
   box-shadow:
@@ -412,7 +417,7 @@
   transform: none;
 }
 .to-top:hover {
-  background: #2b3a36;
+  background: #243E36;
   transform: scale(0.95);
 }
 .to-top:focus-visible {
@@ -435,7 +440,7 @@
     z-index: 40;
     gap: 10px;
     background: #ffffff;
-    border-top: 1px solid #d9e5e0;
+    border-top: 1px solid #CCE3DB;
     box-shadow: 0 -8px 24px rgba(20, 21, 24, 0.08);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     transform: translateY(100%);

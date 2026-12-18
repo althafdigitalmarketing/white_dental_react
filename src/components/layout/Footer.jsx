@@ -64,7 +64,7 @@ export default function Footer() {
   const showBar = pastHero && stripGone && !contactVisible
 
   return (
-    <footer className={`bg-[#0f1c19] text-white pt-16 sm:pt-20 pb-0${showBar ? ' bar-clear' : ''}`}>
+    <footer className={`bg-[#0B2B24] text-white pt-16 sm:pt-20 pb-0${showBar ? ' bar-clear' : ''}`}>
       <div className="container-x">
         {/* Big editorial sign-off */}
         {/* <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 sm:pb-12 border-b border-white/10">
@@ -172,14 +172,14 @@ export default function Footer() {
       <div className={`sticky-mobile${showBar ? ' show' : ''}`} role="navigation" aria-label="Quick contact" inert={!showBar}>
         <a
           href="tel:+919747405236"
-          className="flex-1 flex items-center justify-center gap-2 h-[48px] rounded-full text-xs font-semibold border border-[#c9d9d3] text-[#141311] bg-white transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 h-[48px] rounded-full text-xs font-semibold border border-[#B7D8CD] text-[#141311] bg-white transition-colors"
           aria-label="Call White Dental Clinic"
         >
           <Phone size={14} strokeWidth={1.75} aria-hidden="true" /> Call
         </a>
         <a
           href="https://wa.me/919747405236?text=Hello%20White%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment."
-          className="flex-1 flex items-center justify-center gap-2 h-[48px] rounded-full text-xs font-semibold bg-[#141311] text-white transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 h-[48px] rounded-full text-xs font-semibold bg-[#037463] text-white transition-colors"
           aria-label="WhatsApp White Dental Clinic to book an appointment"
         >
           WhatsApp / Book

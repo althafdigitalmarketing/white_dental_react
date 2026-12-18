@@ -74,9 +74,9 @@ export default function About() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute top-6 right-[3%] bg-[#141311] text-white px-5 py-4 rounded-[15px] shadow-[0_22px_70px_rgba(22,63,67,.09)]">
+              <div className="absolute top-6 right-[3%] bg-[#0B2B24] text-white px-5 py-4 rounded-[15px] shadow-[0_22px_70px_rgba(22,63,67,.09)]">
                 <b className="block text-[27px] ">Since 2004</b>
-                <small className="text-[10px] text-[#adc5bd] tracking-[0.1em]">CARING FOR SMILES</small>
+                <small className="text-[10px] text-[#A9CFC2] tracking-[0.1em]">CARING FOR SMILES</small>
               </div>
             </div>
           </div>
@@ -85,12 +85,12 @@ export default function About() {
             <h2 className="leading-[1.1] mb-4 font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
               More Than Dental Care.<br />A Commitment to Your Smile.
             </h2>
-            <p className="text-[#56645f] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
-            <p className="text-[#56645f] leading-[1.85] mb-6 text-[14px] sm:text-[15px]">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
+            <p className="text-[#4F665F] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
+            <p className="text-[#4F665F] leading-[1.85] mb-6 text-[14px] sm:text-[15px]">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6 sm:mb-7">
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
                 <div key={p} className="flex gap-2 items-start text-[12px] sm:text-[13px] font-bold">
-                  <Check size={16} strokeWidth={2.5} className="text-[#1f5f56] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
+                  <Check size={16} strokeWidth={2.5} className="text-[#037463] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
                 </div>
               ))}
             </div>
@@ -104,22 +104,22 @@ export default function About() {
       </section>
 
       {/* MISSION & VALUES */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f2f6f4]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F2FAF7]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[620px] mx-auto reveal">
             <h2 className="leading-[1.1] font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
-            <p className="text-[#56645f] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
+            <p className="text-[#4F665F] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mt-9 sm:mt-11">
             {missionCards.map((m, i) => (
               <div
                 key={m.title}
-                className="bg-white border border-[#d9e5e0] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
+                className="bg-white border border-[#CCE3DB] rounded-[20px] p-6 sm:p-8 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_70px_rgba(22,63,67,.09)] reveal"
                 style={{ '--d': `${i * 0.09}s` }}
               >
-                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#eaf2ef] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#1f5f56]" /></div>
+                <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#E3F2ED] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#037463]" /></div>
                 <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{m.title}</h3>
-                <p className="text-[13px] text-[#56645f] leading-[1.75] m-0">{m.desc}</p>
+                <p className="text-[13px] text-[#4F665F] leading-[1.75] m-0">{m.desc}</p>
               </div>
             ))}
           </div>
@@ -132,7 +132,7 @@ export default function About() {
 
           {/* Portrait with glass overlays */}
           <div className="relative reveal max-w-[450px] w-full mx-auto lg:mx-0">
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#eaf2ef]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#E3F2ED]">
               <img
                 src={smilingPatient}
                 alt="Happy patient at White Dental Clinic"
@@ -144,13 +144,13 @@ export default function About() {
 
               {/* Glass icon chip — always legible over the photo */}
               <div
-                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#0f1c19]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
+                className="absolute right-5 top-5 w-11 h-11 rounded-full border border-white/20 bg-[#0B2B24]/65 backdrop-blur-md grid place-items-center text-white shadow-[0_8px_24px_rgba(10,11,13,0.25)]"
                 aria-hidden="true"
               >
                 <Award size={19} strokeWidth={1.5} />
               </div>
 
-              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0f1c19]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B2B24]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 Patient-first care
               </div>
@@ -166,7 +166,7 @@ export default function About() {
                 highlight="First."
                 className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.04] tracking-[-0.035em] font-medium"
               />
-              <p className="text-[#56645f] max-w-[560px] leading-[1.85] mt-5 text-[14px] sm:text-[15px]">
+              <p className="text-[#4F665F] max-w-[560px] leading-[1.85] mt-5 text-[14px] sm:text-[15px]">
                 We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.
               </p>
             </div>
@@ -175,19 +175,19 @@ export default function About() {
               {whyPoints.map((item, i) => (
                 <div
                   key={item.title}
-                  className="reveal group h-full flex flex-col bg-[#f2f6f4] border border-transparent hover:border-[#c9d9d3] rounded-[20px] p-5 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_44px_rgba(20,21,24,0.07)]"
+                  className="reveal group h-full flex flex-col bg-[#F2FAF7] border border-transparent hover:border-[#B7D8CD] rounded-[20px] p-5 sm:p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_18px_44px_rgba(20,21,24,0.07)]"
                   style={{ '--d': `${i * 0.07}s` }}
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-[#d9e5e0] grid place-items-center transition-all duration-300 group-hover:bg-[#141311] group-hover:border-[#141311]" aria-hidden="true">
-                      <item.icon size={19} strokeWidth={1.6} className="text-[#1f5f56] transition-colors duration-300 group-hover:text-white" />
+                    <div className="w-10 h-10 rounded-xl bg-white border border-[#CCE3DB] grid place-items-center transition-all duration-300 group-hover:bg-[#037463] group-hover:border-[#037463]" aria-hidden="true">
+                      <item.icon size={19} strokeWidth={1.6} className="text-[#037463] transition-colors duration-300 group-hover:text-white" />
                     </div>
-                    <span className="font-serif italic text-[17px] leading-none text-[#5c6a66]">
+                    <span className="font-serif italic text-[17px] leading-none text-[#526861]">
                       ({String(i + 1).padStart(2, '0')})
                     </span>
                   </div>
                   <h3 className="text-[15.5px] sm:text-[16px] font-medium tracking-[-0.015em] mb-1.5">{item.title}</h3>
-                  <p className="text-[13px] text-[#56645f] leading-[1.65] m-0">{item.desc}</p>
+                  <p className="text-[13px] text-[#4F665F] leading-[1.65] m-0">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -196,7 +196,7 @@ export default function About() {
       </section>
 
       {/* STATS — neat aligned grid */}
-      <section className="bg-[#0f1c19] text-white py-12 sm:py-16" aria-label="Clinic statistics">
+      <section className="bg-[#0B2B24] text-white py-12 sm:py-16" aria-label="Clinic statistics">
         <div className="container-x">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-[20px] overflow-hidden">
             {[
@@ -209,7 +209,7 @@ export default function About() {
               return (
                 <div
                   key={label}
-                  className="reveal bg-[#0f1c19] px-5 sm:px-7 py-6 sm:py-8"
+                  className="reveal bg-[#0B2B24] px-5 sm:px-7 py-6 sm:py-8"
                   style={{ '--d': `${i * 0.07}s` }}
                 >
                   <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-white/65 mb-4">

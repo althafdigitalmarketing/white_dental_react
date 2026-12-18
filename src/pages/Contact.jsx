@@ -21,7 +21,7 @@ export default function Contact() {
       <ContactWithGlobe />
 
       {/* Map */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#f2f6f4]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F2FAF7]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="mb-6 sm:mb-8 reveal">
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
@@ -57,26 +57,26 @@ export default function Contact() {
                   ['Emergency', '+91 97474 05236'],
                 ].map(([day, time]) => (
                   <tr key={day}>
-                    <td className="py-3.5 border-b border-[#d9e5e0] text-[14px]">{day}</td>
-                    <td className="py-3.5 border-b border-[#d9e5e0] text-[14px] text-right font-semibold">{time}</td>
+                    <td className="py-3.5 border-b border-[#CCE3DB] text-[14px]">{day}</td>
+                    <td className="py-3.5 border-b border-[#CCE3DB] text-[14px] text-right font-semibold">{time}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-[13px] text-[#56645f] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
+            <p className="mt-4 text-[13px] text-[#4F665F] leading-[1.65]">Hours may vary. Please call or WhatsApp us to confirm before travelling.</p>
           </div>
           <div className="reveal">
             <h2 className="leading-[1.05] mt-4 font-medium tracking-[-0.03em]" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
               Emergency <span className="font-serif italic font-normal">contact.</span>
             </h2>
-            <div className="mt-5 bg-[#f2f6f4] border border-[#d9e5e0] rounded-[20px] p-6 sm:p-8 flex gap-4 sm:gap-5 items-start">
-              <div className="flex-shrink-0 mt-1 w-11 h-11 rounded-full bg-[#141311] text-white grid place-items-center" aria-hidden="true">
+            <div className="mt-5 bg-[#F2FAF7] border border-[#CCE3DB] rounded-[20px] p-6 sm:p-8 flex gap-4 sm:gap-5 items-start">
+              <div className="flex-shrink-0 mt-1 w-11 h-11 rounded-full bg-[#037463] text-white grid place-items-center" aria-hidden="true">
                 <Siren size={19} strokeWidth={1.5} />
               </div>
               <div>
                 <h3 className="text-[16px] sm:text-[17px] font-medium tracking-[-0.02em] text-[#141311] mb-2">Dental Emergency?</h3>
-                <p className="text-[13.5px] text-[#56645f] leading-[1.8] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
-                <p className="text-[13.5px] text-[#56645f] leading-[1.8] m-0">
+                <p className="text-[13.5px] text-[#4F665F] leading-[1.8] mb-3">If you are experiencing severe tooth pain, swelling, a knocked-out tooth or any other dental emergency, please contact us immediately.</p>
+                <p className="text-[13.5px] text-[#4F665F] leading-[1.8] m-0">
                   <strong className="font-semibold text-[#141311]">Call us:</strong>{' '}
                   <a href="tel:+919747405236" className="text-[#141311] font-semibold hover:underline">+91 97474 05236</a><br />
                   <strong className="font-semibold text-[#141311]">WhatsApp:</strong>{' '}

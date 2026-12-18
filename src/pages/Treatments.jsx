@@ -119,7 +119,7 @@ export default function Treatments() {
       />
 
       {/* Intro + treatment cards */}
-      <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-[#f2f6f4]">
+      <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-[#F2FAF7]">
         <div className="container-x">
           <div className="max-w-[720px] mx-auto text-center reveal">
             <AnimatedHeading
@@ -128,7 +128,7 @@ export default function Treatments() {
               highlight="smile."
               className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.06] tracking-[-0.035em] font-medium"
             />
-            <p className="text-[#56645f] leading-[1.85] text-[14px] sm:text-[15px] mt-4">
+            <p className="text-[#4F665F] leading-[1.85] text-[14px] sm:text-[15px] mt-4">
               Every smile has different needs. Explore our dental treatments designed to help you maintain oral health, address dental concerns and feel more confident about your smile.
             </p>
           </div>
@@ -143,9 +143,9 @@ export default function Treatments() {
                 <button
                   type="button"
                   onClick={() => setSelected({ ...t, number: i + 1 })}
-                  className="group h-full w-full text-left flex flex-col bg-white border border-[#d9e5e0] rounded-[24px] overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-[#b3c8c1] hover:shadow-[0_24px_60px_rgba(20,21,24,0.09)] cursor-pointer p-0"
+                  className="group h-full w-full text-left flex flex-col bg-white border border-[#CCE3DB] rounded-[24px] overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-[#9BC5B7] hover:shadow-[0_24px_60px_rgba(20,21,24,0.09)] cursor-pointer p-0"
                 >
-                  <div className="relative overflow-hidden aspect-[4/3] w-full bg-[#eaf2ef]">
+                  <div className="relative overflow-hidden aspect-[4/3] w-full bg-[#E3F2ED]">
                     <img
                       src={t.img}
                       alt=""
@@ -166,12 +166,12 @@ export default function Treatments() {
                     <h3 className="text-[20px] sm:text-[22px] leading-[1.12] tracking-[-0.025em] font-medium m-0">
                       <CardTitle title={t.title} />
                     </h3>
-                    <p className="text-[#56645f] text-[13.5px] leading-[1.75] mt-3 mb-6 flex-1">
+                    <p className="text-[#4F665F] text-[13.5px] leading-[1.75] mt-3 mb-6 flex-1">
                       {t.desc}
                     </p>
-                    <span className="flex items-center justify-between pt-4 border-t border-[#d9e5e0] text-[12px] font-semibold tracking-[-0.01em] text-[#141311]">
+                    <span className="flex items-center justify-between pt-4 border-t border-[#CCE3DB] text-[12px] font-semibold tracking-[-0.01em] text-[#141311]">
                       View details
-                      <span className="w-8 h-8 rounded-full border border-[#c9d9d3] grid place-items-center transition-all duration-300 group-hover:bg-[#141311] group-hover:border-[#141311] group-hover:text-white group-hover:rotate-45">
+                      <span className="w-8 h-8 rounded-full border border-[#B7D8CD] grid place-items-center transition-all duration-300 group-hover:bg-[#037463] group-hover:border-[#037463] group-hover:text-white group-hover:rotate-45">
                         <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </span>
                     </span>

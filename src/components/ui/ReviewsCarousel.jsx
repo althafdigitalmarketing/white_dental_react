@@ -20,7 +20,7 @@ const slideCls =
   'min-w-0 shrink-0 grow-0 basis-full sm:basis-[calc(50%_-_10px)] lg:basis-[calc(33.333%_-_13.333px)]'
 
 const arrowCls =
-  'w-11 h-11 rounded-full bg-transparent border border-[#c9d9d3] text-[#141311] grid place-items-center cursor-pointer hover:bg-[#141311] hover:border-[#141311] hover:text-white transition-all duration-300 flex-shrink-0'
+  'w-11 h-11 rounded-full bg-transparent border border-[#B7D8CD] text-[#141311] grid place-items-center cursor-pointer hover:bg-[#037463] hover:border-[#037463] hover:text-white transition-all duration-300 flex-shrink-0'
 
 export default function ReviewsCarousel() {
   const reducedMotion =
@@ -114,7 +114,7 @@ export default function ReviewsCarousel() {
               <span
                 aria-hidden="true"
                 className={`block w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                  i === selected ? 'bg-[#141311] scale-150' : 'bg-[#b3c8c1]'
+                  i === selected ? 'bg-[#037463] scale-150' : 'bg-[#9BC5B7]'
                 }`}
               />
             </button>

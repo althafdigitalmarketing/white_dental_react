@@ -38,7 +38,7 @@ export default function TreatmentsShowcase() {
   }
 
   return (
-    <section className="section-py bg-[#0d1a17] text-white" aria-label="Our treatments">
+    <section className="section-py bg-[#08211C] text-white" aria-label="Our treatments">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
@@ -58,7 +58,7 @@ export default function TreatmentsShowcase() {
             className="group self-start lg:self-auto inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97] whitespace-nowrap"
           >
             View All Treatments
-            <span className="w-8 h-8 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+            <span className="w-8 h-8 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </span>
           </Link>
@@ -127,7 +127,7 @@ export default function TreatmentsShowcase() {
                         }`}
                       >
                         {/* Mobile inline image */}
-                        <div className="lg:hidden mb-5 overflow-hidden rounded-[20px] aspect-[16/10] bg-[#14241f]">
+                        <div className="lg:hidden mb-5 overflow-hidden rounded-[20px] aspect-[16/10] bg-[#12332B]">
                           <img
                             src={t.image}
                             alt={t.title}
@@ -148,7 +148,7 @@ export default function TreatmentsShowcase() {
                             className="group inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                           >
                             Book Appointment
-                            <span className="w-7 h-7 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                            <span className="w-7 h-7 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                               <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
                             </span>
                           </Link>
@@ -170,7 +170,7 @@ export default function TreatmentsShowcase() {
 
           {/* Sticky image preview — desktop */}
           <div className="hidden lg:block lg:sticky lg:top-28 reveal" style={{ '--d': '0.12s' }}>
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#14241f]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] bg-[#12332B]">
               {treatments.map((t, i) => (
                 <img
                   key={t.id}

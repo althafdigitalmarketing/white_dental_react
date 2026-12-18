@@ -6,7 +6,7 @@ import { clinicEmail, clinicPhone, clinicPhoneHref } from '@/data/site'
 const LAST_UPDATED = '18 December 2026'
 
 const h2Cls = 'text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em] text-[#141311] mb-2.5'
-const pCls = 'text-[#4e5c58] leading-[1.85] text-[14px] sm:text-[15px] m-0'
+const pCls = 'text-[#465C56] leading-[1.85] text-[14px] sm:text-[15px] m-0'
 
 export default function Privacy() {
   return (
@@ -107,17 +107,17 @@ export default function Privacy() {
                 </p>
                 <ul className="list-none m-0 p-0 grid gap-2.5">
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Mail size={15} strokeWidth={1.75} className="text-[#1f5f56] flex-shrink-0" aria-hidden="true" />
+                    <Mail size={15} strokeWidth={1.75} className="text-[#037463] flex-shrink-0" aria-hidden="true" />
                     <a href={`mailto:${clinicEmail}`} className="text-[#141311] font-semibold hover:underline break-all">{clinicEmail}</a>
                   </li>
                   <li className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Phone size={15} strokeWidth={1.75} className="text-[#1f5f56] flex-shrink-0" aria-hidden="true" />
+                    <Phone size={15} strokeWidth={1.75} className="text-[#037463] flex-shrink-0" aria-hidden="true" />
                     <a href={clinicPhoneHref} className="text-[#141311] font-semibold hover:underline">{clinicPhone}</a>
                   </li>
                 </ul>
               </div>
 
-              <div className="border-t border-[#d9e5e0] pt-6 text-[13px] text-[#5c6a66]">
+              <div className="border-t border-[#CCE3DB] pt-6 text-[13px] text-[#526861]">
                 Last updated: {LAST_UPDATED}
               </div>
 

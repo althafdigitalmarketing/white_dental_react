@@ -7,7 +7,7 @@ const Accordion = AccordionPrimitive.Root
 const AccordionItem = ({ className, ...props }) => (
   <AccordionPrimitive.Item
     className={cn(
-      'border-b border-[#d9e5e0] transition-colors duration-300',
+      'border-b border-[#CCE3DB] transition-colors duration-300',
       className
     )}
     {...props}
@@ -24,7 +24,7 @@ const AccordionTrigger = ({ className, children, ...props }) => (
       {...props}
     >
       {children}
-      <span className="w-9 h-9 rounded-full border border-[#c9d9d3] grid place-items-center flex-shrink-0 transition-all duration-300 group-hover:bg-[#141311] group-hover:border-[#141311] group-hover:text-white">
+      <span className="w-9 h-9 rounded-full border border-[#B7D8CD] grid place-items-center flex-shrink-0 transition-all duration-300 group-hover:bg-[#037463] group-hover:border-[#037463] group-hover:text-white">
         <Plus
           size={17}
           strokeWidth={1.5}

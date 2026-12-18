@@ -636,9 +636,9 @@ const FormDots = React.forwardRef(
 FormDots.displayName = "FormDots";
 
 const inputCls =
-  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#141311] placeholder:text-[#5c6a66] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#141311]/60 focus:ring-2 focus:ring-[#141311]/10 transition-all duration-200 min-h-[44px]";
+  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#141311] placeholder:text-[#526861] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#037463]/60 focus:ring-2 focus:ring-[#141311]/10 transition-all duration-200 min-h-[44px]";
 const labelCls =
-  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#52605c]";
+  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A6059]";
 const glassDark = "glass-card-dark";
 const glassLight = "glass-card-light";
 
@@ -738,7 +738,7 @@ export default function ContactWithGlobe({
       className={cn("relative w-full overflow-hidden py-14 sm:py-20 lg:py-24", className)}
       style={{
         background:
-          "linear-gradient(140deg, #f6faf8 0%, #e9f1ee 45%, #dfeae5 100%)",
+          "linear-gradient(140deg, #F5FBF9 0%, #E8F5F0 45%, #D5EBE3 100%)",
       }}
     >
       {/* Soft ambient light blobs behind the glass panels */}
@@ -811,12 +811,12 @@ export default function ContactWithGlobe({
             className="text-[length:clamp(32px,4.6vw,60px)] leading-[1.03] tracking-[-0.035em] font-medium text-[#141311] m-0"
           >
             {titleWords.join(" ")}{" "}
-            <span className="font-serif italic font-normal">{lastWord}</span>
+            <span className="font-serif italic font-normal text-[#037463]">{lastWord}</span>
           </motion.h2>
 
           <motion.p
             {...revealProps(0.16, 14)}
-            className="text-[14px] sm:text-[15px] leading-[1.8] text-[#56645f] max-w-[500px] m-0"
+            className="text-[14px] sm:text-[15px] leading-[1.8] text-[#4F665F] max-w-[500px] m-0"
           >
             {description}
           </motion.p>
@@ -918,7 +918,7 @@ export default function ContactWithGlobe({
             {/* Soft floor shadow — makes the card feel lifted above the background */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-8 right-8 -bottom-5 h-10 rounded-[50%] bg-[#141311]/30 blur-2xl"
+              className="pointer-events-none absolute left-8 right-8 -bottom-5 h-10 rounded-[50%] bg-[#0B2B24]/30 blur-2xl"
             />
 
             <motion.div
@@ -936,12 +936,12 @@ export default function ContactWithGlobe({
                 <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-[#141311] mb-1 m-0">
                   Request an appointment
                 </h3>
-                <p className="text-[13px] text-[#4e5c58] leading-[1.6] m-0">
+                <p className="text-[13px] text-[#465C56] leading-[1.6] m-0">
                   Fill in your details below and our team will contact you to confirm your appointment.
                 </p>
               </div>
 
-              <FormDots className="text-[#6f8c84]" />
+              <FormDots className="text-[#62857B]" />
 
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={handleSubmit}>
                 <label className="sm:col-span-2 flex flex-col gap-2">
@@ -1038,7 +1038,7 @@ export default function ContactWithGlobe({
                   aria-hidden="true"
                 />
 
-                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#1f5f56] cursor-pointer">
+                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#037463] cursor-pointer">
                   <input
                     type="checkbox"
                     name="consent"
@@ -1097,7 +1097,7 @@ export default function ContactWithGlobe({
                   </Button>
                 </div>
 
-                <p className="sm:col-span-2 text-[11px] text-[#52605c] text-center m-0">
+                <p className="sm:col-span-2 text-[11px] text-[#4A6059] text-center m-0">
                   Submitting this form does not confirm an appointment. 
                 </p>
               </form>

@@ -89,7 +89,7 @@ export default function Home() {
       {/* ── HERO ──────────────────────────────────────────── */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden h-[100svh] min-h-[660px] max-h-[1040px] bg-[#0f1c19]"
+        className="relative overflow-hidden h-[100svh] min-h-[660px] max-h-[1040px] bg-[#0B2B24]"
         aria-label="Hero"
       >
         {/* Instant blurred preview while the full image streams in */}
@@ -121,11 +121,11 @@ export default function Home() {
 
         {/* Cinematic scrims */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,22,18,0.92)_0%,rgba(8,22,18,0.44)_46%,rgba(8,22,18,0.28)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,34,28,0.92)_0%,rgba(7,34,28,0.44)_46%,rgba(7,34,28,0.28)_100%)]"
           aria-hidden="true"
         />
         <div
-          className="hidden lg:block absolute inset-0 bg-[linear-gradient(to_right,rgba(8,22,18,0.80)_0%,rgba(8,22,18,0.46)_42%,rgba(8,22,18,0.10)_68%,transparent_100%)]"
+          className="hidden lg:block absolute inset-0 bg-[linear-gradient(to_right,rgba(7,34,28,0.82)_0%,rgba(7,34,28,0.48)_42%,rgba(7,34,28,0.10)_68%,transparent_100%)]"
           aria-hidden="true"
         />
 
@@ -148,7 +148,7 @@ export default function Home() {
                   className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-white text-[#141311] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                 >
                   Book an Appointment
-                  <span className="w-9 h-9 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                  <span className="w-9 h-9 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
@@ -185,7 +185,7 @@ export default function Home() {
       {/* ── CLINIC HIGHLIGHTS — floating glass bar below the hero ── */}
       <section className="relative z-20 bg-white pt-7 sm:pt-9 lg:pt-11" aria-label="Clinic highlights">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/15 bg-[#0d1a17]/80 backdrop-blur-2xl shadow-[0_32px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.14)]">
+          <div className="reveal relative overflow-hidden rounded-[24px] sm:rounded-[28px] border border-white/15 bg-[#08211C]/80 backdrop-blur-2xl shadow-[0_32px_90px_rgba(10,11,13,0.32),inset_0_1px_0_rgba(255,255,255,0.14)]">
             {/* Top glass sheen */}
             <div
               aria-hidden="true"
@@ -235,7 +235,7 @@ export default function Home() {
 
           {/* Image */}
           <div className="relative reveal">
-            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] max-h-[660px] bg-[#eaf2ef]">
+            <div className="relative overflow-hidden rounded-[28px] aspect-[4/5] max-h-[660px] bg-[#E3F2ED]">
               <img
                 src={clinicImg}
                 alt="White Dental Clinic interior"
@@ -244,11 +244,11 @@ export default function Home() {
                 className="media-zoom w-full h-full object-cover"
               />
             </div>
-            <div className="absolute right-4 bottom-4 sm:-right-5 sm:bottom-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#141311] text-white flex flex-col items-center justify-center text-center shadow-[0_20px_50px_rgba(20,21,24,0.25)]">
+            <div className="absolute right-4 bottom-4 sm:-right-5 sm:bottom-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#0B2B24] text-white flex flex-col items-center justify-center text-center shadow-[0_20px_50px_rgba(20,21,24,0.25)]">
               <span className="text-[9px] tracking-[0.24em] uppercase text-white/65">Since</span>
               <span className="font-serif italic text-[32px] sm:text-[40px] leading-none mt-1">2004</span>
             </div>
-            <div className="hidden sm:flex absolute -top-4 -left-4 w-16 h-16 rounded-full border border-[#c9d9d3] bg-white items-center justify-center text-[#141311]" aria-hidden="true">
+            <div className="hidden sm:flex absolute -top-4 -left-4 w-16 h-16 rounded-full border border-[#B7D8CD] bg-white items-center justify-center text-[#141311]" aria-hidden="true">
               <Plus size={22} strokeWidth={1.25} />
             </div>
           </div>
@@ -261,16 +261,16 @@ export default function Home() {
               highlight="exceptional"
               className="text-[length:clamp(28px,3.2vw,46px)] leading-[1.14] tracking-[-0.03em] font-medium"
             />
-            <p className="reveal mt-6 text-[#56645f] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.1s' }}>
+            <p className="reveal mt-6 text-[#4F665F] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.1s' }}>
               We offer top-tier dental care in a welcoming space, using advanced technology for tailored treatments that prioritize your smile.
             </p>
-            <p className="reveal mt-4 text-[#56645f] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.16s' }}>
+            <p className="reveal mt-4 text-[#4F665F] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.16s' }}>
               From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable options. Because every smile is different, every patient deserves attention that feels personal.
             </p>
 
             <div className="reveal grid sm:grid-cols-2 gap-x-6 gap-y-0 mt-8 mb-9" style={{ '--d': '0.22s' }}>
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
-                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#d9e5e0] text-[13px] font-medium tracking-[-0.01em]">
+                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#CCE3DB] text-[13px] font-medium tracking-[-0.01em]">
                   <span className="font-serif italic text-[#037463] text-[17px] leading-none" aria-hidden="true">+</span>
                   {p}
                 </div>
@@ -287,7 +287,7 @@ export default function Home() {
       {/* ── STATS — premium floating dark panel ───────────── */}
       <section className="bg-white py-12 sm:py-16 lg:py-20" aria-label="Clinic statistics">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0f1c19] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0B2B24] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.55)]">
             {/* Ambient sheen */}
             <div
               aria-hidden="true"
@@ -355,16 +355,16 @@ export default function Home() {
                 className="section-heading"
               />
             </div>
-            <p className="text-[#56645f] max-w-[320px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
+            <p className="text-[#4F665F] max-w-[320px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
               We make the process simple, clear and stress-free from first contact to final treatment.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
             {steps.map((s, i) => (
-              <div key={s.num} className="reveal border-t border-[#141311]/15 pt-6" style={{ '--d': `${i * 0.08}s` }}>
-                <span className="font-serif italic text-[26px] leading-none text-[#56645f]">{s.num}</span>
+              <div key={s.num} className="reveal border-t border-[#037463]/15 pt-6" style={{ '--d': `${i * 0.08}s` }}>
+                <span className="font-serif italic text-[26px] leading-none text-[#4F665F]">{s.num}</span>
                 <h3 className="text-[17px] font-medium tracking-[-0.02em] mt-4 mb-2.5">{s.title}</h3>
-                <p className="text-[13.5px] leading-[1.8] text-[#56645f] m-0">{s.desc}</p>
+                <p className="text-[13.5px] leading-[1.8] text-[#4F665F] m-0">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -372,7 +372,7 @@ export default function Home() {
       </section>
 
       {/* ── BEFORE / AFTER ────────────────────────────────── */}
-      <section className="section-py bg-[#f2f6f4]">
+      <section className="section-py bg-[#F2FAF7]">
         <div className="container-x">
           <div className="text-center reveal">
             <AnimatedHeading
@@ -381,7 +381,7 @@ export default function Home() {
               highlight="difference"
               className="section-heading"
             />
-            <p className="text-[#56645f] max-w-[520px] mx-auto leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] max-w-[520px] mx-auto leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
               Slide to compare before and after treatment results.
             </p>
           </div>
@@ -437,7 +437,7 @@ export default function Home() {
           <ReviewsCarousel />
           {googleRating != null && googleReviewCount != null && (
             <div className="text-center mt-7">
-              <span className="inline-flex items-center gap-2 border border-[#d9e5e0] text-[#141311] font-medium text-[12px] px-4 py-2.5 rounded-full">
+              <span className="inline-flex items-center gap-2 border border-[#CCE3DB] text-[#141311] font-medium text-[12px] px-4 py-2.5 rounded-full">
                 <Star size={13} fill="#037463" strokeWidth={0} aria-hidden="true" />
                 {googleRating} Google Rating · {googleReviewCount} Reviews
               </span>
@@ -447,7 +447,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ + QUICK CONTACT ───────────────────────────── */}
-      <section className="section-py bg-[#f2f6f4]">
+      <section className="section-py bg-[#F2FAF7]">
         <div className="container-x grid lg:grid-cols-[0.85fr_1.15fr] gap-10 sm:gap-16 items-start">
 
           {/* Quick contact */}
@@ -458,10 +458,10 @@ export default function Home() {
               highlight="touch."
               className="section-heading"
             />
-            <p className="text-[#56645f] leading-[1.8] mt-4 text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.08s' }}>
+            <p className="text-[#4F665F] leading-[1.8] mt-4 text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.08s' }}>
               Have a question or ready to book? Our team is happy to help you take the first step.
             </p>
-            <div className="mt-8 sm:mt-10 p-7 sm:p-9 bg-[#141311] text-white rounded-[24px] reveal" style={{ '--d': '0.14s' }}>
+            <div className="mt-8 sm:mt-10 p-7 sm:p-9 bg-[#0B2B24] text-white rounded-[24px] reveal" style={{ '--d': '0.14s' }}>
               <h3 className="text-[19px] font-medium tracking-[-0.02em] mb-4">Contact us directly</h3>
               <div className="grid gap-3.5 text-[14px] text-white/60">
                 <a href="tel:+919747405236" className="flex items-start gap-3 hover:text-white transition-colors">
@@ -482,7 +482,7 @@ export default function Home() {
                 className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
               >
                 Book Appointment
-                <span className="w-8 h-8 rounded-full bg-[#141311] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
+                <span className="w-8 h-8 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </span>
               </Link>
@@ -498,7 +498,7 @@ export default function Home() {
             />
             <div className="reveal" style={{ '--d': '0.08s' }}>
               {faqs.map((f, i) => (
-                <div key={i} className="border-b border-[#c9d9d3]">
+                <div key={i} className="border-b border-[#B7D8CD]">
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     aria-expanded={openFaq === i}
@@ -506,14 +506,14 @@ export default function Home() {
                   >
                     <span>{f.q}</span>
                     <span
-                      className={`w-8 h-8 rounded-full border border-[#b9cdc6] grid place-items-center flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45 bg-[#141311] border-[#141311] text-white' : ''}`}
+                      className={`w-8 h-8 rounded-full border border-[#A6CEC1] grid place-items-center flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45 bg-[#037463] border-[#037463] text-white' : ''}`}
                       aria-hidden="true"
                     >
                       <Plus size={15} strokeWidth={1.5} />
                     </span>
                   </button>
                   {openFaq === i && (
-                    <div className="pr-8 pb-6 text-[13.5px] sm:text-[14px] text-[#56645f] leading-[1.85] max-w-[620px]">{f.a}</div>
+                    <div className="pr-8 pb-6 text-[13.5px] sm:text-[14px] text-[#4F665F] leading-[1.85] max-w-[620px]">{f.a}</div>
                   )}
                 </div>
               ))}

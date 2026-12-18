@@ -36,11 +36,11 @@ export default function Testimonials() {
           <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
             What our patients say.
           </h2>
-          <p className="text-[#56645f] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">
+          <p className="text-[#4F665F] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">
             We're proud of the trust our patients place in us. Here's what some of them have shared about their experience.
           </p>
           {googleRating != null && googleReviewCount != null && (
-            <div className="inline-flex items-center gap-2.5 mt-6 sm:mt-7 bg-[#eaf2ef] text-[#1f5f56] font-bold text-[13px] px-4 sm:px-5 py-3 rounded-full">
+            <div className="inline-flex items-center gap-2.5 mt-6 sm:mt-7 bg-[#E3F2ED] text-[#037463] font-bold text-[13px] px-4 sm:px-5 py-3 rounded-full">
               <span className="flex gap-0.5" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map(i => (
                   <Star key={i} size={14} fill="#037463" strokeWidth={0} className="text-[#037463]" />
@@ -60,9 +60,9 @@ export default function Testimonials() {
       </section>
 
       {/* Highlights — premium floating dark panel */}
-      <section className="bg-[#f2f6f4] py-12 sm:py-16 lg:py-20" aria-label="Review highlights">
+      <section className="bg-[#F2FAF7] py-12 sm:py-16 lg:py-20" aria-label="Review highlights">
         <div className="container-x">
-          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0f1c19] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.45)]">
+          <div className="reveal relative overflow-hidden rounded-[28px] sm:rounded-[36px] border border-white/10 bg-[#0B2B24] shadow-[0_44px_110px_-30px_rgba(10,11,13,0.45)]">
             {/* Ambient sheen */}
             <div
               aria-hidden="true"
@@ -98,9 +98,9 @@ export default function Testimonials() {
                     {h.star && (
                       <Star
                         size={22}
-                        fill="#6fd6c2"
+                        fill="#7FE3CE"
                         strokeWidth={0}
-                        className="text-[#6fd6c2] -mt-1 flex-shrink-0"
+                        className="text-[#7FE3CE] -mt-1 flex-shrink-0"
                         aria-hidden="true"
                       />
                     )}
@@ -126,7 +126,7 @@ export default function Testimonials() {
         <section className="py-14 sm:py-24 bg-white">
           <div className="w-[min(760px,92%)] mx-auto text-center reveal">
             <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(26px, 3.5vw, 44px)' }}>Had a great visit?</h2>
-            <p className="text-[#56645f] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">
               We'd love to hear about your experience. Leave us a review on Google and help others discover trusted dental care in Thiruvananthapuram.
             </p>
             <Button variant="primary" asChild className="min-h-[52px]">
