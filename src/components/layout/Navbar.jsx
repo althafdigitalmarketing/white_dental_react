@@ -5,7 +5,7 @@ import logo from '@/assets/logo.svg'
 
 const navLinks = [
   { label: 'About', to: '/about' },
-  // { label: 'Team', to: '/#team' },
+  { label: 'Our Doctors', to: '/#team' },
   { label: 'Treatments', to: '/treatments' },
   { label: 'Why Us', to: '/why-us' },
   { label: 'Gallery', to: '/gallery' },

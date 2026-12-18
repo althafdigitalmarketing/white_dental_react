@@ -34,10 +34,10 @@ export default function Gallery() {
       <section className="pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 bg-white">
         <div className="container-x">
           <div className="reveal max-w-[640px]">
-            <h2 className="leading-[1.05] tracking-[-0.03em] font-medium" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
+            <h2 className="type-h2">
               A Space Designed for <span className="font-serif italic font-normal">Comfort.</span>
             </h2>
-            <p className="text-[#4F665F] max-w-[570px] leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] max-w-[570px] leading-[1.8] mt-4 type-body">
               Take a closer look at our clinic, treatment spaces and the facilities designed to support your dental care.
             </p>
           </div>
@@ -98,7 +98,7 @@ export default function Gallery() {
       <CtaBanner
         title="Your best smile is waiting."
         subtitle="Let our team create a treatment plan designed just for you."
-        btnLabel="Book a Consultation"
+        btnLabel="Book an Appointment"
       />
     </>
   )

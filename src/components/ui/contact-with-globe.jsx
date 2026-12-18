@@ -636,9 +636,9 @@ const FormDots = React.forwardRef(
 FormDots.displayName = "FormDots";
 
 const inputCls =
-  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 text-[13.5px] text-[#141311] placeholder:text-[#526861] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#037463]/60 focus:ring-2 focus:ring-[#141311]/10 transition-all duration-200 min-h-[44px]";
+  "w-full bg-white/55 border border-white/80 rounded-xl px-4 py-2.5 type-body text-[#141311] placeholder:text-[#526861] outline-none shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus:bg-white/85 focus:border-[#037463]/60 focus:ring-2 focus:ring-[#141311]/10 transition-all duration-200 min-h-[44px]";
 const labelCls =
-  "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#4A6059]";
+  "type-label text-[#4A6059]";
 const glassDark = "glass-card-dark";
 const glassLight = "glass-card-light";
 
@@ -808,7 +808,7 @@ export default function ContactWithGlobe({
         <div className="flex flex-col items-center text-center gap-5 mb-10 sm:mb-14">
           <motion.h2
             {...revealProps(0.08, 14)}
-            className="text-[length:clamp(32px,4.6vw,60px)] leading-[1.03] tracking-[-0.035em] font-medium text-[#141311] m-0"
+            className="type-h2 leading-[1.03] tracking-[-0.035em] font-medium text-[#141311] m-0"
           >
             {titleWords.join(" ")}{" "}
             <span className="font-serif italic font-normal text-[#037463]">{lastWord}</span>
@@ -816,7 +816,7 @@ export default function ContactWithGlobe({
 
           <motion.p
             {...revealProps(0.16, 14)}
-            className="text-[14px] sm:text-[15px] leading-[1.8] text-[#4F665F] max-w-[500px] m-0"
+            className="type-body leading-[1.8] text-[#4F665F] max-w-[500px] m-0"
           >
             {description}
           </motion.p>
@@ -829,10 +829,10 @@ export default function ContactWithGlobe({
             className={`${glassDark} flex flex-col gap-6 min-w-0 p-6 sm:p-8`}
           >
             <div className="flex flex-col gap-1.5">
-              <h3 className="text-[20px] font-medium tracking-[-0.02em] text-white m-0">
+              <h3 className="type-h3 text-white m-0">
                 Get in touch
               </h3>
-              <p className="text-[13.5px] text-white/55 leading-[1.75] max-w-[320px] m-0">
+              <p className="type-body text-white/55 max-w-[320px] m-0">
                 Reach out via any channel below. We typically reply within one business day.
               </p>
             </div>
@@ -852,7 +852,7 @@ export default function ContactWithGlobe({
                         viewport: { once: true },
                         transition: { duration: 0.5, delay: 0.15 + i * 0.08, ease: smoothEase },
                       })}
-                  className="group flex items-center gap-3 w-full rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-all duration-300 hover:bg-white/[0.14] hover:border-white/30 hover:text-white hover:-translate-y-0.5"
+                  className="group flex items-center gap-3 w-full rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl px-4 py-3 type-body text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-all duration-300 hover:bg-white/[0.14] hover:border-white/30 hover:text-white hover:-translate-y-0.5"
                 >
                   <span className="w-9 h-9 rounded-xl bg-white/[0.12] border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] group-hover:bg-white group-hover:border-white flex items-center justify-center shrink-0 transition-all duration-300">
                     <Icon className="w-4 h-4 text-white/80 group-hover:text-[#141311] transition-colors duration-300" />
@@ -866,7 +866,7 @@ export default function ContactWithGlobe({
                   />
                 </motion.a>
               ))}
-              <div className="flex items-center gap-3 w-full rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-xl px-4 py-3 text-[13.5px] font-medium text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <div className="flex items-center gap-3 w-full rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-xl px-4 py-3 type-body text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
                 <span className="w-9 h-9 rounded-xl bg-white/[0.10] border border-white/12 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 text-white/75" />
                 </span>
@@ -901,7 +901,7 @@ export default function ContactWithGlobe({
                 enableInteraction={false}
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgba(7,22,18,0.72)_10%,transparent)]" />
-              <div className="absolute left-4 bottom-4 flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] uppercase text-white/60">
+              <div className="absolute left-4 bottom-4 flex items-center gap-2 type-label text-white/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" aria-hidden="true" />
                 Thiruvananthapuram · Kerala
               </div>
@@ -933,10 +933,10 @@ export default function ContactWithGlobe({
               className={`${glassLight} relative z-10 p-6 sm:p-8 lg:p-9 flex flex-col gap-5 will-change-transform`}
             >
               <div>
-                <h3 className="text-[19px] sm:text-[21px] font-medium tracking-[-0.02em] text-[#141311] mb-1 m-0">
+                <h3 className="type-h3 text-[#141311] mb-1 m-0">
                   Request an appointment
                 </h3>
-                <p className="text-[13px] text-[#465C56] leading-[1.6] m-0">
+                <p className="type-small text-[#465C56] m-0">
                   Fill in your details below and our team will contact you to confirm your appointment.
                 </p>
               </div>
@@ -957,7 +957,7 @@ export default function ContactWithGlobe({
                   />
                 </label>
 
-                <label className="flex flex-col gap-2">
+                <label className="sm:col-span-2 flex flex-col gap-2">
                   <span className={labelCls}>Phone Number *</span>
                   <input
                     name="p"
@@ -971,16 +971,8 @@ export default function ContactWithGlobe({
                   />
                 </label>
 
-                <label className="flex flex-col gap-2">
-                  <span className={labelCls}>Preferred Branch</span>
-                  <select name="b" value={form.b} onChange={handleChange} className={inputCls}>
-                    <option value="">Select branch</option>
-                    <option>Manacaud</option>
-                    <option>Kamaleshwaram</option>
-                  </select>
-                </label>
-
-                <label className="sm:col-span-2 flex flex-col gap-2">
+                {/* Split row — Treatment Needed + Preferred Location side by side */}
+                <label className="flex flex-col gap-2 min-w-0">
                   <span className={labelCls}>Treatment Needed</span>
                   <select name="t" value={form.t} onChange={handleChange} className={inputCls}>
                     <option value="">Select treatment…</option>
@@ -992,6 +984,15 @@ export default function ContactWithGlobe({
                     <option>Braces &amp; Orthodontics</option>
                     <option>General Check-up</option>
                     <option>Other</option>
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-2 min-w-0">
+                  <span className={labelCls}>Preferred Location</span>
+                  <select name="b" value={form.b} onChange={handleChange} className={inputCls}>
+                    <option value="">Select location</option>
+                    <option value="Manacaud">Manacaud</option>
+                    <option value="Kamaleshwaram">Kamaleshwaram</option>
                   </select>
                 </label>
 
@@ -1038,7 +1039,7 @@ export default function ContactWithGlobe({
                   aria-hidden="true"
                 />
 
-                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] leading-[1.65] text-[#037463] cursor-pointer">
+                <label className="sm:col-span-2 flex items-start gap-2.5 type-small text-[#037463] cursor-pointer">
                   <input
                     type="checkbox"
                     name="consent"
@@ -1058,7 +1059,7 @@ export default function ContactWithGlobe({
                 {status === "success" && (
                   <p
                     role="status"
-                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-3 text-[13px] font-semibold text-[#141311]"
+                    className="sm:col-span-2 m-0 flex items-center gap-2 rounded-xl border border-white/80 bg-white/70 backdrop-blur-xl px-4 py-3 type-btn text-[#141311]"
                   >
                     <Check size={16} strokeWidth={2.5} className="flex-shrink-0" aria-hidden="true" />
                     Thank you, we'll contact you shortly.

@@ -28,7 +28,7 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
       />
       <div className="relative container-x text-center">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/65 mb-4">
+          <nav aria-label="Breadcrumb" className="flex justify-center gap-2.5 type-label text-white/65 mb-4">
             <Link to="/" className="text-white/65 hover:text-white transition-colors">Home</Link>
             <span className="text-white/25" aria-hidden="true">—</span>
             <span aria-current="page">{breadcrumb}</span>
@@ -40,10 +40,10 @@ export default function PageHero({ title, subtitle, breadcrumb, highlight }) {
           highlight={hl}
           immediate
           delay={120}
-          className="leading-[1.02] tracking-[-0.035em] font-medium text-[length:clamp(36px,5.2vw,68px)]"
+          className="type-display"
         />
         {subtitle && (
-          <p className="hero-in text-white/60 mt-4 mx-auto max-w-[560px] leading-[1.7] text-[13.5px] sm:text-[14.5px]" style={{ '--hd': '0.35s' }}>
+          <p className="hero-in type-lead text-white/70 mt-4 mx-auto max-w-[560px]" style={{ '--hd': '0.35s' }}>
             {subtitle}
           </p>
         )}

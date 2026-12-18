@@ -47,7 +47,7 @@ const cards = [
 function CardTitle({ title, accent }) {
   const words = title.split(' ')
   return (
-    <h3 className="text-[length:clamp(26px,3vw,42px)] leading-[1.05] tracking-[-0.035em] font-medium m-0">
+    <h3 className="type-h2 leading-[1.05] tracking-[-0.035em] font-medium m-0">
       {words.map((w, i) => (
         <span key={i}>
           {i > 0 ? ' ' : ''}
@@ -71,24 +71,24 @@ function CardBody({ card, dark = false }) {
         </span>
 
         <div className="relative flex items-center justify-between gap-4">
-          <span className={`text-[11px] font-semibold tracking-[0.2em] uppercase ${dark ? 'text-white/60' : 'text-[#4F665F]'}`}>
+          <span className={`type-label ${dark ? 'text-white/60' : 'text-[#4F665F]'}`}>
             ({card.num})
           </span>
-          <span className={`text-[11px] font-semibold tracking-[0.16em] uppercase ${dark ? 'text-white/65' : 'text-[#4F665F]'}`}>
+          <span className={`type-label ${dark ? 'text-white/65' : 'text-[#4F665F]'}`}>
             ({card.tag})
           </span>
         </div>
 
         <div className="relative my-6 sm:my-8">
           <CardTitle title={card.title} accent={card.accent} />
-          <p className={`mt-4 max-w-[400px] text-[14px] leading-[1.8] m-0 ${dark ? 'text-white/55' : 'text-[#4F665F]'}`}>
+          <p className={`mt-4 max-w-[400px] type-body m-0 ${dark ? 'text-white/55' : 'text-[#4F665F]'}`}>
             {card.desc}
           </p>
         </div>
 
         <Link
           to="/contact"
-          className={`group relative inline-flex items-center gap-2.5 text-[12.5px] font-semibold self-start ${dark ? 'text-white' : 'text-[#141311]'}`}
+          className={`group relative inline-flex items-center gap-2.5 type-btn self-start ${dark ? 'text-white' : 'text-[#141311]'}`}
         >
           Book an Appointment
           <span
@@ -271,10 +271,10 @@ export default function WhyUsStack() {
                   tag="h2"
                   text="Expert solutions with a touch of innovation."
                   highlight="innovation"
-                  className="text-[length:clamp(24px,3vw,42px)] leading-[1.05] tracking-[-0.035em] font-medium"
+                  className="type-h2 leading-[1.05] tracking-[-0.035em] font-medium"
                 />
               </div>
-              <p className="hidden xl:block max-w-[270px] text-[12.5px] leading-[1.7] text-[#4F665F] pb-1">
+              <p className="hidden xl:block max-w-[270px] type-small text-[#4F665F] pb-1">
                 Choosing the right dental clinic matters. These are the reasons patients across Thiruvananthapuram trust White Dental.
               </p>
             </div>
@@ -307,9 +307,9 @@ export default function WhyUsStack() {
               tag="h2"
               text="Expert solutions with a touch of innovation."
               highlight="innovation"
-              className="section-heading"
+              className="type-h2"
             />
-            <p className="text-[#4F665F] mt-5 max-w-[540px] leading-[1.8] text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] mt-5 max-w-[540px] leading-[1.8] type-body">
               Choosing the right dental clinic matters. These are the reasons patients across Thiruvananthapuram trust White Dental.
             </p>
           </div>

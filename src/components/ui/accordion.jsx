@@ -18,7 +18,7 @@ const AccordionTrigger = ({ className, children, ...props }) => (
   <AccordionPrimitive.Header>
     <AccordionPrimitive.Trigger
       className={cn(
-        'w-full flex justify-between items-center text-left py-6 sm:py-7 font-medium text-[length:clamp(18px,2.2vw,26px)] tracking-[-0.02em] text-[#141311] cursor-pointer bg-transparent border-0 gap-4 group',
+        'w-full flex justify-between items-center text-left py-6 sm:py-7 type-h3 text-[#141311] cursor-pointer bg-transparent border-0 gap-4 group',
         className
       )}
       {...props}

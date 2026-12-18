@@ -76,27 +76,27 @@ export default function About() {
               </div>
               <div className="absolute top-6 right-[3%] bg-[#0B2B24] text-white px-5 py-4 rounded-[15px] shadow-[0_22px_70px_rgba(22,63,67,.09)]">
                 <b className="block text-[27px] ">Since 2004</b>
-                <small className="text-[10px] text-[#A9CFC2] tracking-[0.1em]">CARING FOR SMILES</small>
+                <small className="type-label text-[#A9CFC2]">CARING FOR SMILES</small>
               </div>
             </div>
           </div>
 
           <div className="reveal">
-            <h2 className="leading-[1.1] mb-4 font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+            <h2 className="type-h2 mb-4">
               More Than Dental Care.<br />A Commitment to Your Smile.
             </h2>
-            <p className="text-[#4F665F] leading-[1.85] mb-4 text-[14px] sm:text-[15px]">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
-            <p className="text-[#4F665F] leading-[1.85] mb-6 text-[14px] sm:text-[15px]">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
+            <p className="text-[#4F665F] leading-[1.85] mb-4 type-body">At White Dental Clinic, we believe good dental care begins with understanding people, not just their dental concerns. With a commitment to thoughtful treatment and patient well-being, we aim to make every visit a comfortable and reassuring experience.</p>
+            <p className="text-[#4F665F] leading-[1.85] mb-6 type-body">From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable treatment options. Because every smile is different, we believe every patient deserves attention that feels personal.</p>
             <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mb-6 sm:mb-7">
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
-                <div key={p} className="flex gap-2 items-start text-[12px] sm:text-[13px] font-bold">
+                <div key={p} className="flex gap-2 items-start type-small">
                   <Check size={16} strokeWidth={2.5} className="text-[#037463] flex-shrink-0 mt-0.5" aria-hidden="true" /> {p}
                 </div>
               ))}
             </div>
             <Button asChild>
               <Link to="/contact">
-                Book a Visit <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                Book an Appointment <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -107,8 +107,8 @@ export default function About() {
       <section className="py-14 sm:py-20 lg:py-24 bg-[#F2FAF7]">
         <div className="w-[min(1160px,92%)] mx-auto">
           <div className="text-center max-w-[620px] mx-auto reveal">
-            <h2 className="leading-[1.1] font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>Our Mission &amp; Values</h2>
-            <p className="text-[#4F665F] leading-[1.8] mt-3 text-[14px] sm:text-[15px]">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
+            <h2 className="type-h2">Our Mission &amp; Values</h2>
+            <p className="text-[#4F665F] leading-[1.8] mt-3 type-body">Everything we do is guided by a commitment to your well-being, your confidence, and your long-term oral health.</p>
           </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mt-9 sm:mt-11">
             {missionCards.map((m, i) => (
@@ -118,8 +118,8 @@ export default function About() {
                 style={{ '--d': `${i * 0.09}s` }}
               >
                 <div className="w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] rounded-[18px] bg-[#E3F2ED] grid place-items-center mx-auto mb-4 sm:mb-5" aria-hidden="true"><m.icon size={28} strokeWidth={1.75} className="text-[#037463]" /></div>
-                <h3 className="text-[17px] sm:text-[19px] font-bold mb-2.5">{m.title}</h3>
-                <p className="text-[13px] text-[#4F665F] leading-[1.75] m-0">{m.desc}</p>
+                <h3 className="type-h3 mb-2.5">{m.title}</h3>
+                <p className="type-small text-[#4F665F] m-0">{m.desc}</p>
               </div>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default function About() {
                 <Award size={19} strokeWidth={1.5} />
               </div>
 
-              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B2B24]/70 backdrop-blur-md px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
+              <div className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0B2B24]/70 backdrop-blur-md px-4 py-2.5 type-label text-white shadow-[0_8px_24px_rgba(10,11,13,0.22)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
                 Patient-first care
               </div>
@@ -164,9 +164,9 @@ export default function About() {
                 tag="h2"
                 text="Care That Puts You First."
                 highlight="First."
-                className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.04] tracking-[-0.035em] font-medium"
+                className="type-h2 leading-[1.04] tracking-[-0.035em] font-medium"
               />
-              <p className="text-[#4F665F] max-w-[560px] leading-[1.85] mt-5 text-[14px] sm:text-[15px]">
+              <p className="text-[#4F665F] max-w-[560px] leading-[1.85] mt-5 type-body">
                 We believe a dental visit should feel reassuring. Our team is committed to quality care, modern treatment options and making your experience as comfortable as possible.
               </p>
             </div>
@@ -186,8 +186,8 @@ export default function About() {
                       ({String(i + 1).padStart(2, '0')})
                     </span>
                   </div>
-                  <h3 className="text-[15.5px] sm:text-[16px] font-medium tracking-[-0.015em] mb-1.5">{item.title}</h3>
-                  <p className="text-[13px] text-[#4F665F] leading-[1.65] m-0">{item.desc}</p>
+                  <h3 className="type-h4 mb-1.5">{item.title}</h3>
+                  <p className="type-small text-[#4F665F] m-0">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -212,21 +212,21 @@ export default function About() {
                   className="reveal bg-[#0B2B24] px-5 sm:px-7 py-6 sm:py-8"
                   style={{ '--d': `${i * 0.07}s` }}
                 >
-                  <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-white/65 mb-4">
+                  <span className="block type-label text-white/65 mb-4">
                     ({String(i + 1).padStart(2, '0')})
                   </span>
                   <div className="h-[46px] sm:h-[58px] flex items-center">
                     <b
-                      className={`block font-medium leading-none tracking-[-0.04em] text-white whitespace-nowrap ${
+                      className={`block text-white whitespace-nowrap ${
                         longText
-                          ? 'text-[length:clamp(18px,2.3vw,32px)] tracking-[-0.02em]'
-                          : 'text-[length:clamp(32px,3.8vw,54px)]'
+                          ? 'type-stat-sm'
+                          : 'type-stat'
                       }`}
                     >
                       {val}
                     </b>
                   </div>
-                  <small className="block text-[10px] sm:text-[10.5px] text-white/65 tracking-[0.16em] uppercase mt-3 leading-snug">
+                  <small className="block type-label text-white/65 mt-3">
                     {label}
                   </small>
                 </div>

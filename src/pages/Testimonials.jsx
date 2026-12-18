@@ -33,14 +33,14 @@ export default function Testimonials() {
       {/* Rating badge */}
       <section className="pt-8 sm:pt-10 pb-10 sm:pb-14 bg-white">
         <div className="w-[min(1160px,92%)] mx-auto text-center reveal">
-          <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(28px, 4vw, 52px)' }}>
+          <h2 className="type-h2 mt-4">
             What our patients say.
           </h2>
-          <p className="text-[#4F665F] max-w-[570px] mx-auto leading-[1.8] mt-3 text-[14px] sm:text-[15px]">
+          <p className="text-[#4F665F] max-w-[570px] mx-auto leading-[1.8] mt-3 type-body">
             We're proud of the trust our patients place in us. Here's what some of them have shared about their experience.
           </p>
           {googleRating != null && googleReviewCount != null && (
-            <div className="inline-flex items-center gap-2.5 mt-6 sm:mt-7 bg-[#E3F2ED] text-[#037463] font-bold text-[13px] px-4 sm:px-5 py-3 rounded-full">
+            <div className="inline-flex items-center gap-2.5 mt-6 sm:mt-7 bg-[#E3F2ED] text-[#037463] type-small px-4 sm:px-5 py-3 rounded-full">
               <span className="flex gap-0.5" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map(i => (
                   <Star key={i} size={14} fill="#037463" strokeWidth={0} className="text-[#037463]" />
@@ -92,7 +92,7 @@ export default function Testimonials() {
                     ({String(i + 1).padStart(2, '0')})
                   </span>
                   <div className="h-[42px] sm:h-[52px] flex items-center gap-2">
-                    <b className="block font-medium leading-none tracking-[-0.04em] text-white whitespace-nowrap text-[length:clamp(32px,3.4vw,50px)]">
+                    <b className="block font-medium leading-none tracking-[-0.04em] text-white whitespace-nowrap type-stat">
                       {h.num}
                     </b>
                     {h.star && (
@@ -107,11 +107,11 @@ export default function Testimonials() {
                   </div>
                   <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
                     <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
-                    <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/65 leading-snug">
+                    <span className="block type-label text-white/65 leading-snug">
                       {h.label}
                     </span>
                   </span>
-                  <p className="text-[12px] sm:text-[12.5px] text-white/60 leading-[1.65] mt-2.5 mb-0 max-w-[220px]">
+                  <p className="type-small text-white/65 mt-2.5 mb-0 max-w-[220px]">
                     {h.desc}
                   </p>
                 </div>
@@ -125,8 +125,8 @@ export default function Testimonials() {
       {googleReviewUrl && (
         <section className="py-14 sm:py-24 bg-white">
           <div className="w-[min(760px,92%)] mx-auto text-center reveal">
-            <h2 className="leading-[1.1] mt-4  font-semibold" style={{ fontSize: 'clamp(26px, 3.5vw, 44px)' }}>Had a great visit?</h2>
-            <p className="text-[#4F665F] leading-[1.8] mt-3 mb-6 sm:mb-7 text-[14px] sm:text-[15px]">
+            <h2 className="type-h2 mt-4">Had a great visit?</h2>
+            <p className="text-[#4F665F] leading-[1.8] mt-3 mb-6 sm:mb-7 type-body">
               We'd love to hear about your experience. Leave us a review on Google and help others discover trusted dental care in Thiruvananthapuram.
             </p>
             <Button variant="primary" asChild className="min-h-[52px]">

@@ -47,17 +47,17 @@ export default function TreatmentsShowcase() {
               tag="h2"
               text="Transforming smiles with modern treatments."
               highlight="modern treatments"
-              className="text-white section-heading"
+              className="text-white type-h2"
             />
-            <p className="text-white/65 max-w-[520px] leading-[1.8] mt-5 text-[14px] sm:text-[15px]">
+            <p className="text-white/65 max-w-[520px] leading-[1.8] mt-5 type-body">
               Every smile has different needs. Explore our comprehensive range of dental treatments — from routine care to complete smile restoration.
             </p>
           </div>
           <Link
             to="/treatments"
-            className="group self-start lg:self-auto inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97] whitespace-nowrap"
+            className="group self-start lg:self-auto inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 type-btn transition-all duration-300 hover:bg-white/90 hover:scale-[0.97] whitespace-nowrap"
           >
-            View All Treatments
+            Explore Treatments
             <span className="w-8 h-8 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </span>
@@ -95,7 +95,7 @@ export default function TreatmentsShowcase() {
                       ({pad(i + 1)})
                     </span>
                     <span
-                      className={`flex-1 text-[length:clamp(20px,2.5vw,34px)] leading-[1.08] tracking-[-0.03em] font-medium transition-colors duration-300 ${
+                      className={`flex-1 type-h3 leading-[1.08] tracking-[-0.03em] font-medium transition-colors duration-300 ${
                         isActive ? 'text-white' : 'text-white/65 group-hover:text-white/80'
                       }`}
                     >
@@ -137,7 +137,7 @@ export default function TreatmentsShowcase() {
                           />
                         </div>
 
-                        <p className="text-white/55 text-[13.5px] sm:text-[14.5px] leading-[1.8] max-w-[470px] m-0">
+                        <p className="text-white/55 type-body leading-[1.8] max-w-[470px] m-0">
                           {t.shortDesc}
                         </p>
 
@@ -147,7 +147,7 @@ export default function TreatmentsShowcase() {
                             tabIndex={isActive ? 0 : -1}
                             className="group inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                           >
-                            Book Appointment
+                            Book an Appointment
                             <span className="w-7 h-7 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                               <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
                             </span>
@@ -155,7 +155,7 @@ export default function TreatmentsShowcase() {
                           <Link
                             to="/treatments"
                             tabIndex={isActive ? 0 : -1}
-                            className="link-roll text-[12.5px] font-semibold text-white/75 hover:text-white"
+                            className="link-roll type-btn text-white/75 hover:text-white"
                           >
                             Learn more about {t.title}
                           </Link>
@@ -190,10 +190,10 @@ export default function TreatmentsShowcase() {
               />
               <div className="absolute left-6 right-6 bottom-6 flex items-end justify-between gap-4">
                 <div>
-                  <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-white/55 mb-2">
+                  <span className="block type-label text-white/55 mb-2">
                     Treatment
                   </span>
-                  <span className="block text-[length:clamp(20px,1.9vw,27px)] leading-[1.08] tracking-[-0.03em] font-medium text-white">
+                  <span className="block type-h3 leading-[1.08] tracking-[-0.03em] font-medium text-white">
                     {activeTreatment.title}
                   </span>
                 </div>

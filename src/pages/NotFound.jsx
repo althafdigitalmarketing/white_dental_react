@@ -19,15 +19,15 @@ export default function NotFound() {
         />
         <div className="relative container-x py-24 text-center">
           <span className="font-serif italic text-[clamp(72px,14vw,160px)] leading-none text-white/25">404</span>
-          <h1 className="text-[length:clamp(28px,4vw,52px)] leading-[1.05] tracking-[-0.035em] font-medium mt-2 mb-4">
+          <h1 className="type-h2 mt-2 mb-4">
             This page could not be <span className="font-serif italic font-normal">found.</span>
           </h1>
-          <p className="text-white/65 max-w-[460px] mx-auto leading-[1.8] text-[14px] sm:text-[15px] mb-8">
+          <p className="text-white/65 max-w-[460px] mx-auto leading-[1.8] type-body mb-8">
             The link may be out of date, or the page may have moved. Let's get you back to your smile.
           </p>
           <Link
             to="/"
-            className="group inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+            className="group inline-flex items-center gap-3 rounded-full bg-white text-[#141311] pl-6 pr-2 py-2 type-btn transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
           >
             <Home size={15} strokeWidth={1.75} aria-hidden="true" />
             Back to Home

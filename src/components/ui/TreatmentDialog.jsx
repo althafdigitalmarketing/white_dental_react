@@ -50,10 +50,10 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                   className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.55)_0%,transparent_45%)]"
                   aria-hidden="true"
                 />
-                <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-[rgba(22,23,25,0.65)] backdrop-blur-sm px-3.5 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-white">
+                <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-[rgba(22,23,25,0.65)] backdrop-blur-sm px-3.5 py-2 type-label text-white">
                   ({pad(treatment.number)}) — Treatment
                 </span>
-                <span className="absolute left-5 bottom-5 text-[10px] font-semibold tracking-[0.22em] uppercase text-white/70">
+                <span className="absolute left-5 bottom-5 type-label text-white/70">
                   White Dental Clinic
                 </span>
                 <div
@@ -65,13 +65,13 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
               {/* Content — the ONLY scrollable area inside the popup */}
               <div className="treatment-scroll flex-1 min-h-0 md:h-full overflow-y-auto overscroll-contain p-7 sm:p-9 lg:p-11">
 
-                <Dialog.Title className="text-[length:clamp(26px,3vw,40px)] leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#141311]">
+                <Dialog.Title className="type-h2 leading-[1.05] tracking-[-0.035em] font-medium m-0 text-[#141311]">
                   <ModalTitle title={treatment.title} />
                 </Dialog.Title>
 
                 <Dialog.Description
                   id="treatment-dialog-desc"
-                  className="text-[#4F665F] leading-[1.8] text-[14px] sm:text-[15px] mt-4 mb-0"
+                  className="text-[#4F665F] leading-[1.8] type-body mt-4 mb-0"
                 >
                   {treatment.desc}
                 </Dialog.Description>
@@ -79,10 +79,10 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                 <div className="mt-7">
                   {treatment.details.map(d => (
                     <div key={d.label} className="border-t border-[#CCE3DB] pt-4 pb-4 last:pb-0">
-                      <h3 className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#4F665F] mb-1.5">
+                      <h3 className="type-label text-[#4F665F] mb-1.5">
                         {d.label}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14px] leading-[1.8] text-[#465C56] m-0">
+                      <p className="type-small leading-[1.8] text-[#465C56] m-0">
                         {d.text}
                       </p>
                     </div>
@@ -93,9 +93,9 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                   <Dialog.Close asChild>
                     <Link
                       to="/contact"
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-[#037463] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#065F52] hover:scale-[0.97]"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-[#037463] text-white pl-6 pr-2 py-2 type-btn transition-all duration-300 hover:bg-[#065F52] hover:scale-[0.97]"
                     >
-                      Book Appointment
+                      Book an Appointment
                       <span className="w-8 h-8 rounded-full bg-white text-[#141311] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                         <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </span>
@@ -105,7 +105,7 @@ export default function TreatmentDialog({ treatment, open, onOpenChange }) {
                     href={`https://wa.me/919747405236?text=I%20would%20like%20to%20enquire%20about%20${treatment.wa}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#B7D8CD] px-5 py-3 text-[12.5px] font-semibold text-[#141311] transition-all duration-300 hover:border-[#037463] hover:bg-[#F2FAF7]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#B7D8CD] px-5 py-3 type-btn text-[#141311] transition-all duration-300 hover:border-[#037463] hover:bg-[#F2FAF7]"
                   >
                     <MessageCircle size={15} strokeWidth={1.75} aria-hidden="true" />
                     Enquire on WhatsApp

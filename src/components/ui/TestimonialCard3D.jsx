@@ -146,7 +146,7 @@ export default function TestimonialCard3D({ stars, text, name, loc, treat, style
 
         {/* Review text */}
         <p
-          className="text-[#465C56] leading-[1.82] text-[13.5px] sm:text-[14px] flex-1 mb-5"
+          className="text-[#465C56] leading-[1.82] type-small flex-1 mb-5"
           style={{ transform: 'translateZ(4px)' }}
         >
           {text}

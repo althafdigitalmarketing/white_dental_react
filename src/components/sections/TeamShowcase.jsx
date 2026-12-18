@@ -28,27 +28,27 @@ function ProfileContent({ doctor, number, total, active = true }) {
   const tags = specialisationTags(doctor.specialisation)
   return (
     <>
-      <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#4F665F] mb-4">
+      <span className="block type-label text-[#4F665F] mb-4">
         ({String(number).padStart(2, '0')}) — Doctor
       </span>
 
-      <h3 className="text-[length:clamp(28px,3.2vw,46px)] leading-[1.02] tracking-[-0.035em] font-medium m-0">
+      <h3 className="type-h2 leading-[1.02] tracking-[-0.035em] font-medium m-0">
         <DoctorName name={doctor.name} />
       </h3>
 
-      <p className="text-[11px] sm:text-[12px] font-semibold tracking-[0.16em] uppercase text-[#4F665F] mt-4 mb-0">
+      <p className="type-label text-[#4F665F] mt-4 mb-0">
         {doctor.qualification}
       </p>
 
       <div className="mt-6 sm:mt-7">
-        <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#4F665F] mb-3">
+        <span className="block type-label text-[#4F665F] mb-3">
           (Specialization)
         </span>
         <div className="flex flex-wrap gap-2">
           {tags.map(tag => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full border border-[#CCE3DB] bg-[#F2FAF7] px-4 py-2 text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-[#037463]"
+              className="inline-flex items-center rounded-full border border-[#CCE3DB] bg-[#F2FAF7] px-4 py-2 type-small font-medium tracking-[-0.01em] text-[#037463]"
             >
               {tag}
             </span>
@@ -56,14 +56,14 @@ function ProfileContent({ doctor, number, total, active = true }) {
         </div>
       </div>
 
-      <p className="text-[#4F665F] leading-[1.8] text-[14px] sm:text-[15px] mt-5 sm:mt-6 mb-0 max-w-[520px]">
+      <p className="text-[#4F665F] leading-[1.8] type-body mt-5 sm:mt-6 mb-0 max-w-[520px]">
         {doctor.bio}
       </p>
 
       <Link
         to="/contact"
         tabIndex={active ? 0 : -1}
-        className="group mt-7 sm:mt-8 inline-flex items-center gap-3 rounded-full bg-[#037463] text-white pl-6 pr-2 py-2 text-[12.5px] font-semibold transition-all duration-300 hover:bg-[#065F52] hover:scale-[0.97]"
+        className="group mt-7 sm:mt-8 inline-flex items-center gap-3 rounded-full bg-[#037463] text-white pl-6 pr-2 py-2 type-btn transition-all duration-300 hover:bg-[#065F52] hover:scale-[0.97]"
       >
         Book an Appointment
         <span className="w-8 h-8 rounded-full bg-white text-[#141311] grid place-items-center transition-transform duration-300 group-hover:rotate-45">
@@ -155,7 +155,7 @@ export default function TeamShowcase() {
             tag="h2"
             text="Our team of skilled professionals is committed to providing you with personalized, high-quality dental care."
             highlight="personalized, high-quality"
-            className="text-[length:clamp(24px,3.2vw,44px)] leading-[1.12] tracking-[-0.03em] font-medium"
+            className="type-h2 leading-[1.12] tracking-[-0.03em] font-medium"
           />
         </div>
 

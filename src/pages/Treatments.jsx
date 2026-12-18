@@ -126,9 +126,9 @@ export default function Treatments() {
               tag="h2"
               text="The right care for every smile."
               highlight="smile."
-              className="text-[length:clamp(30px,3.8vw,52px)] leading-[1.06] tracking-[-0.035em] font-medium"
+              className="type-h2 leading-[1.06] tracking-[-0.035em] font-medium"
             />
-            <p className="text-[#4F665F] leading-[1.85] text-[14px] sm:text-[15px] mt-4">
+            <p className="text-[#4F665F] leading-[1.85] type-body mt-4">
               Every smile has different needs. Explore our dental treatments designed to help you maintain oral health, address dental concerns and feel more confident about your smile.
             </p>
           </div>
@@ -157,16 +157,16 @@ export default function Treatments() {
                       className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,11,13,0.28)_0%,transparent_45%)]"
                       aria-hidden="true"
                     />
-                    <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[rgba(22,23,25,0.62)] backdrop-blur-sm px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-white">
+                    <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[rgba(22,23,25,0.62)] backdrop-blur-sm px-3 py-1.5 type-label text-white">
                       ({pad(i + 1)})
                     </span>
                   </div>
 
                   <div className="p-6 sm:p-7 flex flex-col flex-1 w-full">
-                    <h3 className="text-[20px] sm:text-[22px] leading-[1.12] tracking-[-0.025em] font-medium m-0">
+                    <h3 className="type-h3 m-0">
                       <CardTitle title={t.title} />
                     </h3>
-                    <p className="text-[#4F665F] text-[13.5px] leading-[1.75] mt-3 mb-6 flex-1">
+                    <p className="text-[#4F665F] type-small mt-3 mb-6 flex-1">
                       {t.desc}
                     </p>
                     <span className="flex items-center justify-between pt-4 border-t border-[#CCE3DB] text-[12px] font-semibold tracking-[-0.01em] text-[#141311]">
@@ -190,9 +190,9 @@ export default function Treatments() {
       />
 
       <CtaBanner
-        title="Ready to book a consultation?"
+        title="Ready to book an appointment?"
         subtitle="Speak to our team about the right treatment for your needs. We'll guide you clearly and without pressure."
-        btnLabel="Book a Consultation"
+        btnLabel="Book an Appointment"
       />
     </>
   )

@@ -65,7 +65,7 @@ export default function GoogleReviewCard({ review }) {
             {initial}
           </div>
           <div className="min-w-0">
-            <h3 className="text-[17px] sm:text-[18px] font-medium tracking-[-0.015em] m-0 truncate text-white">
+            <h3 className="type-h4 m-0 truncate text-white">
               {name}
             </h3>
             <p className="text-[11px] text-white/65 m-0 mt-0.5">
@@ -92,7 +92,7 @@ export default function GoogleReviewCard({ review }) {
         {/* Review text */}
         <p
           ref={textRef}
-          className={`text-[14px] sm:text-[14.5px] text-white/65 leading-[1.75] mt-4 mb-0 ${expanded ? '' : 'line-clamp-5'}`}
+          className={`type-body text-white/75 mt-4 mb-0 ${expanded ? '' : 'line-clamp-5'}`}
         >
           {text}
         </p>

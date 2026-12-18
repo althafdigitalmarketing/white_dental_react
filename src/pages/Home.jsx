@@ -33,7 +33,7 @@ const trustItems = [
 ]
 
 const steps = [
-  { num: '01', title: 'Book a Consultation', desc: 'Call, WhatsApp or use our online form to schedule an appointment at a time that suits you.' },
+  { num: '01', title: 'Book an Appointment', desc: 'Call, WhatsApp or use our online form to schedule an appointment at a time that suits you.' },
   { num: '02', title: 'Assessment & Diagnosis', desc: 'Your dentist will evaluate your oral health and discuss your concerns in detail.' },
   { num: '03', title: 'Your Treatment Plan', desc: 'We explain your options clearly so you can make an informed decision about your care.' },
   { num: '04', title: 'Care & Follow-up', desc: 'Your treatment proceeds at your pace. We stay in touch to ensure ongoing comfort.' },
@@ -140,12 +140,12 @@ export default function Home() {
                 highlight="Commitment"
                 immediate
                 delay={320}
-                className="text-white font-medium leading-[0.98] tracking-[-0.04em] text-[length:clamp(38px,5.5vw,86px)]"
+                className="text-white font-medium leading-[0.98] tracking-[-0.04em] type-display"
               />
               <div className="hero-in mt-7 sm:mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7" style={{ '--hd': '0.65s' }}>
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-white text-[#141311] pl-7 pr-2.5 py-2.5 text-[13px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+                  className="group inline-flex items-center justify-center gap-3 self-start rounded-full bg-white text-[#141311] pl-7 pr-2.5 py-2.5 type-btn transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
                 >
                   Book an Appointment
                   <span className="w-9 h-9 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
@@ -154,13 +154,13 @@ export default function Home() {
                 </Link>
                 <Link
                   to="/treatments"
-                  className="link-roll self-start sm:self-auto text-[13px] font-semibold text-white/80 hover:text-white"
+                  className="link-roll self-start sm:self-auto type-btn text-white/85 hover:text-white"
                 >
                   Explore Treatments <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
               <p
-                className="hero-in text-white/55 max-w-[460px] leading-[1.75] mt-8 text-[14px] sm:text-[15px]"
+                className="hero-in text-white/55 max-w-[460px] leading-[1.75] mt-8 type-body"
                 style={{ '--hd': '0.85s' }}
               >
                 Professional dental care across two clinics in Manacaud and Kamaleshwaram — thoughtful treatment that puts your comfort and confidence first.
@@ -215,7 +215,7 @@ export default function Home() {
                     <span className="block font-serif italic text-[13px] leading-none text-white/55 mb-1.5">
                       ({String(i + 1).padStart(2, '0')})
                     </span>
-                    <strong className="block text-[13.5px] sm:text-[15.5px] font-medium tracking-[-0.02em] leading-tight text-white">
+                    <strong className="block type-h4 leading-tight text-white">
                       {t.title}
                     </strong>
                     <small className="block text-[11.5px] sm:text-[12px] text-white/65 mt-1 leading-snug">
@@ -259,25 +259,25 @@ export default function Home() {
               tag="h2"
               text="At White Dental Clinic, we provide exceptional dental care in a warm, welcoming environment."
               highlight="exceptional"
-              className="text-[length:clamp(28px,3.2vw,46px)] leading-[1.14] tracking-[-0.03em] font-medium"
+              className="type-h2 leading-[1.14] tracking-[-0.03em] font-medium"
             />
-            <p className="reveal mt-6 text-[#4F665F] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.1s' }}>
+            <p className="reveal mt-6 text-[#4F665F] leading-[1.85] type-body max-w-[580px]" style={{ '--d': '0.1s' }}>
               We offer top-tier dental care in a welcoming space, using advanced technology for tailored treatments that prioritize your smile.
             </p>
-            <p className="reveal mt-4 text-[#4F665F] leading-[1.85] text-[14.5px] sm:text-[15px] max-w-[580px]" style={{ '--d': '0.16s' }}>
+            <p className="reveal mt-4 text-[#4F665F] leading-[1.85] type-body max-w-[580px]" style={{ '--d': '0.16s' }}>
               From routine dental care to specialised treatments, our team focuses on understanding your needs and guiding you towards suitable options. Because every smile is different, every patient deserves attention that feels personal.
             </p>
 
             <div className="reveal grid sm:grid-cols-2 gap-x-6 gap-y-0 mt-8 mb-9" style={{ '--d': '0.22s' }}>
               {['Comprehensive Dental Care', 'Modern Treatment Approaches', 'Patient-focused Attention', 'Care for Every Stage of Life'].map(p => (
-                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#CCE3DB] text-[13px] font-medium tracking-[-0.01em]">
+                <div key={p} className="flex items-center gap-3 py-3 border-b border-[#CCE3DB] type-small">
                   <span className="font-serif italic text-[#037463] text-[17px] leading-none" aria-hidden="true">+</span>
                   {p}
                 </div>
               ))}
             </div>
 
-            <Link to="/about" className="link-roll reveal text-[13px] font-semibold text-[#141311]" style={{ '--d': '0.28s' }}>
+            <Link to="/about" className="link-roll reveal type-btn text-[#141311]" style={{ '--d': '0.28s' }}>
               Learn About Us <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
@@ -321,12 +321,11 @@ export default function Home() {
                     value={s.value}
                     suffix={s.suffix}
                     display={s.display}
-                    className="block whitespace-nowrap font-medium tracking-[-0.045em] text-white tabular-nums leading-none"
-                    style={{ fontSize: 'clamp(22px, 3vw, 48px)' }}
+                    className="type-stat block whitespace-nowrap text-white tabular-nums"
                   />
                   <span className="flex items-center gap-2.5 mt-5 sm:mt-6">
                     <span className="w-5 h-px bg-white/25 flex-shrink-0" aria-hidden="true" />
-                    <span className="block text-[10px] sm:text-[10.5px] tracking-[0.2em] uppercase text-white/65 leading-snug">
+                    <span className="block type-label text-white/65 leading-snug">
                       {s.label}
                     </span>
                   </span>
@@ -352,10 +351,10 @@ export default function Home() {
                 tag="h2"
                 text="Your journey to a healthier smile."
                 highlight="smile"
-                className="section-heading"
+                className="type-h2"
               />
             </div>
-            <p className="text-[#4F665F] max-w-[320px] leading-[1.8] text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.1s' }}>
+            <p className="text-[#4F665F] max-w-[320px] leading-[1.8] type-body reveal" style={{ '--d': '0.1s' }}>
               We make the process simple, clear and stress-free from first contact to final treatment.
             </p>
           </div>
@@ -363,8 +362,8 @@ export default function Home() {
             {steps.map((s, i) => (
               <div key={s.num} className="reveal border-t border-[#037463]/15 pt-6" style={{ '--d': `${i * 0.08}s` }}>
                 <span className="font-serif italic text-[26px] leading-none text-[#4F665F]">{s.num}</span>
-                <h3 className="text-[17px] font-medium tracking-[-0.02em] mt-4 mb-2.5">{s.title}</h3>
-                <p className="text-[13.5px] leading-[1.8] text-[#4F665F] m-0">{s.desc}</p>
+                <h3 className="type-h4 mt-4 mb-2.5">{s.title}</h3>
+                <p className="type-small text-[#4F665F] m-0">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -379,9 +378,9 @@ export default function Home() {
               tag="h2"
               text="See the difference."
               highlight="difference"
-              className="section-heading"
+              className="type-h2"
             />
-            <p className="text-[#4F665F] max-w-[520px] mx-auto leading-[1.8] mt-4 text-[14px] sm:text-[15px]">
+            <p className="text-[#4F665F] max-w-[520px] mx-auto leading-[1.8] mt-4 type-body">
               Slide to compare before and after treatment results.
             </p>
           </div>
@@ -406,8 +405,8 @@ export default function Home() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="absolute left-4 top-4 bg-[rgba(22,23,25,.72)] backdrop-blur-sm text-white text-[10px] font-semibold tracking-[0.18em] uppercase px-3.5 py-2 rounded-full z-10">Before</span>
-            <span className="absolute right-4 top-4 bg-[rgba(22,23,25,.72)] backdrop-blur-sm text-white text-[10px] font-semibold tracking-[0.18em] uppercase px-3.5 py-2 rounded-full z-10">After</span>
+            <span className="absolute left-4 top-4 bg-[rgba(22,23,25,.72)] backdrop-blur-sm text-white type-label px-3.5 py-2 rounded-full z-10">Before</span>
+            <span className="absolute right-4 top-4 bg-[rgba(22,23,25,.72)] backdrop-blur-sm text-white type-label px-3.5 py-2 rounded-full z-10">After</span>
             <div className="ba-line" style={{ left: `${baPos}%` }}>
               <i className="ba-handle" aria-hidden="true"><MoveHorizontal size={19} strokeWidth={1.5} /></i>
             </div>
@@ -431,7 +430,7 @@ export default function Home() {
               tag="h2"
               text="What our patients say."
               highlight="say."
-              className="section-heading"
+              className="type-h2"
             />
           </div>
           <ReviewsCarousel />
@@ -456,14 +455,14 @@ export default function Home() {
               tag="h2"
               text="Get in touch."
               highlight="touch."
-              className="section-heading"
+              className="type-h2"
             />
-            <p className="text-[#4F665F] leading-[1.8] mt-4 text-[14px] sm:text-[15px] reveal" style={{ '--d': '0.08s' }}>
+            <p className="text-[#4F665F] leading-[1.8] mt-4 type-body reveal" style={{ '--d': '0.08s' }}>
               Have a question or ready to book? Our team is happy to help you take the first step.
             </p>
             <div className="mt-8 sm:mt-10 p-7 sm:p-9 bg-[#0B2B24] text-white rounded-[24px] reveal" style={{ '--d': '0.14s' }}>
-              <h3 className="text-[19px] font-medium tracking-[-0.02em] mb-4">Contact us directly</h3>
-              <div className="grid gap-3.5 text-[14px] text-white/60">
+              <h3 className="type-h3 mb-4">Contact us directly</h3>
+              <div className="grid gap-3.5 type-body text-white/70">
                 <a href="tel:+919747405236" className="flex items-start gap-3 hover:text-white transition-colors">
                   <Phone size={16} strokeWidth={1.5} className="mt-0.5 flex-shrink-0 text-white/60" aria-hidden="true" />
                   +91 97474 05236
@@ -479,9 +478,9 @@ export default function Home() {
               </div>
               <Link
                 to="/contact"
-                className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 text-[12.5px] font-semibold transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
+                className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#141311] pl-5 pr-1.5 py-1.5 type-btn transition-all duration-300 hover:bg-white/90 hover:scale-[0.97]"
               >
-                Book Appointment
+                Book an Appointment
                 <span className="w-8 h-8 rounded-full bg-[#037463] text-white grid place-items-center transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
                 </span>
@@ -494,7 +493,7 @@ export default function Home() {
             <AnimatedHeading
               tag="h2"
               text="FAQs."
-              className="section-heading mb-7 sm:mb-9"
+              className="type-h2 mb-7 sm:mb-9"
             />
             <div className="reveal" style={{ '--d': '0.08s' }}>
               {faqs.map((f, i) => (
@@ -502,7 +501,7 @@ export default function Home() {
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     aria-expanded={openFaq === i}
-                    className="w-full bg-transparent border-0 py-5 sm:py-6 px-0 flex justify-between items-center text-left text-[#141311] font-medium text-[15px] sm:text-[17px] tracking-[-0.015em] cursor-pointer min-h-[52px] gap-4"
+                    className="w-full bg-transparent border-0 py-5 sm:py-6 px-0 flex justify-between items-center text-left text-[#141311] type-h4 cursor-pointer min-h-[52px] gap-4"
                   >
                     <span>{f.q}</span>
                     <span
@@ -513,7 +512,7 @@ export default function Home() {
                     </span>
                   </button>
                   {openFaq === i && (
-                    <div className="pr-8 pb-6 text-[13.5px] sm:text-[14px] text-[#4F665F] leading-[1.85] max-w-[620px]">{f.a}</div>
+                    <div className="pr-8 pb-6 type-small text-[#4F665F] leading-[1.85] max-w-[620px]">{f.a}</div>
                   )}
                 </div>
               ))}
