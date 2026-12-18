@@ -28,10 +28,6 @@ function ProfileContent({ doctor, number, total, active = true }) {
   const tags = specialisationTags(doctor.specialisation)
   return (
     <>
-      <span className="block type-label text-[#4F665F] mb-4">
-        ({String(number).padStart(2, '0')}) — Doctor
-      </span>
-
       <h3 className="type-h2 leading-[1.02] tracking-[-0.035em] font-medium m-0">
         <DoctorName name={doctor.name} />
       </h3>
