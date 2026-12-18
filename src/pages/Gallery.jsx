@@ -1,19 +1,33 @@
-import { Armchair, Stethoscope } from 'lucide-react'
 import Seo from '@/components/shared/Seo'
 import PageHero from '@/components/shared/PageHero'
 import CtaBanner from '@/components/shared/CtaBanner'
 
-// Optimised WebP images (~27–34 KB each instead of 1.6–1.9 MB PNGs)
-import clinicImg      from '@/assets/about-clinic.webp'
-import clinicImg2     from '@/assets/treatments/clinic-teal.webp'
-import smilingPatient from '@/assets/about-smiling.webp'
-import pediatricImg   from '@/assets/about-pediatric.webp'
-
-const clinicPhotos = [
-  { src: clinicImg,      alt: 'Bright modern dental clinic interior', span: 'row-span-2' },
-  { src: clinicImg2,     alt: 'Modern teal dental clinic interior' },
-  { src: pediatricImg,   alt: 'Dental care in progress', span: 'row-span-2' },
-  { src: smilingPatient, alt: 'Smiling patient' },
+// Real clinic photos from public/Gallery — optimised WebP copies (~29–50 KB each)
+const galleryPhotos = [
+  {
+    src: '/Gallery/gallery-1.webp',
+    alt: 'Dentist preparing sterilised instruments in the treatment room',
+  },
+  {
+    src: '/Gallery/gallery-2.webp',
+    alt: 'Sterilised dental instruments prepared for a procedure',
+  },
+  {
+    src: '/Gallery/gallery-3.webp',
+    alt: 'Digital dental X-ray displayed on a monitor at White Dental Clinic',
+  },
+  {
+    src: '/Gallery/gallery-4.webp',
+    alt: 'Dentist treating a patient in the dental chair',
+  },
+  {
+    src: '/Gallery/gallery-5.webp',
+    alt: 'Dental instruments being sterilised before a procedure',
+  },
+  {
+    src: '/Gallery/gallery-6.webp',
+    alt: 'Child having teeth cleaned with a toothbrush at White Dental Clinic',
+  },
 ]
 
 export default function Gallery() {
@@ -21,7 +35,7 @@ export default function Gallery() {
     <>
       <Seo
         title="Clinic Gallery | White Dental Clinic, Thiruvananthapuram"
-        description="Take a look inside White Dental Clinic — our modern, comfortable treatment spaces in Manacaud and Kamaleshwaram, Thiruvananthapuram."
+        description="Take a look inside White Dental Clinic — our team, equipment, sterilisation standards and treatment spaces in Manacaud and Kamaleshwaram, Thiruvananthapuram."
         path="/gallery"
       />
       <PageHero
@@ -35,59 +49,32 @@ export default function Gallery() {
         <div className="container-x">
           <div className="reveal max-w-[640px]">
             <h2 className="type-h2">
-              A Space Designed for <span className="font-serif italic font-normal">Comfort.</span>
+              A Space Designed for <span className="font-serif italic font-normal text-[#037463]">Comfort.</span>
             </h2>
             <p className="text-[#4F665F] max-w-[570px] leading-[1.8] mt-4 type-body">
-              Take a closer look at our clinic, treatment spaces and the facilities designed to support your dental care.
+              Take a closer look at our clinic, treatment spaces, equipment and the facilities designed to support your dental care.
             </p>
           </div>
 
-          {/* Desktop mosaic */}
           <div
-            className="hidden sm:grid grid-cols-2 md:grid-cols-3 gap-4 mt-9"
-            style={{ gridAutoRows: '220px' }}
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-9 md:[grid-auto-rows:220px]"
             role="group"
             aria-label="Clinic photo gallery"
           >
-            {clinicPhotos.map((p, i) => (
+            {galleryPhotos.map((photo, i) => (
               <figure
-                key={i}
-                className={`m-0 rounded-[20px] overflow-hidden bg-[#E3F2ED] reveal ${p.span || ''}`}
-                style={{ '--d': `${i * 0.09}s` }}
+                key={photo.src}
+                className={`m-0 rounded-[20px] overflow-hidden bg-[#E3F2ED] aspect-[4/3] md:aspect-auto reveal ${
+                  i === 0 ? 'md:col-span-2 md:row-span-2' : ''
+                }`}
+                style={{ '--d': `${i * 0.07}s` }}
               >
                 <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-[900ms] ease-out hover:scale-105"
-                />
-              </figure>
-            ))}
-            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#D5EBE3] to-[#F2FAF7] grid place-items-center text-center p-4 reveal">
-              <div>
-                <div className="mb-2.5" aria-hidden="true"><Armchair size={34} strokeWidth={1.5} className="text-[#037463]" /></div>
-                <span className="text-xs font-semibold text-[#037463]">Waiting Area</span>
-              </div>
-            </figure>
-            <figure className="m-0 rounded-[20px] overflow-hidden bg-gradient-to-br from-[#D5EBE3] to-[#F2FAF7] grid place-items-center text-center p-4 reveal">
-              <div>
-                <div className="mb-2.5" aria-hidden="true"><Stethoscope size={34} strokeWidth={1.5} className="text-[#037463]" /></div>
-                <span className="text-xs font-semibold text-[#037463]">Treatment Room</span>
-              </div>
-            </figure>
-          </div>
-
-          {/* Mobile: simple grid */}
-          <div className="grid grid-cols-1 gap-4 mt-9 sm:hidden" role="group" aria-label="Clinic photo gallery">
-            {clinicPhotos.map((p, i) => (
-              <figure key={i} className="m-0 rounded-[18px] overflow-hidden bg-[#E3F2ED] reveal" style={{ height: '220px', '--d': `${i * 0.07}s` }}>
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
                 />
               </figure>
             ))}
