@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { MapPin, Phone, MessageCircle, Mail, Globe } from 'lucide-react'
-import logo from '@/assets/logo.svg'
 
 const footerLinks = [
   { label: 'Home',        to: '/' },
@@ -66,10 +65,10 @@ export default function Footer() {
   const showBar = pathname !== '/contact' && pastHero && stripGone && !contactVisible
 
   return (
-    <footer className={`bg-[#0B2B24] text-white pt-16 sm:pt-20 pb-0${showBar ? ' bar-clear' : ''}`}>
+    <footer className={`bg-[#E1F8F1] text-[#123B34] pt-16 sm:pt-20 pb-0${showBar ? ' bar-clear' : ''}`}>
       <div className="container-x">
         {/* Big editorial sign-off */}
-        {/* <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 sm:pb-12 border-b border-white/10">
+        {/* <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 sm:pb-12 border-b border-[#037463]/15">
           <div>
             <p className="type-h2 text-white">
               Excellence in every <span className="font-serif italic font-normal">smile.</span>
@@ -87,34 +86,27 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <Link to="/" className="flex items-center gap-2.5 no-underline">
-              <img
-                src={logo}
-                alt=""
-                width="34"
-                height="34"
-                className="w-[34px] h-[34px] rounded-full object-contain bg-white p-1.5"
-              />
-              <span className="flex items-baseline gap-1.5">
-                <span className="text-white text-[13px] font-semibold">White Dental</span>
-                <span className="font-serif italic text-[15px] text-white/70">Clinic</span>
+            <Link to="/" className="inline-flex items-center no-underline">
+              <span className="flex items-baseline gap-[0.25em] leading-none text-[#123B34] whitespace-nowrap text-[24px] sm:text-[28px]">
+                <img src="/white-logo-light.png" alt="White" style={{ height: '1.25em', width: 'auto', margin: 0 }} />
+                <span style={{ fontFamily: "'Jost', sans-serif", fontStyle: 'normal', fontWeight: 500, fontSize: '0.9em', color: '#123B34' }}>Dental Clinic</span>
               </span>
             </Link>
-            <p className="type-body text-white/65 max-w-[300px] mt-5 mb-5">
+            <p className="type-body text-[#123B34]/80 max-w-[300px] mt-5 mb-5">
               Modern dentistry, thoughtful care and attention that puts your smile first. We're here to support your oral health with care you can feel confident about.
             </p>
-            <span className="type-label text-white/55">
+            <span className="type-label text-[#123B34]/70">
               Manacaud &amp; Kamaleshwaram · Thiruvananthapuram
             </span>
           </div>
 
           {/* Explore */}
           <div>
-            <p className="type-label text-white/60 mb-5">Menu</p>
+            <p className="type-label text-[#037463] mb-5">Menu</p>
             <ul className="list-none m-0 p-0 grid gap-3">
               {footerLinks.map(({ label, to }) => (
                 <li key={to}>
-                  <Link to={to} className="type-small text-white/65 hover:text-white transition-colors">{label}</Link>
+                  <Link to={to} className="type-small text-[#123B34]/80 hover:text-[#037463] transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -122,11 +114,11 @@ export default function Footer() {
 
           {/* Treatments */}
           <div>
-            <p className="type-label text-white/60 mb-5">Treatments</p>
+            <p className="type-label text-[#037463] mb-5">Treatments</p>
             <ul className="list-none m-0 p-0 grid gap-3">
               {treatmentLinks.map(t => (
                 <li key={t}>
-                  <Link to="/treatments" className="type-small text-white/65 hover:text-white transition-colors">{t}</Link>
+                  <Link to="/treatments" className="type-small text-[#123B34]/80 hover:text-[#037463] transition-colors">{t}</Link>
                 </li>
               ))}
             </ul>
@@ -134,37 +126,37 @@ export default function Footer() {
 
           {/* Contact */}
           <div ref={contactRef}>
-            <p className="type-label text-white/60 mb-5">Contact Us</p>
+            <p className="type-label text-[#037463] mb-5">Contact Us</p>
             <ul className="list-none m-0 p-0 grid gap-3.5">
-              <li className="flex items-start gap-3 type-small text-white/65">
+              <li className="flex items-start gap-3 type-small text-[#123B34]/80">
                 <MapPin size={15} strokeWidth={1.5} className="flex-shrink-0 mt-0.5 opacity-50" aria-hidden="true" />
                 <span>Manacaud | Kamaleshwaram, Thiruvananthapuram, Kerala</span>
               </li>
-              <li className="flex items-start gap-3 type-small text-white/65">
+              <li className="flex items-start gap-3 type-small text-[#123B34]/80">
                 <Phone size={15} strokeWidth={1.5} className="flex-shrink-0 mt-0.5 opacity-50" aria-hidden="true" />
-                <a href="tel:+919747405236" className="hover:text-white transition-colors">+91 97474 05236</a>
+                <a href="tel:+919747405236" className="hover:text-[#037463] transition-colors">+91 97474 05236</a>
               </li>
-              <li className="flex items-start gap-3 type-small text-white/65">
+              <li className="flex items-start gap-3 type-small text-[#123B34]/80">
                 <MessageCircle size={15} strokeWidth={1.5} className="flex-shrink-0 mt-0.5 opacity-50" aria-hidden="true" />
-                <a href="https://wa.me/919747405236" className="hover:text-white transition-colors">WhatsApp +91 97474 05236</a>
+                <a href="https://wa.me/919747405236" className="hover:text-[#037463] transition-colors">WhatsApp +91 97474 05236</a>
               </li>
-              <li className="flex items-start gap-3 type-small text-white/65">
+              <li className="flex items-start gap-3 type-small text-[#123B34]/80">
                 <Mail size={15} strokeWidth={1.5} className="flex-shrink-0 mt-0.5 opacity-50" aria-hidden="true" />
-                <a href="mailto:whitedentalfayaz@gmail.com" className="hover:text-white transition-colors break-all">whitedentalfayaz@gmail.com</a>
+                <a href="mailto:whitedentalfayaz@gmail.com" className="hover:text-[#037463] transition-colors break-all">whitedentalfayaz@gmail.com</a>
               </li>
-              <li className="flex items-start gap-3 type-small text-white/65">
+              <li className="flex items-start gap-3 type-small text-[#123B34]/80">
                 <Globe size={15} strokeWidth={1.5} className="flex-shrink-0 mt-0.5 opacity-50" aria-hidden="true" />
-                <a href="https://www.whitedentaltvm.in" className="hover:text-white transition-colors">www.whitedentaltvm.in</a>
+                <a href="https://www.whitedentaltvm.in" className="hover:text-[#037463] transition-colors">www.whitedentaltvm.in</a>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center py-5 text-white/55 text-[11px] gap-2 text-center sm:text-left border-t border-white/10">
+        <div className="flex flex-col sm:flex-row justify-between items-center py-5 text-[#123B34]/70 text-[11px] gap-2 text-center sm:text-left border-t border-[#037463]/15">
           <span>
             © 2026 White Dental Clinic. All rights reserved.{' '}
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/privacy" className="underline underline-offset-2 hover:text-[#037463] transition-colors">Privacy Policy</Link>
           </span>
           <span>Manacaud &amp; Kamaleshwaram, Thiruvananthapuram</span>
         </div>
